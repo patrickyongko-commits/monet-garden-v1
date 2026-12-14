@@ -7,7 +7,7 @@ import * as XLSX from 'xlsx'
 const db=supabase
 const money=(n:number)=>`RM ${Number(n||0).toFixed(2)}`
 type Driver={id:string;driver_name:string;phone?:string|null;remarks?:string|null;is_active:boolean}
-type Delivery={id:string;order_date:string;sales_area:string;location:string;sales_amount:number;commission:number;delivery_quantity:number;status:string;items?:string|null;customer?:{customer_name?:string;phone?:string};driver?:{driver_name?:string}}
+type Delivery={id:string;driver_id?:string|null;order_date:string;sales_area:string;location:string;sales_amount:number;commission:number;delivery_quantity:number;status:string;items?:string|null;customer?:{customer_name?:string;phone?:string};driver?:{driver_name?:string}}
 
 export default function DriversPortal(){
  const [drivers,setDrivers]=useState<Driver[]>([])
@@ -20,20 +20,25 @@ export default function DriversPortal(){
  const [editingId,setEditingId]=useState<string|null>(null)
  const [form,setForm]=useState({driver_name:'',phone:'',remarks:''})
  const [selectedDriver,setSelectedDriver]=useState<string>('all')
+ const [localCommissionDefault,setLocalCommissionDefault]=useState(15)
+ const [outstationCommissionPerBox,setOutstationCommissionPerBox]=useState(15)
  async function load(){
   setLoading(true)
-  const [{data:d,error:dError},{data:o,error:oError}]=await Promise.all([
+  const [{data:d,error:dError},{data:o,error:oError},{data:settings}]=await Promise.all([
    db.from('drivers').select('*').order('driver_name'),
-   db.from('wholesale_orders').select('id,order_date,sales_area,location,sales_amount,commission,delivery_quantity,status,items,driver_id,customer:wholesale_customers(customer_name,phone),driver:drivers(driver_name)').is('deleted_at',null).order('order_date',{ascending:false})
+   db.from('wholesale_orders').select('id,order_date,sales_area,location,sales_amount,commission,delivery_quantity,status,items,driver_id,customer:wholesale_customers(customer_name,phone),driver:drivers(driver_name)').is('deleted_at',null).order('order_date',{ascending:false}),
+   db.from('delivery_settings').select('*').eq('id',1).maybeSingle()
   ])
   if(dError)setMessage(dError.message)
   if(oError)setMessage(oError.message)
   setDrivers((d||[]) as Driver[])
   setDeliveries((o||[]) as Delivery[])
+  if(settings){setLocalCommissionDefault(Number(settings.local_commission_per_trip??15));setOutstationCommissionPerBox(Number(settings.outstation_commission_per_box??15))}
   setLoading(false)
  }
  useEffect(()=>{load()},[])
  function reset(){setEditingId(null);setForm({driver_name:'',phone:'',remarks:''})}
+ async function saveCommissionSettings(){setSaving(true);setMessage('');const {error}=await db.from('delivery_settings').upsert({id:1,local_commission_per_trip:Number(localCommissionDefault)||0,outstation_commission_per_box:Number(outstationCommissionPerBox)||0,updated_at:new Date().toISOString()});if(error)setMessage(error.message);else setMessage('Driver commission defaults updated. Existing delivery records keep their saved commission.');setSaving(false)}
  async function saveDriver(e:any){
   e.preventDefault();setSaving(true);setMessage('')
   const payload={driver_name:form.driver_name.trim(),phone:form.phone.trim()||null,remarks:form.remarks.trim()||null}
@@ -78,6 +83,7 @@ export default function DriversPortal(){
    </div><div className="modalActions">{editingId&&<button type="button" className="btn" onClick={reset}>Cancel Edit</button>}<button className="primary" disabled={saving}>{saving?'Saving…':editingId?'Save Driver':'Register Driver'}</button></div></form>
    <div className="tableWrap"><table className="table"><thead><tr><th>Driver</th><th>Phone</th><th>Remarks</th><th>Status</th><th>Actions</th></tr></thead><tbody>{drivers.map(d=><tr key={d.id}><td><strong>{d.driver_name}</strong></td><td>{d.phone||'—'}</td><td>{d.remarks||'—'}</td><td>{d.is_active?'Active':'Inactive'}</td><td><div className="miniActions"><button className="btn" onClick={()=>editDriver(d)}>Edit</button><button className="btn" onClick={()=>toggleDriver(d)}>{d.is_active?'Deactivate':'Activate'}</button></div></td></tr>)}{!drivers.length&&<tr><td colSpan={5}>No drivers registered.</td></tr>}</tbody></table></div>
   </section>
+  <section className="section card"><div className="sectionHead"><div><h2>Commission Settings</h2><div className="sub">Default commission for new local and outstation delivery records. Existing records are not recalculated.</div></div><button className="primary" onClick={saveCommissionSettings} disabled={saving}>{saving?'Saving…':'Save Commission Settings'}</button></div><div className="form"><div className="field"><label>Local Commission / Trip (RM)</label><input type="number" min="0" step="0.01" value={localCommissionDefault} onChange={e=>setLocalCommissionDefault(Number(e.target.value))}/></div><div className="field"><label>Outstation Commission / Box (RM)</label><input type="number" min="0" step="0.01" value={outstationCommissionPerBox} onChange={e=>setOutstationCommissionPerBox(Number(e.target.value))}/></div></div></section>
   <section className="section card">
    <div className="sectionHead"><div><h2>Driver Commission Summary</h2><div className="sub">Summary is based on saved local and outstation delivery commissions. Cancelled deliveries are excluded.</div></div><div className="miniActions"><button className="btn" onClick={printReport}>Print / PDF</button><button className="primary" onClick={exportReport}>Export Excel</button></div></div>
    <div className="report-filters"><div className="form"><div className="field"><label>From Date</label><input type="date" value={from} onChange={e=>setFrom(e.target.value)}/></div><div className="field"><label>To Date</label><input type="date" value={to} onChange={e=>setTo(e.target.value)}/></div></div></div>
