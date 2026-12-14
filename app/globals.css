@@ -417,3 +417,51 @@ a{color:inherit}
  .deliveryHero h2{font-size:29px}
  .monthlyGrid>div{padding:12px}
 }
+
+
+/* Operational reporting and forms — final polish */
+.workspaceLabel{display:flex;flex-direction:column;gap:3px;margin:-18px 8px 24px}
+.workspaceLabel span,.navGroupLabel,.sideFooterCaption{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#9a8f8a;font-weight:800}
+.workspaceLabel strong{font-family:'Cormorant Garamond',serif;font-size:21px;letter-spacing:.01em;color:var(--mg-ink)}
+.navGroup{display:grid;gap:5px;margin-bottom:15px}
+.navGroupLabel{padding:3px 12px 6px}
+.sideFooter{margin-top:auto}
+.sideFooterCaption{padding:12px 8px;border-top:1px solid var(--mg-line);margin-bottom:8px;line-height:1.4}
+.directoryCount{display:inline-flex;align-items:center;padding:6px 11px;border-radius:999px;background:#F6ECEE;color:var(--mg-wine);font-size:10px;font-weight:800}
+.floristRegister .table{margin-top:12px}
+.floristRegister .table td:last-child{white-space:nowrap}
+.customerSearchCard .searchInput{flex:1}
+.customerStats>.card{min-height:104px}
+.customerTableCard .sectionHead{padding-bottom:8px}
+.deliveryPrintRoot .deliveryHero{min-height:178px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.deliveryPrintRoot .deliveryHero h2{margin:8px 0}
+.deliveryPrintRoot .deliveryHero .buttonStack{display:grid;gap:9px;justify-items:end}
+.deliveryPrintRoot .eyebrow{color:#8a817d;letter-spacing:.14em;font-size:10px;font-weight:800}
+.deliveryPrintRoot .analyticsSummary{gap:8px}
+.deliveryPrintRoot .analyticsSummary>div{min-width:0}
+.deliveryPrintRoot .analyticsRow{padding:8px 0}
+.deliveryPrintRoot .deliveryRow{transition:border-color .18s,box-shadow .18s}
+.deliveryPrintRoot .deliveryRow:hover{border-color:#d6c2c3;box-shadow:0 8px 22px rgba(35,24,24,.05)}
+.reportChart{border:1px solid var(--mg-line);border-radius:12px;padding:15px;background:#FCFAF9}
+.chartLegend{font-size:10px;color:#786f6b}
+.monthlyChart{min-height:160px;gap:10px}
+.monthCol{min-width:0}
+.monthCol b{font-family:'Manrope',sans-serif;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.monthCol span{font-size:10px;color:var(--mg-muted)}
+.reportModal{width:min(1080px,96vw)}
+.notice{border:1px solid #ead2d5;background:#fbf3f4;color:var(--mg-wine);border-radius:10px;padding:11px 14px;margin-bottom:14px;font-size:12px}
+.field input:disabled,.field select:disabled,.field textarea:disabled{background:#f4f1ef;color:#9a918d;cursor:not-allowed}
+@media(max-width:800px){
+ .workspaceLabel{margin:0 0 8px}
+ .navGroup{margin:0;display:contents}
+ .navGroupLabel{display:none}
+ .sideFooterCaption{display:none}
+ .sideFooter{margin-top:8px}
+ .deliveryPrintRoot .deliveryHero{align-items:flex-start;flex-direction:column}
+ .deliveryPrintRoot .deliveryHero .buttonStack{justify-items:start;width:100%}
+}
+@media(max-width:520px){
+ .floristRegister .table td:last-child{white-space:normal}
+ .deliveryPrintRoot .deliveryHero .miniActions{width:100%}
+ .deliveryPrintRoot .deliveryHero .miniActions .btn{flex:1}
+}
