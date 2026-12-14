@@ -16,8 +16,12 @@ export default function Florists(){
   const [rates,setRates]=useState<any[]>([])
   const [commissionRows,setCommissionRows]=useState<any[]>([])
   const [savingRates,setSavingRates]=useState(false)
+  const [isAdmin,setIsAdmin]=useState(false)
 
   async function load(){
+    const {data:{user}}=await db.auth.getUser()
+    const {data:profile}=user?await db.from('profiles').select('role').eq('id',user.id).maybeSingle():{data:null}
+    setIsAdmin(profile?.role==='admin')
     const [{data,error},{data:rateData},{data:orders}]=await Promise.all([
       db.from('florists').select('*').order('name'),
       db.from('florist_commission_rates').select('*').order('order_type'),
@@ -73,7 +77,7 @@ export default function Florists(){
     </div>
     {msg&&<div className="msg">{msg}</div>}
     <section className="card section">
-      <div className="sectionHead"><div><h2>Commission Rate by Flower Type</h2><div className="sub">Set a percentage for each order type. Commission is calculated from the order amount and saved with the order.</div></div><button className="primary" onClick={saveRates} disabled={savingRates}>{savingRates?'Saving…':'Save Commission Rates'}</button></div>
+      <div className="sectionHead"><div><h2>Commission Rate by Flower Type</h2><div className="sub">Set a percentage for each order type. Commission is calculated from the order amount and saved with the order. {isAdmin?'Admin can update these rates.':'Only Admin can update these rates.'}</div></div>{isAdmin&&<button className="primary" onClick={saveRates} disabled={savingRates}>{savingRates?'Saving…':'Save Commission Rates'}</button>}</div>
       <div className="form">{rates.map((r:any)=><div className="field" key={r.order_type}><label>{r.order_type} (%)</label><input type="number" min="0" max="100" step="0.01" value={r.commission_rate} onChange={e=>updateRate(r.order_type,e.target.value)}/></div>)}</div>
     </section>
     <section className="card section"><div className="sectionHead"><div><h2>Florist Commission Summary</h2><div className="sub">Summary of non-cancelled orders by florist.</div></div></div><div className="tableWrap"><table className="table"><thead><tr><th>Florist</th><th>Orders</th><th>Sales</th><th>Commission</th></tr></thead><tbody>{commissionByFlorist.map((x:any)=><tr key={x.id}><td><strong>{x.name}</strong></td><td>{x.orders}</td><td>RM {x.sales.toFixed(2)}</td><td><strong>RM {x.commission.toFixed(2)}</strong></td></tr>)}</tbody></table></div></section>
