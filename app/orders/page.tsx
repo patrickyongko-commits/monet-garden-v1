@@ -10,26 +10,28 @@ const fulfilmentLabel=(v:string)=>v==='delivery'?'Delivery':v==='walk_in'?'Walk 
 const iso=(d:Date)=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)}
 const dateShift=(n:number)=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)}
 export default function Orders(){
- const [rows,setRows]=useState<any[]>([]),[q,setQ]=useState(''),[msg,setMsg]=useState(''),[dateMode,setDateMode]=useState<'collection'|'order'>('collection'),[dateFilter,setDateFilter]=useState('all'),[customDate,setCustomDate]=useState(''),[selected,setSelected]=useState<string[]>([])
+ const [rows,setRows]=useState<any[]>([]),[loading,setLoading]=useState(true),[q,setQ]=useState(''),[msg,setMsg]=useState(''),[dateMode,setDateMode]=useState<'collection'|'order'>('collection'),[dateFilter,setDateFilter]=useState('all'),[customDate,setCustomDate]=useState(''),[selected,setSelected]=useState<string[]>([])
  function statusLabel(v:string){return statusOptions.find(x=>x[0]===v)?.[1]||v||'Select Status'}
  async function updateStatus(id:string,status:string){const {error}=await db.from('orders').update({status}).eq('id',id);if(error)setMsg(error.message);else setRows(x=>x.map(o=>o.id===id?{...o,status}:o))}
  function sendWhatsApp(o:any){const phone=String(o.customer_phone||'').trim();if(!phone){window.alert('No customer phone number is saved for this order. Please enter the Customer Phone No. in Order Details first.');return}const clean=phone.replace(/\D/g,'');if(clean.length<8){window.alert('Please enter a valid customer phone number in Order Details.');return}const item=o.order_type==='Others'&&o.other_item_type?o.other_item_type:(o.order_type||'-');const total=Number(o.amount||0);const collection=o.collection_date||'-';const time=o.time_from&&o.time_to?`${o.time_from} - ${o.time_to}`:(o.time_from||o.time_to||'Flexible');const text=`花礼订购｜ORDER FORM\n\n姓名 Name：${o.customer_name||'-'}\n电话 Contact：${o.customer_phone||'-'}\n订购日期 Order Date：${o.order_date||'-'}\n取花日期 Collection Date：${collection}\n取花时间 Collection Time：${time}\n\n花礼款式 Style：${item}\n数量 Quantity：${o.quantity||1}\n价格 Price：RM ${total.toFixed(2)}\n备注 Remarks：${o.remarks||'-'}\n\n1. 鲜花无法完全复刻，照片仅供参考，最终以实际花材及成品为准。\nFresh flowers cannot be replicated exactly. Photos are for reference only; the final arrangement will be based on the actual flowers available.\n\n2. 退款政策 Refund Policy：\n所有费用一经确认取花日期后，均不可退款。\nAll payments are strictly non-refundable once the collection date has been confirmed.\n\n3. 更改日期 Date Change：\n如需更改取花日期，请至少提前 3 天提出申请。\nAny request to change the collection date must be made at least 3 days before the scheduled collection date.\n\n4. 改期费用 Rescheduling Fee：\n如在取花日期前 3 天内提出改期申请，将收取额外改期费用。\nRescheduling requests made within 3 days of the scheduled collection date will be subject to an additional rescheduling fee.\n\n感谢您选择 MONET GARDEN。\nThank you for choosing MONET GARDEN.`;window.open('https://wa.me/'+clean+'?text='+encodeURIComponent(text),'_blank')}
  async function deleteOrder(o:any){if(!window.confirm(`Delete order for ${o.customer_name||'this customer'}? It will move to Deleted History.`))return;const {error}=await db.from('orders').update({deleted_at:new Date().toISOString()}).eq('id',o.id);if(error)setMsg(error.message);else {setRows(x=>x.filter(row=>row.id!==o.id));setSelected(x=>x.filter(id=>id!==o.id))}}
  async function deleteSelected(){if(!selected.length)return;if(!window.confirm(`Delete ${selected.length} selected order${selected.length>1?'s':''}? They will move to Deleted History.`))return;const {error}=await db.from('orders').update({deleted_at:new Date().toISOString()}).in('id',selected);if(error)setMsg(error.message);else{setRows(x=>x.filter(row=>!selected.includes(row.id)));setSelected([]);setMsg(`${selected.length} order${selected.length>1?'s':''} moved to Deleted History.`)}}
  async function load(){
+  setLoading(true)
   setMsg('')
   const pageSize=1000
   const all:any[]=[]
   let from=0
   while(true){
     const {data,error}=await db.from('orders').select('*').is('deleted_at',null).range(from,from+pageSize-1)
-    if(error){setMsg(error.message);return}
+    if(error){setMsg(error.message);setLoading(false);return}
     const batch=data||[]
     all.push(...batch)
     if(batch.length<pageSize) break
     from+=pageSize
   }
   setRows(all)
+  setLoading(false)
 }
 useEffect(()=>{load()},[])
  const filtered=useMemo(()=>rows.filter(o=>{const d=dateMode==='order'?(o.order_date||''):(o.collection_date||o.order_date||'');const dateOk=dateFilter==='all'||(dateFilter==='today'?d===dateShift(0):dateFilter==='tomorrow'?d===dateShift(1):dateFilter==='yesterday'?d===dateShift(-1):dateFilter==='next7'?d>=dateShift(0)&&d<=dateShift(6):d===customDate);return dateOk&&JSON.stringify(o).toLowerCase().includes(q.toLowerCase())}).sort((a,b)=>{const ad=(dateMode==='order'?(a.order_date||''):(a.collection_date||a.order_date||''))||'9999-12-31',bd=(dateMode==='order'?(b.order_date||''):(b.collection_date||b.order_date||''))||'9999-12-31';if(ad!==bd)return ad.localeCompare(bd);return (a.time_from||'99:99').localeCompare(b.time_from||'99:99')}),[rows,q,dateFilter,customDate,dateMode])
@@ -85,7 +87,7 @@ useEffect(()=>{load()},[])
           <div className="orderActionBar cardActionBar"><span className="actionLabel">Order Actions</span><Link className="btn" href={`/orders/new?edit=${o.id}`}>View / Edit</Link><Link className="btn" href={`/orders/new?duplicate=${o.id}`}>Duplicate</Link><button className="danger" onClick={()=>deleteOrder(o)}>Delete</button><button className="whatsapp" onClick={()=>sendWhatsApp(o)}>WhatsApp</button></div>
         </div>
       })}
-      {!filtered.length&&<div className="emptyState">No orders for this view.</div>}
+      {loading?<div className="emptyState"><span className="loadingDot"/> Loading orders…</div>:!filtered.length&&<div className="emptyState">No orders for this view.</div>}
     </div>
   </div>
 </Shell>}
