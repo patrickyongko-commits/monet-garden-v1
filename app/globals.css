@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 :root{--red:#c91f35;--dark:#111;--muted:#69717d;--bg:#fafafa;--line:#e8e9ec}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#17202b;font-family:Poppins,sans-serif}.wrap{min-height:100vh;display:grid;grid-template-columns:230px 1fr}.side{background:#fff;border-right:1px solid var(--line);padding:22px 16px}.logo{width:145px;height:auto;margin:0 auto 22px;display:block}.nav{display:grid;gap:7px}.nav a{padding:11px 13px;border-radius:10px;text-decoration:none;color:#29313a;font-weight:600}.nav a:hover,.nav a.active{background:var(--red);color:#fff}.main{padding:28px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.title{font-size:28px;font-weight:700}.sub{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 8px 28px rgba(25,25,25,.05)}.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}.num{font-size:28px;font-weight:800;margin-top:5px;color:var(--red)}.section{margin-top:20px}.section h2{font-size:18px}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid #eee;font-size:13px}.table th{font-size:11px;text-transform:uppercase;color:var(--muted)}button,.btn{font-family:inherit;border:1px solid #ddd;background:#fff;border-radius:9px;padding:10px 14px;font-weight:600;cursor:pointer}.primary{background:var(--red);border-color:var(--red);color:#fff}.form{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field{display:grid;gap:6px}.field label{font-size:12px;font-weight:600}.field input,.field select,.field textarea{padding:11px;border:1px solid #dfe1e5;border-radius:8px;font:inherit}.field textarea{min-height:90px}.full{grid-column:1/-1}.msg{padding:12px;border-radius:9px;background:#fff0f2;color:var(--red);margin-bottom:15px;font-size:13px}@media(max-width:800px){.wrap{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line)}.nav{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.form{grid-template-columns:1fr}.main{padding:18px}} 
 
 .danger{color:#c91f35;border:1px solid #efc4ca;background:#fff}.danger:hover{background:#fff2f4}
@@ -83,3 +82,34 @@
 @media(max-width:700px){.monthlySalesRow{grid-template-columns:76px minmax(110px,1fr) 96px}.monthlySalesAmount{font-size:11px}.monthlySalesMonth{font-size:11px}}
 
 .monthlySalesTableWrap{margin-top:16px}.monthlySalesTable{width:100%}.monthlySalesTable td:last-child,.monthlySalesTable th:last-child{text-align:right}.monthlySalesTable .redText{font-size:14px}
+
+/* MONET GARDEN · Apple-inspired design system */
+:root{--red:#b91f32;--dark:#161616;--muted:#73777f;--bg:#f5f5f7;--line:#e5e5ea;--surface:#fff;--radius:16px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif!important;font-size:14px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:var(--bg);color:#1d1d1f;line-height:1.45}
+.wrap{grid-template-columns:248px minmax(0,1fr)}
+.side{background:rgba(255,255,255,.92);border-right:1px solid rgba(0,0,0,.07);padding:24px 18px;backdrop-filter:blur(18px)}
+.logo{width:116px;margin:0 auto 8px}
+.portalBrand{text-align:center;display:grid;gap:3px;margin:0 0 30px;color:#1d1d1f;font-size:13px;font-weight:700;letter-spacing:.12em}
+.portalBrand small{font-size:10px;font-weight:600;letter-spacing:.14em;color:#8a8a90}
+.nav{gap:20px}.navGroup{display:grid;gap:4px}.navGroupLabel{padding:0 12px 6px;color:#8a8a90;font-size:11px;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+.nav a{padding:10px 12px;border-radius:10px;font-size:13px;font-weight:550;color:#424248;transition:background .18s,color .18s}
+.nav a:hover{background:#f2f2f5;color:#1d1d1f}.nav a.active{background:#1d1d1f;color:#fff}
+.main{max-width:1600px;padding:34px 38px}
+.title{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.035em;color:#1d1d1f}
+.sub{font-size:13px;line-height:1.45;color:#77777f}
+.card{border:1px solid rgba(0,0,0,.07);border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.035);padding:20px}
+.section h2,.analyticsGrid h2{font-size:17px;line-height:1.3;font-weight:650;letter-spacing:-.02em}
+.label,.groupLabel{font-size:11px;letter-spacing:.055em}
+.num{font-size:27px;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.table th,.table td{font-size:13px;padding:12px 13px}.table th{font-size:11px;font-weight:650;letter-spacing:.045em}
+button,.btn,input,select,textarea{font-family:inherit!important;font-size:13px}
+button,.btn{border-radius:10px;font-weight:600;transition:background .16s,border-color .16s,transform .16s}
+button:active,.btn:active{transform:scale(.985)}
+.primary{background:#1d1d1f;border-color:#1d1d1f;color:#fff}.primary:hover{background:#333;border-color:#333}
+.quickBar .quickActive{background:#1d1d1f;border-color:#1d1d1f;color:#fff}
+.status-badge,.statusSelect{font-size:11px}
+.field label{font-size:12px;font-weight:600}
+.field input,.field select,.field textarea,.searchInput{font-size:14px;border-color:#d8d8de;border-radius:10px}
+.signOutBtn{border-radius:10px;font-size:13px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}.side{padding:16px}.logo{width:76px;margin-bottom:4px}.portalBrand{margin-bottom:14px}.nav{grid-template-columns:1fr 1fr;gap:12px}.navGroup{gap:3px}.navGroupLabel{grid-column:1/-1}.main{padding:20px 16px}.title{font-size:25px}}
