@@ -243,3 +243,93 @@ button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,sele
  .top .btn{width:100%;text-align:center}
  .reportSummary>div{min-width:calc(50% - 8px);flex:1}
 }
+
+
+/* Page composition — Dashboard and Orders */
+.top .title{letter-spacing:-.035em}
+.dashboardStats>.card{position:relative;overflow:hidden}
+.dashboardStats>.card:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:#D9C2C4}
+.dashboardStats>.card:first-child:before,.dashboardStats>.card:nth-child(2):before{background:var(--red)}
+.dashboardStats .label{text-transform:uppercase;letter-spacing:.12em}
+.dashboardStats .num{font-size:32px;letter-spacing:-.035em}
+.dashboardStats .bouquetStat{background:linear-gradient(135deg,#fff 0%,#FBF4F4 100%)}
+.section.card{padding:24px}
+.dashboardTabs{align-items:center;gap:8px!important;border-bottom:1px solid var(--line)!important}
+.dashboardTabs button{min-height:38px;padding:9px 15px}
+.sectionHead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sectionHead h2{font-size:27px}
+.quickBar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.quickBar button{min-height:36px;padding:8px 12px;font-size:11px}
+.quickBar input{min-height:36px;padding:7px 10px}
+.dashboardOrderCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.dashboardOrderCard{min-width:0;cursor:pointer}
+.dashboardCardTop{padding:15px 17px}
+.dashboardDue{display:flex;align-items:flex-start;gap:8px;flex-direction:column;min-width:0}
+.dashboardDue .groupMain{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dashboardDue .collectionDate{font-size:14px;padding:5px 9px;border-radius:7px}
+.dashboardOrderGroups{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dashboardOrderGroups .orderGroup{min-width:0;padding:0;border:0;background:transparent}
+.dashboardOrderGroups .paymentGroup,.dashboardOrderGroups .notesGroup{border-top:1px solid #eee8e5;padding-top:10px}
+.dashboardOrderGroups .paymentLines{display:flex;gap:6px 12px;flex-wrap:wrap}
+.dashboardOrderGroups .paymentLines span{font-size:11px}
+.dashboardOrderGroups .referenceMini{display:flex;gap:9px;align-items:center}
+.dashboardOrderGroups .referenceMini img{width:46px;height:46px;object-fit:cover;border-radius:7px}
+.orderCardsHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.orderCardsHead>div:first-child{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.orderCardsHead strong{font-size:15px;color:var(--red);font-variant-numeric:tabular-nums}
+.orderCards{display:grid;gap:13px}
+.orderCard{border-radius:14px}
+.orderCardTop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+.orderCheck,.selectAllControl{display:flex;align-items:center;gap:8px;color:#6f6561;font-size:11px;font-weight:700}
+.orderCheck input,.selectAllControl input{accent-color:var(--red)}
+.orderCardStatus select{min-height:34px;border-radius:8px;padding:6px 10px;font:700 11px Manrope,sans-serif}
+.orderGroups{display:grid;grid-template-columns:1.05fr 1fr .9fr 1.05fr 1.2fr;gap:0;padding:15px 16px}
+.orderGroups .orderGroup{min-width:0;padding:2px 13px;border:0;border-left:1px solid #eee8e5;background:transparent}
+.orderGroups .orderGroup:first-child{padding-left:0;border-left:0}
+.orderGroups .groupMain strong{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.orderGroups .groupSub{font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.orderGroups .groupLabel{margin-bottom:7px}
+.orderGroups .collectionDate{font-size:13px;padding:5px 8px;border-radius:7px}
+.orderGroups .collectionTime{font-size:11px}
+.orderGroups .paymentLines{display:grid;gap:5px}
+.orderGroups .paymentLines span{display:flex;justify-content:space-between;gap:8px;font-size:11px}
+.orderGroups .paymentLines b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.orderGroups .referenceMini{display:flex;align-items:flex-start;gap:9px}
+.orderGroups .referenceMini img{width:48px;height:48px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}
+.orderGroups .remarkText{font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.orderActionBar{padding:11px 15px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.orderActionBar .actionLabel{margin-right:auto;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.orderActionBar .btn,.orderActionBar button{min-height:34px;padding:7px 11px;font-size:11px}
+.orderActionBar .whatsapp{background:#F1F7F1;border-color:#D5E6D7;color:#327148}
+.selectedCount{font-size:11px;color:var(--red);font-weight:800}
+.msg{border:1px solid #ead2d5;border-radius:10px;padding:11px 14px}
+.emptyState{padding:32px 18px;text-align:center;border:1px dashed #d9cfca;border-radius:12px;color:var(--muted);background:#fff}
+@media(max-width:1250px){
+ .orderGroups{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}
+ .orderGroups .orderGroup:nth-child(4){border-left:0;padding-left:0}
+ .orderGroups .orderGroup:nth-child(5){grid-column:span 2}
+}
+@media(max-width:900px){
+ .dashboardOrderCards{grid-template-columns:1fr}
+ .orderGroups{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .orderGroups .orderGroup:nth-child(3){border-left:0;padding-left:0}
+ .orderGroups .orderGroup:nth-child(4){border-left:1px solid #eee8e5;padding-left:13px}
+ .orderGroups .orderGroup:nth-child(5){grid-column:1/-1;border-left:0;padding-left:0}
+}
+@media(max-width:600px){
+ .section.card{padding:15px}
+ .sectionHead{align-items:flex-start}
+ .sectionHead h2{font-size:23px}
+ .quickBar{width:100%}
+ .quickBar button{flex:1 1 auto}
+ .orderGroups{grid-template-columns:1fr 1fr;padding:13px}
+ .orderGroups .orderGroup{padding:0 8px}
+ .orderGroups .orderGroup:nth-child(odd){border-left:0;padding-left:0}
+ .orderGroups .orderGroup:nth-child(even){border-left:1px solid #eee8e5;padding-left:10px}
+ .orderGroups .orderGroup:nth-child(5){grid-column:1/-1;border-left:0;padding-left:0}
+ .orderActionBar .actionLabel{width:100%}
+ .orderActionBar .btn,.orderActionBar button{flex:1 1 calc(50% - 8px)}
+ .dashboardOrderGroups{grid-template-columns:1fr 1fr}
+ .dashboardOrderGroups .orderGroup:nth-child(3){border-left:0;padding-left:0}
+ .dashboardOrderGroups .orderGroup:nth-child(4){border-left:1px solid #eee8e5;padding-left:10px}
+}
