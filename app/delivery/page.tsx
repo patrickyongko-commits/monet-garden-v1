@@ -209,9 +209,9 @@ export default function DeliveryPage(){
   const customerStats=useMemo<CustomerStat[]>(()=>{
     const map:Record<string,CustomerStat>={}
     customers.forEach(c=>{map[c.id]={id:c.id,name:c.customer_name,phone:c.phone||'',orders:0,sales:0}})
-    active.forEach(o=>{const id=o.customer_id;if(!map[id])map[id]={id,name:o.customer?.customer_name||'Unknown',phone:o.customer?.phone||'',orders:0,sales:0};map[id].orders++;map[id].sales+=Number(o.sales_amount||0)})
+    reportDeliveries.forEach(o=>{const id=o.customer_id;if(!map[id])map[id]={id,name:o.customer?.customer_name||'Unknown',phone:o.customer?.phone||'',orders:0,sales:0};map[id].orders++;map[id].sales+=Number(o.sales_amount||0)})
     return Object.values(map).sort((a,b)=>b.sales-a.sales || a.name.localeCompare(b.name))
-  },[deliveries,customers])
+  },[reportDeliveries,customers])
 
   const driverStats=useMemo<DriverStat[]>(()=>{
     const map:Record<string,DriverStat>={}
@@ -293,7 +293,7 @@ export default function DeliveryPage(){
 
 
       <section className="section splitCards">
-        <section className="section card"><div className="sectionHead"><div><h2>Customer Sales</h2><div className="sub">Click a customer to view sales history.</div></div><button className="btn" onClick={()=>setShowCustomer(true)}>+ New Customer</button></div><div className="tableWrap"><table className="table"><thead><tr><th>Customer</th><th>Phone</th><th>Orders</th><th>Total Sales</th><th></th></tr></thead><tbody>{customerStats.map(c=><tr key={c.id}><td><strong>{c.name}</strong></td><td>{c.phone||'—'}</td><td>{c.orders}</td><td><strong>{money(c.sales)}</strong></td><td><button className="btn" onClick={()=>setCustomerView(c)}>View Sales</button></td></tr>)}{!customerStats.length&&<tr><td colSpan={5}><div className="emptyState">No delivery sales yet.</div></td></tr>}</tbody></table></div></section>
+        <section className="section card"><div className="sectionHead"><div><h2>Customer Sales · Selected Dates</h2><div className="sub">Sales and order counts follow the date range selected in Monthly Delivery Sales Report.</div></div><button className="btn" onClick={()=>setShowCustomer(true)}>+ New Customer</button></div><div className="tableWrap"><table className="table"><thead><tr><th>Customer</th><th>Phone</th><th>Orders</th><th>Total Sales</th><th></th></tr></thead><tbody>{customerStats.map(c=><tr key={c.id}><td><strong>{c.name}</strong></td><td>{c.phone||'—'}</td><td>{c.orders}</td><td><strong>{money(c.sales)}</strong></td><td><button className="btn" onClick={()=>setCustomerView(c)}>View Sales</button></td></tr>)}{!customerStats.length&&<tr><td colSpan={5}><div className="emptyState">No delivery sales yet.</div></td></tr>}</tbody></table></div></section>
         
       </section>
 
