@@ -83,3 +83,77 @@
 @media(max-width:700px){.monthlySalesRow{grid-template-columns:76px minmax(110px,1fr) 96px}.monthlySalesAmount{font-size:11px}.monthlySalesMonth{font-size:11px}}
 
 .monthlySalesTableWrap{margin-top:16px}.monthlySalesTable{width:100%}.monthlySalesTable td:last-child,.monthlySalesTable th:last-child{text-align:right}.monthlySalesTable .redText{font-size:14px}
+
+
+/* MONET GARDEN — Luxury Editorial / Modern Business redesign */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{
+ --red:#761F2D;--dark:#171717;--muted:#77716F;--bg:#F7F5F3;--line:#E8E3DF;
+ --surface:#FFFFFF;--soft:#F2EEEB;--red-soft:#F6ECEE;--shadow:0 14px 38px rgba(35,24,24,.055);
+ --radius:16px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--dark);font-family:'Manrope',sans-serif;font-size:14px;letter-spacing:-.01em}
+button,.btn,input,select,textarea{font-family:'Manrope',sans-serif}
+.wrap{grid-template-columns:252px minmax(0,1fr);background:var(--bg)}
+.side{background:#fff;border-right:1px solid var(--line);padding:28px 18px 22px;box-shadow:5px 0 24px rgba(25,20,20,.025)}
+.logo{width:148px;height:auto;object-fit:contain;margin:0 auto 34px}
+.nav{gap:6px}
+.nav a{display:flex;align-items:center;min-height:44px;padding:11px 14px;border-radius:10px;color:#625B58;font-size:12px;font-weight:700;letter-spacing:.015em;transition:background .18s,color .18s,transform .18s}
+.nav a:hover{background:#F7F2F1;color:var(--red);transform:translateX(2px)}
+.nav a.active,.nav a.active:hover{background:var(--red);color:#fff;box-shadow:0 7px 18px rgba(118,31,45,.18)}
+.main{max-width:1680px;padding:34px 40px 48px}
+.top{align-items:flex-end;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.title{font-family:'Cormorant Garamond',serif;font-size:42px;line-height:1.02;font-weight:600;letter-spacing:-.025em;color:var(--dark)}
+.sub{color:var(--muted);font-size:12px;line-height:1.6}
+.grid{gap:16px}
+.card,.orderCard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card{padding:22px}
+.label,.groupLabel{color:#8A817D;font-size:10px;font-weight:800;letter-spacing:.11em}
+.num{font-family:'Cormorant Garamond',serif;font-size:38px;line-height:1.1;font-weight:700;color:var(--red);letter-spacing:-.02em}
+.section{margin-top:22px}
+.section h2,.analyticsGrid h2{font-family:'Cormorant Garamond',serif;font-size:25px;line-height:1.1;font-weight:700;color:var(--dark)}
+.table th{background:#F8F6F4;color:#8A817D;font-size:10px;letter-spacing:.09em}
+.table th,.table td{padding:13px 14px;border-bottom:1px solid #EEEAE7}
+button,.btn{border:1px solid #DED8D4;background:#fff;border-radius:9px;padding:10px 15px;color:#38312F;font-size:12px;font-weight:800;transition:all .18s ease}
+button:hover,.btn:hover{border-color:#BDA8A4;background:#FAF7F5}
+.primary,.quickBar .quickActive,.nav .active{background:var(--red);border-color:var(--red);color:#fff}
+.primary:hover,.quickBar .quickActive:hover{background:#5F1723;border-color:#5F1723;color:#fff}
+.danger{color:var(--red);border-color:#E6C8CD;background:#FFF9F9}
+.field label{font-size:11px;font-weight:800;color:#5F5753;letter-spacing:.02em}
+.field input,.field select,.field textarea,.searchInput,.quickBar input{border:1px solid #DED8D4;border-radius:9px;background:#fff;color:var(--dark);font-size:13px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus,.searchInput:focus,.quickBar input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(118,31,45,.09)}
+.status-confirmed,.status-badge.confirmed{background:#F6ECEE;color:var(--red);border-color:#E8C9CE}
+.status-delivered_collected,.status-badge.delivered_collected{background:#EDF5EF;color:#35734D;border-color:#C8DDCE}
+.status-cancelled,.status-badge.cancelled{background:#F8F1DE;color:#8A6A20;border-color:#E9D9A9}
+.collectionDate{background:var(--red-soft);border-color:#E9CDD1;color:var(--red)}
+.orderCard{overflow:hidden}
+.orderCardTop{background:#FAF8F6;border-bottom-color:var(--line)}
+.orderGroup{border-color:#EEEAE7}
+.collectionGroup{background:#FCF7F7}
+.orderActionBar,.cardActionBar{background:#FAF8F6;border-top-color:var(--line)}
+.orderActionBar .actionLabel{color:var(--red)}
+.referenceBox{border-color:#D7B7BC;background:#FCF7F7}
+.deliveryHero{background:linear-gradient(130deg,#fff 0%,#F8F0F0 100%);border:1px solid var(--line);border-radius:var(--radius)}
+.deliveryHero h2{font-family:'Cormorant Garamond',serif;color:var(--red);font-size:34px}
+.analyticsSummary>div{background:#FAF8F6;border-color:var(--line);border-radius:12px}
+.analyticsTrack span,.chartBar{background:var(--red)}
+.monthBar{background:var(--red)}
+.modal{border-radius:16px}
+.signOutBtn{border-color:var(--line);color:#6F6561}
+.msg{background:#F6ECEE;color:var(--red)}
+@media(max-width:1100px){.main{padding:28px 24px}.wrap{grid-template-columns:220px minmax(0,1fr)}.title{font-size:36px}}
+@media(max-width:800px){
+ .wrap{grid-template-columns:1fr}
+ .side{position:relative;top:auto;height:auto;min-height:0;padding:14px 14px 12px;border-bottom:1px solid var(--line)}
+ .logo{width:112px;margin:0 auto 12px}
+ .nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .nav a{justify-content:center;text-align:center;min-height:39px;padding:8px 6px;font-size:10px}
+ .signOutBtn{margin-top:12px}
+ .main{padding:22px 16px 36px}
+ .top{align-items:flex-start;flex-direction:column;gap:12px;padding-bottom:16px}
+ .title{font-size:34px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{padding:16px}
+}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.num{font-size:31px}.main{padding-left:12px;padding-right:12px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
