@@ -333,3 +333,87 @@ button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,sele
  .dashboardOrderGroups .orderGroup:nth-child(3){border-left:0;padding-left:0}
  .dashboardOrderGroups .orderGroup:nth-child(4){border-left:1px solid #eee8e5;padding-left:10px}
 }
+
+
+/* MONET GARDEN — unified enterprise operations design system */
+:root{
+ --mg-wine:#761F2D;--mg-ink:#171717;--mg-muted:#77716F;--mg-paper:#F7F5F3;
+ --mg-line:#E8E3DF;--mg-white:#fff;--mg-blush:#F6ECEE;--mg-green:#35734D;
+}
+body{font-family:'Manrope',sans-serif;color:var(--mg-ink);background:var(--mg-paper)}
+::selection{background:#ead5d8;color:var(--mg-wine)}
+a{color:inherit}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:20}
+.side:after{content:"FLORAL ORDER STUDIO";display:block;margin-top:26px;padding:16px 10px 0;border-top:1px solid var(--mg-line);font-size:9px;letter-spacing:.16em;color:#a49a96;font-weight:800}
+.nav a{position:relative}
+.nav a.active:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:4px;background:#fff}
+.signOutBtn{margin-top:auto;width:100%;min-height:42px}
+.main{min-height:100vh}
+.top{position:relative}
+.top .title{font-size:clamp(31px,3vw,44px)}
+.card{transition:border-color .18s ease,box-shadow .18s ease}
+.card:hover{border-color:#ded5d0}
+.section.card{margin-bottom:18px}
+.sectionHead{margin-bottom:14px}
+.sectionHead h2,.card>h2{font-size:25px;font-weight:700;letter-spacing:-.025em}
+.analyticsGrid{gap:16px}
+.analyticsSummary>div{min-height:82px}
+.analyticsSummary strong,.reportSummary b,.monthlySalesAmount,.monthlySalesRow>strong{font-variant-numeric:tabular-nums lining-nums}
+.tableWrap{overflow-x:auto}
+.table{min-width:100%}
+.table td{line-height:1.55}
+.table tbody tr:hover{background:#FCFAF9}
+.form{align-items:start}
+.form .field{gap:7px}
+.modalBackdrop{backdrop-filter:blur(5px);padding:20px}
+.modal{max-height:min(88vh,900px);overflow:auto}
+.modalHead{position:sticky;top:-1px;z-index:3;background:#fff;padding-bottom:14px;border-bottom:1px solid var(--mg-line)}
+.field input,.field select,.field textarea{transition:border-color .18s,box-shadow .18s}
+.status-badge{display:inline-flex;align-items:center;gap:6px;border-radius:100px;padding:5px 10px;font-size:10px;font-weight:800;white-space:nowrap}
+.status-badge.confirmed{background:#F6ECEE;color:var(--mg-wine)}
+.status-badge.delivered_collected{background:#EDF5EF;color:var(--mg-green)}
+.status-badge.cancelled{background:#F8F1DE;color:#8A6A20}
+.emptyState{font-size:12px}
+.report-filters{padding:22px}
+.report-filters .form{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.reportSummary{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:18px}
+.reportSummary>div:not(.reportActions){flex:1;min-width:130px;padding:14px 16px;border-radius:12px;background:#FAF8F6;border:1px solid var(--mg-line)}
+.reportSummary b{display:block;margin-top:6px;font-size:22px}
+.reportActions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.reportActions button{min-height:40px}
+.analyticsList{display:grid;gap:0}
+.analyticsRow{border-bottom:1px solid var(--mg-line);padding:13px 0}
+.analyticsRow:last-child{border-bottom:0}
+.monthlyTypeLegend{display:flex;flex-wrap:wrap;gap:8px 15px}
+.monthlyTypeLegend span{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#6d625e}
+.monthlyTypeLegend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.deliveryHero{padding:24px}
+.deliveryHero p,.deliveryHero .sub{max-width:700px}
+.deliveryTypeGrid{gap:14px}
+.deliveryStats,.deliveryTypeGrid .card{min-width:0}
+.deliveryList{display:grid;gap:10px}
+.deliveryRow{border:1px solid var(--mg-line);border-radius:12px;background:#fff;padding:14px}
+.splitCards{gap:14px}
+.monthlyGrid{gap:18px}
+.monthlyGrid>div{min-width:0;background:#fff;border:1px solid var(--mg-line);border-radius:14px;padding:18px}
+.customerHistory{max-width:100%;overflow-x:auto;border:1px solid var(--mg-line);border-radius:10px;padding:8px}
+.customerHistory .table{min-width:840px}
+@media(max-width:1100px){
+ .side{height:auto;position:relative}
+ .reportSummary{align-items:stretch}
+}
+@media(max-width:800px){
+ .side:after{display:none}
+ .report-filters .form{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reportSummary>div:not(.reportActions){min-width:calc(50% - 8px)}
+ .reportActions{width:100%}
+ .reportActions button{flex:1}
+ .modalBackdrop{padding:10px}
+}
+@media(max-width:520px){
+ .report-filters .form{grid-template-columns:1fr}
+ .reportSummary>div:not(.reportActions){min-width:calc(50% - 6px)}
+ .deliveryHero{padding:17px}
+ .deliveryHero h2{font-size:29px}
+ .monthlyGrid>div{padding:12px}
+}
