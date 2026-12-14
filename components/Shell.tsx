@@ -13,14 +13,14 @@ const items=[
 
 export default function Shell({children,active}:{children:ReactNode,active:string}){
  const pathname=usePathname()
- return <div className="wrap">
+ return <div className={'wrap '+(pathname==='/login'?'loginRoute':'')}>
   <aside className="side">
    <Link href="/" aria-label="MONET GARDEN Dashboard"><Image src="/logo.png" alt="MONET GARDEN" width={145} height={145} className="logo"/></Link>
    <div className="workspaceLabel"><span>MANAGEMENT PORTAL</span><strong>MONET GARDEN</strong></div>
    <nav className="nav" aria-label="Main navigation">
     {items.map(group=><div className="navGroup" key={group.label}>
      <div className="navGroupLabel">{group.label}</div>
-     {group.links.map(([label,href])=><Link key={href} className={(active===label||pathname===href||(href!=='/'&&pathname.startsWith(href+'/')))?'active':''} href={href}>{label}</Link>)}
+     {group.links.map(([label,href])=><Link key={href} className={(active===label||pathname===href||(href!=='/'&&pathname.startsWith(href+'/'))||(href==='/orders'&&pathname==='/orders/deleted')||(href==='/delivery'&&pathname==='/delivery/deleted'))?'active':''} href={href}>{label}</Link>)}
     </div>)}
    </nav>
    <div className="sideFooter"><div className="sideFooterCaption">MONET GARDEN SDN BHD</div><button className="signOutBtn" onClick={()=>void supabase.auth.signOut()}>Sign out</button></div>
