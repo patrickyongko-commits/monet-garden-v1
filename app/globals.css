@@ -465,3 +465,17 @@ a{color:inherit}
  .deliveryPrintRoot .deliveryHero .miniActions{width:100%}
  .deliveryPrintRoot .deliveryHero .miniActions .btn{flex:1}
 }
+
+
+/* Access, login, and archived-record surfaces */
+.loginBrand{font-family:'Cormorant Garamond',serif;font-size:36px;letter-spacing:.02em}
+.loginPanel{width:min(460px,100%);padding:34px;border:1px solid var(--mg-line);border-radius:22px;background:#fff;box-shadow:0 24px 70px rgba(35,24,24,.09)}
+.loginPanel .logo{width:132px;margin-bottom:12px}
+.loginPanel h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600}
+.loginPanel .field input{min-height:48px}
+.loginPanel button.primary{min-height:46px}
+.archiveNotice{display:flex;gap:10px;align-items:flex-start;padding:13px 15px;background:#fff9ea;border:1px solid #eadcb3;border-radius:12px;color:#795f1d;font-size:12px;line-height:1.55}
+.archiveActions{display:flex;gap:8px;flex-wrap:wrap}
+.archiveActions button{min-height:36px}
+.nav a.active{background:var(--mg-wine);color:#fff}
+@media(max-width:800px){.loginPanel{padding:23px}.loginBrand{font-size:30px}}
