@@ -13,11 +13,29 @@ export default function Florists(){
   const [editingId,setEditingId]=useState<string|null>(null)
   const [editingName,setEditingName]=useState('')
   const [msg,setMsg]=useState('')
+  const [rates,setRates]=useState<any[]>([])
+  const [commissionRows,setCommissionRows]=useState<any[]>([])
+  const [savingRates,setSavingRates]=useState(false)
 
   async function load(){
-    const {data,error}=await db.from('florists').select('*').order('name')
+    const [{data,error},{data:rateData},{data:orders}]=await Promise.all([
+      db.from('florists').select('*').order('name'),
+      db.from('florist_commission_rates').select('*').order('order_type'),
+      db.from('orders').select('id,florist_name,order_type,other_item_type,quantity,amount,status,florist_commission_rate,florist_commission_amount').is('deleted_at',null)
+    ])
     if(error)setMsg(error.message); else setRows(data||[])
+    setRates(rateData||[])
+    setCommissionRows((orders||[]).filter((o:any)=>o.status!=='cancelled'))
   }
+  async function saveRates(){
+    setSavingRates(true);setMsg('')
+    const payload=rates.map((r:any)=>({order_type:r.order_type,commission_rate:Math.min(100,Math.max(0,Number(r.commission_rate)||0)),updated_at:new Date().toISOString()}))
+    const {error}=await db.from('florist_commission_rates').upsert(payload,{onConflict:'order_type'})
+    if(error)setMsg(error.message);else{setMsg('Florist commission rates saved. New and edited orders will use these rates.');load()}
+    setSavingRates(false)
+  }
+  function updateRate(type:string,value:string){setRates((old:any[])=>old.map(x=>x.order_type===type?{...x,commission_rate:value}:x))}
+  const commissionByFlorist=rows.map((f:any)=>{const own=commissionRows.filter((o:any)=>o.florist_name===f.name);const sales=own.reduce((n:number,o:any)=>n+Number(o.amount||0),0);const commission=own.reduce((n:number,o:any)=>n+Number(o.florist_commission_amount??(Number(o.amount||0)*Number(rates.find((r:any)=>r.order_type===o.order_type)?.commission_rate||0)/100)),0);return {...f,orders:own.length,sales,commission}})
   useEffect(()=>{load()},[])
 
   async function add(){
@@ -54,6 +72,11 @@ export default function Florists(){
       <Link className="btn" href="/">← Back</Link>
     </div>
     {msg&&<div className="msg">{msg}</div>}
+    <section className="card section">
+      <div className="sectionHead"><div><h2>Commission Rate by Flower Type</h2><div className="sub">Set a percentage for each order type. Commission is calculated from the order amount and saved with the order.</div></div><button className="primary" onClick={saveRates} disabled={savingRates}>{savingRates?'Saving…':'Save Commission Rates'}</button></div>
+      <div className="form">{rates.map((r:any)=><div className="field" key={r.order_type}><label>{r.order_type} (%)</label><input type="number" min="0" max="100" step="0.01" value={r.commission_rate} onChange={e=>updateRate(r.order_type,e.target.value)}/></div>)}</div>
+    </section>
+    <section className="card section"><div className="sectionHead"><div><h2>Florist Commission Summary</h2><div className="sub">Summary of non-cancelled orders by florist.</div></div></div><div className="tableWrap"><table className="table"><thead><tr><th>Florist</th><th>Orders</th><th>Sales</th><th>Commission</th></tr></thead><tbody>{commissionByFlorist.map((x:any)=><tr key={x.id}><td><strong>{x.name}</strong></td><td>{x.orders}</td><td>RM {x.sales.toFixed(2)}</td><td><strong>RM {x.commission.toFixed(2)}</strong></td></tr>)}</tbody></table></div></section>
     <div className="card">
       <div style={{display:'flex',gap:10,marginBottom:18}}>
         <input placeholder="New florist name" value={name} onChange={e=>setName(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')add()}} style={{flex:1,padding:11,border:'1px solid #dfe1e5',borderRadius:8}}/>
