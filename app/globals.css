@@ -148,3 +148,38 @@ button:active,.btn:active{transform:scale(.985)}
 .sub,.groupSub,.caption{font-size:13px;line-height:1.45}
 input,select,textarea{font-size:14px!important;line-height:1.4}
 @media(max-width:650px){.brandVideoFrame{height:390px;min-height:390px}.brandVideoOverlay{left:24px;max-width:88%}.brandVideoOverlay h1{font-size:42px}.brandVideoOverlayKicker{font-size:10px}.brandVideoOverlay p{font-size:14px}}
+
+/* Luxury editorial authentication */
+.loginPage{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(430px,.92fr);background:#f7f5f1;color:#211c1c}
+.loginVisual{position:relative;min-height:100vh;overflow:hidden;background:linear-gradient(145deg,#241216,#5b2632 58%,#27181b)}
+.loginVisualImage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78;filter:saturate(.82)}
+.loginVisual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,10,12,.06) 0%,rgba(20,10,13,.28) 38%,rgba(16,9,11,.78) 100%),linear-gradient(90deg,rgba(20,10,12,.18),transparent 70%)}
+.loginVisualContent{position:absolute;z-index:1;left:clamp(36px,7vw,104px);right:48px;bottom:clamp(52px,9vh,100px);color:#fff;max-width:620px}
+.loginBrandMark{font-size:11px;font-weight:650;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:26px}
+.loginVisualTitle{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(42px,5.2vw,74px);font-weight:500;line-height:.98;letter-spacing:-.035em;margin:0 0 18px;color:#fff}
+.loginVisualTitle em{font-style:italic;font-weight:400}
+.loginVisualCopy{max-width:420px;font-size:14px;line-height:1.8;letter-spacing:.025em;color:rgba(255,255,255,.8);margin:0}
+.loginVisualRule{width:52px;height:1px;background:rgba(255,255,255,.62);margin:28px 0 17px}
+.loginVisualFoot{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.loginPanel{display:flex;align-items:center;justify-content:center;padding:56px clamp(32px,6vw,92px);position:relative}
+.loginPanelInner{width:100%;max-width:410px}
+.loginLogoWrap{display:flex;align-items:center;gap:14px;margin-bottom:58px}
+.loginLogoWrap img{width:54px;height:54px;object-fit:contain}
+.loginLogoText{display:flex;flex-direction:column;gap:2px}
+.loginLogoText strong{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;line-height:1;color:#511d29;font-weight:600;letter-spacing:.04em}
+.loginLogoText span{font-size:9px;letter-spacing:.2em;color:#8c7778;text-transform:uppercase}
+.loginEyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8c6a6c;font-weight:700;margin-bottom:14px}
+.loginTitle{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(39px,4.4vw,54px);line-height:1.02;letter-spacing:-.03em;font-weight:500;color:#281f20;margin:0 0 12px}
+.loginSubtitle{font-size:13px;color:#827879;line-height:1.7;margin:0 0 38px}
+.loginForm{display:flex;flex-direction:column;gap:19px}
+.loginField label{display:block;font-size:10px!important;letter-spacing:.13em;text-transform:uppercase;color:#66595a;font-weight:700;margin-bottom:9px}
+.loginField input{height:52px!important;width:100%;border:1px solid #e3dcda!important;border-radius:3px!important;background:rgba(255,255,255,.7)!important;padding:0 15px!important;font-size:14px!important;color:#282122!important;outline:none;transition:border-color .18s,box-shadow .18s}
+.loginField input:focus{border-color:#761f2d!important;box-shadow:0 0 0 3px rgba(118,31,45,.08)}
+.loginSubmit{width:100%;height:54px;margin-top:6px;border-radius:3px!important;background:#761f2d!important;color:#fff!important;font-size:11px!important;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 9px 20px rgba(75,24,34,.15);transition:transform .18s,background .18s}
+.loginSubmit:hover{background:#5f1925!important;transform:translateY(-1px)}
+.loginError{padding:12px 14px;background:#fbefef;border:1px solid #efd5d6;color:#8b2633;font-size:12px;line-height:1.5;border-radius:3px}
+.loginSecurity{display:flex;align-items:center;gap:9px;margin-top:28px;color:#958b89;font-size:10px;letter-spacing:.06em}
+.loginSecurity:before{content:"";width:6px;height:6px;border-radius:50%;background:#8c6b59}
+.loginCopyright{position:absolute;bottom:25px;left:clamp(32px,6vw,92px);right:32px;color:#aaa09c;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:900px){.loginPage{grid-template-columns:minmax(0,1fr) minmax(360px,.9fr)}.loginPanel{padding:42px 34px}.loginLogoWrap{margin-bottom:44px}}
+@media(max-width:700px){.loginPage{grid-template-columns:1fr;min-height:100svh}.loginVisual{min-height:260px;height:32svh}.loginVisualContent{left:26px;right:24px;bottom:25px}.loginBrandMark{font-size:9px;margin-bottom:12px}.loginVisualTitle{font-size:38px;margin-bottom:8px}.loginVisualCopy{font-size:11px;line-height:1.5}.loginVisualRule,.loginVisualFoot{display:none}.loginPanel{padding:40px 26px 76px;align-items:flex-start}.loginPanelInner{max-width:460px}.loginLogoWrap{margin-bottom:36px}.loginTitle{font-size:43px}.loginSubtitle{margin-bottom:28px}.loginCopyright{bottom:20px;left:26px}}
