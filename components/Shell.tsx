@@ -4,7 +4,20 @@ import Image from 'next/image'
 import type { ReactNode } from 'react'
 import { supabase } from '@/lib/supabase'
 
+const navGroups = [
+  { label: 'Workspace', items: [{ name: 'Dashboard', href: '/' }, { name: 'Orders', href: '/orders' }, { name: 'Customers', href: '/customers' }] },
+  { label: 'Team', items: [{ name: 'Florist Portal', href: '/florists' }, { name: 'Driver Portal', href: '/delivery' }] },
+  { label: 'Reports', items: [{ name: 'Florist Sales Report', href: '/reports' }, { name: 'Driver Delivery Report', href: '/delivery-report' }] },
+]
+
 export default function Shell({children,active}:{children:ReactNode,active:string}){
- const items=[['Dashboard','/'],['Orders','/orders'],['Customers','/customers'],['Delivery','/delivery'],['Delivery Report','/delivery-report'],['Sales Report','/reports']]
- return <div className="wrap"><aside className="side"><Image src="/logo.png" alt="MONET GARDEN" width={145} height={145} className="logo"/><nav className="nav">{items.map(([n,h])=><Link key={h} className={active===n?'active':''} href={h}>{n}</Link>)}</nav><button className="signOutBtn" onClick={()=>supabase.auth.signOut()}>Sign out</button></aside><main className="main">{children}</main></div>
+ return <div className="wrap">
+  <aside className="side">
+   <Image src="/logo.png" alt="MONET GARDEN" width={132} height={132} className="logo"/>
+   <div className="portalBrand"><span>MONET GARDEN</span><small>SALES MANAGEMENT</small></div>
+   <nav className="nav">{navGroups.map(group=><section className="navGroup" key={group.label}><div className="navGroupLabel">{group.label}</div>{group.items.map(item=><Link key={item.href} className={active===item.name?'active':''} href={item.href}>{item.name}</Link>)}</section>)}</nav>
+   <button className="signOutBtn" onClick={()=>supabase.auth.signOut()}>Sign out</button>
+  </aside>
+  <main className="main">{children}</main>
+ </div>
 }
