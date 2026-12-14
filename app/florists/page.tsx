@@ -54,8 +54,9 @@ export default function Florists(){
       <Link className="btn" href="/">← Back</Link>
     </div>
     {msg&&<div className="msg">{msg}</div>}
-    <div className="card">
-      <div style={{display:'flex',gap:10,marginBottom:18}}>
+    <section className="card section floristRegister">
+      <div className="sectionHead"><div><h2>Florist Directory</h2><div className="sub">Add a team member or maintain the active florist list.</div></div><span className="directoryCount">{rows.filter(x=>x.active).length} active</span></div>
+      <div style={{display:'flex',gap:10,marginBottom:18,flexWrap:'wrap'}}>
         <input placeholder="New florist name" value={name} onChange={e=>setName(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')add()}} style={{flex:1,padding:11,border:'1px solid #dfe1e5',borderRadius:8}}/>
         <button className="primary" onClick={add}>Add Florist</button>
       </div>
@@ -74,6 +75,6 @@ export default function Florists(){
           {!rows.length&&<tr><td colSpan={3} className="sub">No florists registered yet.</td></tr>}
         </tbody>
       </table>
-    </div>
+    </section>
   </Shell>
 }
