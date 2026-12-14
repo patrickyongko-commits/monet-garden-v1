@@ -48,7 +48,7 @@ export default function Florists(){
     else{setMsg('Florist deleted.');load()}
   }
 
-  return <Shell active="Orders">
+  return <Shell active="Florists">
     <div className="top">
       <div><div className="title">Florists</div><div className="sub">Register and manage florist names</div></div>
       <Link className="btn" href="/">← Back</Link>
