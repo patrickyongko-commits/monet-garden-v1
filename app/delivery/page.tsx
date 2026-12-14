@@ -254,7 +254,7 @@ export default function DeliveryPage(){
 
   if(!user)return <main style={{minHeight:'100vh',display:'grid',placeItems:'center',padding:20}}><div className="card" style={{width:'min(430px,100%)',textAlign:'center'}}><Image src="/logo.png" alt="MONET GARDEN" width={145} height={145} className="logo"/><h1>MONET GARDEN</h1><Link className="btn primary" href="/">Back to Sign In</Link></div></main>
 
-  return <Shell active="Delivery"><div className="main deliveryPrintRoot">
+  return <Shell active="Driver Portal"><div className="main deliveryPrintRoot">
       <header className="top"><div><div className="title">Delivery</div><div className="sub">Local and outstation delivery records</div></div><div style={{display:'flex',gap:8,flexWrap:'wrap',justifyContent:'flex-end'}}><button className="btn" onClick={()=>setShowCommissionSettings(true)}>Commission Settings</button><button className="btn" onClick={()=>setShowCustomer(true)}>Customers</button><button className="btn" onClick={openNewDriver}>Drivers Register</button><Link className="btn" href="/delivery/deleted">Deleted History</Link></div></header>
       {message&&<div className="notice">{message}</div>}
       <section className="deliveryTypeGrid section">
