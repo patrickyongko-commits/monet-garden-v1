@@ -183,3 +183,5 @@ input,select,textarea{font-size:14px!important;line-height:1.4}
 .loginCopyright{position:absolute;bottom:25px;left:clamp(32px,6vw,92px);right:32px;color:#aaa09c;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
 @media(max-width:900px){.loginPage{grid-template-columns:minmax(0,1fr) minmax(360px,.9fr)}.loginPanel{padding:42px 34px}.loginLogoWrap{margin-bottom:44px}}
 @media(max-width:700px){.loginPage{grid-template-columns:1fr;min-height:100svh}.loginVisual{min-height:260px;height:32svh}.loginVisualContent{left:26px;right:24px;bottom:25px}.loginBrandMark{font-size:9px;margin-bottom:12px}.loginVisualTitle{font-size:38px;margin-bottom:8px}.loginVisualCopy{font-size:11px;line-height:1.5}.loginVisualRule,.loginVisualFoot{display:none}.loginPanel{padding:40px 26px 76px;align-items:flex-start}.loginPanelInner{max-width:460px}.loginLogoWrap{margin-bottom:36px}.loginTitle{font-size:43px}.loginSubtitle{margin-bottom:28px}.loginCopyright{bottom:20px;left:26px}}
+
+.loginVisualVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.88)}
