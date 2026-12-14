@@ -185,3 +185,24 @@ input,select,textarea{font-size:14px!important;line-height:1.4}
 @media(max-width:700px){.loginPage{grid-template-columns:1fr;min-height:100svh}.loginVisual{min-height:260px;height:32svh}.loginVisualContent{left:26px;right:24px;bottom:25px}.loginBrandMark{font-size:9px;margin-bottom:12px}.loginVisualTitle{font-size:38px;margin-bottom:8px}.loginVisualCopy{font-size:11px;line-height:1.5}.loginVisualRule,.loginVisualFoot{display:none}.loginPanel{padding:40px 26px 76px;align-items:flex-start}.loginPanelInner{max-width:460px}.loginLogoWrap{margin-bottom:36px}.loginTitle{font-size:43px}.loginSubtitle{margin-bottom:28px}.loginCopyright{bottom:20px;left:26px}}
 
 .loginVisualVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.88)}
+
+/* Orders viewport: two-column information layout, preserving every existing field */
+.orderGroups{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.orderGroup{border-right:1px solid #eee!important}
+.orderGroup:nth-child(2n){border-right:0!important}
+.orderGroup:nth-child(n+3){border-top:1px solid #eee}
+@media(max-width:760px){.orderGroups{grid-template-columns:1fr!important}.orderGroup{border-right:0!important;border-bottom:1px solid #eee}.orderGroup:last-child{border-bottom:0}}
+/* Dashboard media hero: all content sits over the media */
+.brandVideoHero{position:relative}
+.brandVideoFrame{position:relative}
+.brandVideoOverlayDate{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.86);margin-top:22px;font-weight:650}
+.brandVideoOverlay .brandVideoOverlayKicker{margin-bottom:15px}
+.brandVideoOverlay p{margin-top:12px}
+.adminMediaPreview{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:18px}
+.adminMediaItem{border:1px solid #e8e5e3;border-radius:12px;overflow:hidden;background:#fff}
+.adminMediaItem img,.adminMediaItem video{width:100%;height:150px;object-fit:cover;display:block;background:#171313}
+.adminMediaItemInfo{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.adminMediaItemInfo span{overflow-wrap:anywhere;color:#655f60}
+.adminUploadPanel{padding:22px;border:1px dashed #c9bfc0;border-radius:14px;background:#fffdfc}
+.adminUploadButton{display:inline-flex;align-items:center;gap:8px;padding:12px 17px;background:#761f2d;color:#fff;border-radius:8px;font-weight:650;cursor:pointer}
+.adminUploadButton input{display:none}
