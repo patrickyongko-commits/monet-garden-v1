@@ -35,10 +35,10 @@ export default function Reports(){
   *{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#222;padding:22px;font-size:11px}h1{font-size:21px;margin:0 0 5px}h2{font-size:15px;margin:22px 0 8px;border-bottom:1px solid #bbb;padding-bottom:5px}.meta{color:#666;margin-bottom:12px}.summary{display:flex;gap:12px;margin:12px 0 18px}.summary div{border:1px solid #ccc;padding:10px 14px;min-width:140px}.summary b{display:block;font-size:15px;margin-top:4px}.total{font-weight:bold;font-size:16px}table{border-collapse:collapse;width:100%;font-size:10px;margin:7px 0 14px;page-break-inside:auto}thead{display:table-header-group}tr{page-break-inside:avoid}th,td{border:1px solid #ccc;padding:5px 6px;text-align:left;vertical-align:top}th{background:#f1f1f1}.muted{color:#666}@page{size:A4 landscape;margin:12mm}@media print{body{padding:0}}
   </style></head><body><h1>MONET GARDEN — SALES REPORT</h1><div class="meta">Date range: ${esc(from||'All dates')} to ${esc(to||'All dates')} · Order type: ${esc(type)} · Printed ${esc(new Date().toLocaleString())}</div>
   <div class="summary"><div>Order Records<b>${filtered.length}</b></div><div>Sales Orders<b>${salesRows.length}</b></div><div>Total Sales<b class="total">${money(total)}</b></div></div>
-  <h2>Sales by Order Type</h2>${table(['Order Type','Orders','Quantity','Sales'],typeRows)}
+  <div className="sectionHead"><div><h2>Sales by Order Type</h2><div className="sub">Sales contribution by bouquet and arrangement category.</div></div></div>${table(['Order Type','Orders','Quantity','Sales'],typeRows)}
   <h2>Monthly Sales</h2>${table(['Month','Sales Amount'],monthRows)}
   <h2>Monthly Sales by Order Type</h2>${table(['Month',...monthlyTypeKeys,'Total Sales'],monthlyTypeRows)}
-  <h2>Florist Sales by Item Group</h2>${table(['Florist','Item Group','Orders','Quantity','Sales'],floristRows)}
+  <h2>Florist Performance by Item Group</h2>${table(['Florist','Item Group','Orders','Quantity','Sales'],floristRows)}
   <h2>Florist Sales Detail</h2>${table(['Florist','Order Date','Item Type','Quantity','Amount','Customer'],floristDetail)}
   </body></html>`);
   w.document.close();w.focus();setTimeout(()=>{w.print()},500);
