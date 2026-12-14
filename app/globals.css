@@ -156,3 +156,21 @@ button:hover,.btn:hover{border-color:#BDA8A4;background:#FAF7F5}
  .card{padding:16px}
 }
 @media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.num{font-size:31px}.main{padding-left:12px;padding-right:12px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Numeric typography: restrained, highly legible business figures */
+.num,.statValue,.metricValue,.amount,.price,.total,.count,.number,
+table td,.table td,.analyticsSummary strong,.kpiValue{
+ font-family:'Manrope',sans-serif;
+ font-variant-numeric:tabular-nums lining-nums;
+ font-feature-settings:'tnum' 1,'lnum' 1;
+ font-weight:700;
+ letter-spacing:-.025em;
+}
+.num{font-size:34px;line-height:1.15;font-weight:700;color:var(--red)}
+table td,.table td{font-size:12px;font-weight:600}
+input[type="number"],input[inputmode="decimal"],input[inputmode="numeric"]{
+ font-family:'Manrope',sans-serif;
+ font-variant-numeric:tabular-nums;
+ font-feature-settings:'tnum' 1;
+}
