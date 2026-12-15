@@ -77,7 +77,7 @@ export default function Florists(){
     </div>
     {msg&&<div className="msg">{msg}</div>}
     <div className="card">
-      <div style={{display:'flex',gap:10,marginBottom:18}}>
+      <div className="sectionHead floristRegisterHeading"><div><h2>Florist Register</h2><div className="sub">Register, edit and manage florist access names.</div></div></div><div style={{display:'flex',gap:10,marginBottom:18}}>
         <input placeholder="New florist name" value={name} onChange={e=>setName(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')add()}} style={{flex:1,padding:11,border:'1px solid #dfe1e5',borderRadius:8}}/>
         <button className="primary" onClick={add}>Add Florist</button>
       </div>
