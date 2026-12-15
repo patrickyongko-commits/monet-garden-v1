@@ -510,3 +510,67 @@ html,body{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-s
 .upcomingOrdersStrip .upcomingOrderMini small{font-size:10px;color:#77716f}
 @media(max-width:1200px){.upcomingOrdersStrip{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){.upcomingOrdersStrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* MONET GARDEN · dashboard, delivery and reporting refinements */
+.dashboardFloristPanel,.dashboardDeliveryPanel{position:relative;isolation:isolate}
+.dashboardFloristPanel:before,.dashboardDeliveryPanel:before{z-index:-1;right:18px;top:50%;transform:translateY(-50%);width:88px;height:88px;opacity:.10}
+.dashboardFloristPanel .dashboardPrimaryMetric strong,.dashboardFloristPanel .dashboardMetricPair b,.dashboardDeliveryPanel .dashboardDeliveryPair b{background:transparent!important;color:#fff!important;border:0!important;box-shadow:none!important;padding:0!important}
+.dashboardFloristPanel .dashboardPrimaryMetric strong,.dashboardDeliveryPanel .dashboardDeliveryPair strong{font-size:clamp(27px,2.2vw,36px);letter-spacing:-.045em}
+.dashboardFloristPanel .dashboardPrimaryMetric,.dashboardFloristPanel .dashboardMetricPair,.dashboardDeliveryPanel .dashboardDeliveryPair{position:relative;z-index:1}
+.dashboardFloristPanel .dashboardPanelIcon,.dashboardDeliveryPanel .dashboardPanelIcon{background:rgba(255,255,255,.12)!important;color:#fff!important;box-shadow:none!important;border:1px solid rgba(255,255,255,.14)}
+.dashboardFloristPanel .dashboardPanelTitle .eyebrow,.dashboardDeliveryPanel .dashboardPanelTitle .eyebrow{color:#f0dce0!important}
+.brandVideoOverlay{background:none!important;text-shadow:0 2px 22px rgba(0,0,0,.3)}
+.brandVideoOverlay h1{text-shadow:0 3px 25px rgba(0,0,0,.35)}
+.brandVideoFrame .brandVideoBg,.loginVisualVideo{opacity:1!important;visibility:visible!important}
+.brandVideoBg:not(.isPlaying),.loginVisualVideo:not(.isPlaying){opacity:.78!important;visibility:visible!important}
+.brandVideoFrame:has(.brandVideoBg:not(.isPlaying)){background:linear-gradient(135deg,#2a171b,#69303c)!important}
+.loginVisual:has(.loginVisualVideo:not(.isPlaying)){background:linear-gradient(135deg,#241216,#5b2632 58%,#27181b)!important}
+.loginVisualFallback{background:linear-gradient(135deg,#241216,#5b2632 58%,#27181b)!important}
+.brandVideoFrame:after{background:linear-gradient(90deg,rgba(16,8,11,.35),transparent 62%),linear-gradient(0deg,rgba(16,8,11,.25),transparent 55%)!important}
+.brandVideoOverlay h1{font-size:clamp(50px,6vw,82px)!important;max-width:790px;line-height:.98!important;letter-spacing:-.045em!important;font-weight:560!important}
+.brandVideoOverlay p{font-size:clamp(15px,1.5vw,19px)!important;font-weight:500}
+.loginVisualVideo{z-index:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.loginVisual:after{z-index:1}
+.loginVisualContent{z-index:2}
+.deliveryMonthlyHighlight{position:relative;overflow:hidden;padding-right:118px!important}
+.deliveryMonthlyHighlight:after{content:"";position:absolute;right:20px;top:50%;transform:translateY(-50%);width:84px;height:84px;opacity:.16;background-repeat:no-repeat;background-position:center;background-size:contain;pointer-events:none}
+.deliveryMonthlyHighlight:first-child:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23ffffff' d='M50 46C20 33 29 7 50 27 71 7 80 33 50 46M50 46C20 58 7 33 31 34 31 10 54 12 50 46M50 46C80 58 93 33 69 34 69 10 46 12 50 46M50 46C38 74 64 91 64 62 87 54 72 31 50 46M50 46C62 74 36 91 36 62 13 54 28 31 50 46'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%23ffffff'/%3E%3C/svg%3E")}
+.deliveryMonthlyHighlight:last-child:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23ffffff' d='M9 24h53v45H9zM62 38h17l12 14v17H62z'/%3E%3Ccircle fill='%23ffffff' cx='28' cy='73' r='9'/%3E%3Ccircle fill='%23ffffff' cx='77' cy='73' r='9'/%3E%3C/svg%3E")}
+.deliveryCombined{padding:20px}
+.deliveryCombinedGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.deliveryCombinedType{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:start;border:1px solid #eadfe0;border-radius:14px;padding:17px;background:linear-gradient(145deg,#fff,#faf5f4);min-width:0}
+.deliveryCombinedIcon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#f0e2e4;color:#761f2d;font-size:23px;font-weight:800}
+.deliveryCombinedType .eyebrow{margin:0 0 5px}
+.deliveryCombinedType h3{font-size:25px;margin:0;color:#761f2d;letter-spacing:-.04em}
+.deliveryCombinedType h3 small{font-size:12px;font-weight:600;color:#817477;letter-spacing:0}
+.deliveryCombinedType p{font-size:12px;color:#77716f;margin:5px 0 0}
+.deliveryCombinedFooter{grid-column:1/-1;display:flex;gap:7px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #eee3e4}
+.deliveryCombinedFooter button{font-size:11px}
+.deliveryCombinedActions{display:flex;gap:8px}
+.monthSelectWrap{display:grid;gap:5px;font-size:10px;color:#8a7376;font-weight:700}
+.top3CustomerShowcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.top3CustomerFeature{position:relative;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;padding:15px;border:1px solid #eadfe0;border-radius:14px;background:linear-gradient(150deg,#fff,#faf3f4);min-width:0}
+.top3CustomerFeature.rank-1{background:linear-gradient(145deg,#4d1a25,#792f3d);border-color:#792f3d;color:#fff}
+.top3CustomerFeatureRank{font-size:19px;font-weight:850;color:#a77a80}
+.top3CustomerFeature.rank-1 .top3CustomerFeatureRank{color:#f4dfe3}
+.top3CustomerFeatureInfo{display:grid;gap:4px;min-width:0}
+.top3CustomerFeatureInfo span{font-size:9px;font-weight:800;letter-spacing:.16em;color:#a2787e}
+.top3CustomerFeature.rank-1 .top3CustomerFeatureInfo span{color:#f0cdd3}
+.top3CustomerFeatureInfo strong{font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.top3CustomerFeatureInfo small{font-size:10px;color:#82777a}
+.top3CustomerFeature.rank-1 .top3CustomerFeatureInfo small{color:#f2dce0}
+.top3CustomerFeature>b{grid-column:2;font-size:18px;color:#761f2d}
+.top3CustomerFeature.rank-1>b{color:#fff}
+.top3CustomerShareTrack{grid-column:1/-1;height:4px;background:rgba(118,31,45,.10);border-radius:9px;overflow:hidden}
+.top3CustomerFeature.rank-1 .top3CustomerShareTrack{background:rgba(255,255,255,.17)}
+.top3CustomerShareTrack i{height:100%;display:block;background:#a74a58;border-radius:9px}
+.top3CustomerFeature.rank-1 .top3CustomerShareTrack i{background:#f0cdd3}
+.historySixMonths{min-width:0}
+.historySixGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:end;padding:14px 2px 6px}
+.historySixMonth{display:grid;grid-template-rows:auto 148px auto;gap:9px;min-width:0;text-align:center}
+.historySixValue{font-size:11px;color:#6f303b;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.historySixTrack{height:148px;display:flex;align-items:flex-end;justify-content:center;border-radius:9px;background:#f7f1f1;overflow:hidden}
+.historySixTrack i{width:min(38px,65%);min-height:0;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#ad6d77,#6d2634)}
+.historySixMonth strong{font-size:11px;color:#605659}
+@media(max-width:980px){.top3CustomerShowcase{grid-template-columns:1fr}.deliveryCombinedGrid{grid-template-columns:1fr}.historySixGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.deliveryMonthlyHighlight{padding-right:90px!important}.deliveryMonthlyHighlight:after{right:12px;width:66px;height:66px}.deliveryCombinedType{grid-template-columns:44px 1fr;padding:13px}.deliveryCombinedIcon{width:40px;height:40px}.deliveryCombinedFooter button{flex:1}.historySixGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.historySixMonth{grid-template-rows:auto 110px auto}.historySixTrack{height:110px}.brandVideoOverlay h1{font-size:clamp(42px,9vw,62px)!important}.loginVisualContent{left:26px;right:26px}.loginVisualTitle{font-size:clamp(40px,11vw,60px)!important}}
