@@ -943,3 +943,87 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
  .brandVideoFrame.dashboardVideoFrame .brandVideoOverlay p{font-size:12px!important;margin-top:10px!important}
  .loginVisualVideo{object-position:center center!important}
 }
+
+
+/* MONET GARDEN — dashboard and register refinement */
+.dashboardSalesHeader{
+  display:flex!important;align-items:flex-end!important;justify-content:space-between!important;
+  margin:8px 0 18px!important;padding:2px 0 14px!important;border-bottom:1px solid var(--mg-line)!important;
+}
+.dashboardSalesHeader .eyebrow{color:#8b4a55!important;margin-bottom:6px!important}
+.dashboardSalesHeader .title{font-family:var(--font-brand,var(--font-ui))!important;font-size:clamp(24px,2.4vw,31px)!important;line-height:1.1!important;letter-spacing:-.035em!important}
+.dashboardSalesHeader .sub{margin-top:5px!important}
+.dashboardMonthGrid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;gap:16px!important;align-items:stretch!important}
+.dashboardFloristPanel,.dashboardDeliveryPanel{min-height:330px!important;padding:25px!important;border-radius:20px!important}
+.dashboardFloristPanel{background:linear-gradient(145deg,#4b111d 0%,#761f2d 58%,#a74752 100%)!important}
+.dashboardDeliveryPanel{background:linear-gradient(145deg,#fff 0%,#fbf7f6 100%)!important;border-color:#e9dfdf!important;color:#292122!important}
+.dashboardDeliveryPanel .dashboardPanelTitle .eyebrow{color:#8d555e!important}
+.dashboardDeliveryPanel .dashboardPanelTitle h2{color:#2b2224!important}
+.dashboardDeliveryPanel .dashboardPanelTitle p{color:#77716f!important}
+.dashboardDeliveryPanel .dashboardPanelIcon{background:#f3e8e9!important;color:#761f2d!important;border:1px solid #eadbdd!important}
+.dashboardDeliveryPanel .dashboardDeliveryPair{margin:20px 0 14px!important}
+.dashboardDeliveryPanel .dashboardDeliveryPair>div{
+  background:#fff!important;color:#2b2224!important;border:1px solid #ebdfdf!important;
+  box-shadow:0 5px 16px rgba(54,25,30,.035)!important;padding:16px!important;
+}
+.dashboardDeliveryPanel .dashboardDeliveryPair>div>span{color:#8d555e!important}
+.dashboardDeliveryPanel .dashboardDeliveryPair>div small{color:#77716f!important}
+.dashboardDeliveryPanel .dashboardDeliveryPair>div strong{color:#2b2224!important}
+.dashboardDeliveryPanel .dashboardDeliveryPair>div b{
+  display:inline-flex!important;width:fit-content!important;max-width:100%!important;
+  padding:5px 9px!important;border-radius:8px!important;background:#f7eff0!important;
+  border:1px solid #efe2e4!important;color:#761f2d!important;box-shadow:none!important;
+}
+.dashboardDeliveryFooter{border-top:1px solid #eadfe0!important;color:#77716f!important}
+.dashboardDeliveryFooter b{color:#292122!important}
+.dashboardUpcomingCount{
+  display:inline-flex;vertical-align:middle;align-items:center;gap:5px;margin-left:8px;
+  padding:5px 9px;border:1px solid #ead7da;border-radius:999px;background:#fbf1f2;
+  color:#761f2d;font-size:11px;font-weight:800;letter-spacing:0;white-space:nowrap;
+}
+.monthlyOverviewCard.isCurrentMonth{
+  position:relative;border:1px solid #9d5963!important;
+  background:linear-gradient(145deg,#fff 0%,#fbf1f2 100%)!important;
+  box-shadow:0 8px 22px rgba(118,31,45,.09)!important;
+}
+.monthlyOverviewCard.isCurrentMonth>span{color:#761f2d!important;font-weight:850!important}
+.currentMonthBadge{
+  display:inline-flex;align-items:center;width:max-content;margin-top:-2px;
+  padding:4px 7px;border-radius:999px;background:#761f2d;color:#fff;
+  font-size:8px;font-weight:850;font-style:normal;letter-spacing:.12em;
+}
+.upcomingOrdersHeadActions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.upcomingOrdersCount{
+  display:flex;align-items:center;gap:9px;padding:7px 12px;
+  background:#fbf2f3;border:1px solid #eadadd;border-radius:12px;color:#761f2d;
+}
+.upcomingOrdersCount strong{font-size:22px;line-height:1;font-variant-numeric:tabular-nums}
+.upcomingOrdersCount span{font-size:9px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+.registerForm{margin:14px 0 20px}
+.registerForm .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.registerForm .field{min-width:0}
+.registerForm .field label{display:block;margin-bottom:7px;font-size:11px;font-weight:750;color:#5f5354}
+.registerForm .field input,.registerForm .field select,.registerForm .field textarea{width:100%;min-width:0}
+.registerForm .modalActions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #eee5e5}
+.floristRegisterHeading{margin-bottom:8px!important}
+.deliveryCombinedIcon{
+  display:grid!important;place-items:center!important;width:48px!important;height:48px!important;flex:0 0 48px!important;
+  border-radius:15px!important;background:#f5e9eb!important;color:#761f2d!important;
+  border:1px solid #ecdcdf!important;
+}
+.deliveryCombinedIcon svg{display:block;width:23px;height:23px}
+.deliveryCombinedType{background:linear-gradient(145deg,#fff,#fbf7f6)!important;border:1px solid #e9dfdf!important}
+.deliveryCombinedType .eyebrow{color:#8f535d!important}
+.deliveryCombinedFooter{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.deliveryCombinedFooter .btn{min-height:38px}
+@media(max-width:1100px){
+  .dashboardMonthGrid{grid-template-columns:1fr!important}
+}
+@media(max-width:700px){
+  .registerForm .form{grid-template-columns:1fr}
+  .registerForm .modalActions{justify-content:stretch}
+  .registerForm .modalActions button{flex:1}
+  .dashboardSalesHeader{align-items:flex-start!important}
+  .dashboardFloristPanel,.dashboardDeliveryPanel{padding:19px!important}
+  .upcomingOrdersHeadActions{width:100%;justify-content:space-between}
+}
