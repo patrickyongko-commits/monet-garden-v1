@@ -41,7 +41,7 @@ useEffect(()=>{load()},[])
  const now=new Date(); const monthPrefix=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
  const thisMonthRevenue=activeRows.filter(o=>(o.order_date||'').startsWith(monthPrefix)).reduce((s,o)=>s+Number(o.amount||0),0);
  const allFilteredSelected=filtered.length>0 && filtered.every(o=>selected.includes(o.id));
- const todayKey=dateShift(0);
+ const todayKey=dateShift(0); const [searchParams,setSearchParams]=useState('');
  const collectionTodayAmount=rows.filter(o=>o.status!=='cancelled'&&(o.collection_date||o.order_date)===todayKey).reduce((sum,o)=>sum+Number(o.amount||0),0);
  const orderTodayAmount=rows.filter(o=>o.status!=='cancelled'&&(o.order_date||'')===todayKey).reduce((sum,o)=>sum+Number(o.amount||0),0);
  function toggleAll(){setSelected(allFilteredSelected?[]:filtered.map(o=>o.id))}
