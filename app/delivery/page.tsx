@@ -226,7 +226,7 @@ export default function DeliveryPage(){
   },[deliveries,drivers])
 
   const outstationMonths=useMemo(()=>Array.from(new Set(outstation.map(o=>(o.order_date||'').slice(0,7)).filter(Boolean))).sort().reverse(),[outstation])
-  const [top3Month,setTop3Month]=useState('')
+  const [top3Month,setTop3Month]=useState(today().slice(0,7))
   useEffect(()=>{if(outstationMonths.length&&!outstationMonths.includes(top3Month))setTop3Month(outstationMonths[0]||'')},[outstationMonths,top3Month])
   const top3OutstationCustomers=useMemo(()=>{const map:Record<string,{id:string;name:string;orders:number;boxes:number;sales:number}>={};outstation.filter(o=>(o.order_date||'').slice(0,7)===top3Month).forEach(o=>{const id=o.customer_id;if(!map[id])map[id]={id,name:o.customer?.customer_name||'Unknown',orders:0,boxes:0,sales:0};map[id].orders++;map[id].boxes+=Number(o.delivery_quantity||0);map[id].sales+=Number(o.sales_amount||0)});return Object.values(map).sort((a,b)=>b.sales-a.sales||b.orders-a.orders).slice(0,3)},[outstation,top3Month])
 
