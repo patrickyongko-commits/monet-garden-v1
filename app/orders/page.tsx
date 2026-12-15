@@ -49,29 +49,29 @@ useEffect(()=>{load()},[])
  const currentMonthTypeRows=useMemo(()=>{const map=new Map<string,{orders:number;quantity:number;sales:number}>();for(const o of rows){if(o.status==='cancelled'||!(o.order_date||'').startsWith(monthPrefix))continue;const label=o.order_type==='Others'&&o.other_item_type?`Others · ${o.other_item_type}`:(o.order_type||'Others');const item=map.get(label)||{orders:0,quantity:0,sales:0};item.orders++;item.quantity+=Number(o.quantity||1);item.sales+=Number(o.amount||0);map.set(label,item)}return [...map.entries()].map(([name,data])=>({name,...data})).sort((a,b)=>b.sales-a.sales)},[rows,monthPrefix]);
  const allFilteredSelected=filtered.length>0 && filtered.every(o=>selected.includes(o.id));
  const todayKey=dateShift(0);
+ const todayPreviewLabel=new Date(todayKey+'T00:00:00').toLocaleDateString('en-MY',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
  const collectionTodayAmount=rows.filter(o=>o.status!=='cancelled'&&(o.collection_date||o.order_date)===todayKey).reduce((sum,o)=>sum+Number(o.amount||0),0);
  const orderTodayAmount=rows.filter(o=>o.status!=='cancelled'&&(o.order_date||'')===todayKey).reduce((sum,o)=>sum+Number(o.amount||0),0);
  function toggleAll(){setSelected(allFilteredSelected?[]:filtered.map(o=>o.id))}
  return <Shell active="Orders">
-  <div className="top">
-    <div><div className="title">Orders</div><div className="sub">Order management · schedule, status and customer details</div></div>
-    <div style={{display:'flex',gap:8}}><Link className="btn" href="/florists">Manage Florists</Link><Link className="btn" href="/orders/deleted">Deleted History</Link><Link className="btn primary" href="/orders/new">+ New Order</Link></div>
+  <div className="top ordersPageTop">
+    <div className="ordersPageIntro"><span className="eyebrow">MONET GARDEN · SALES MANAGEMENT</span><div className="title">Orders</div><div className="sub">Manage collection schedules, order dates and customer details.</div></div>
+    <div className="ordersTopActions"><Link className="btn" href="/florists">Manage Florists</Link><Link className="btn" href="/orders/deleted">Deleted History</Link></div>
   </div>
   {msg&&<div className="msg">{msg}</div>}
-  <section className="section card ordersTypeBreakdown"><div className="sectionHead"><div><span className="eyebrow">FLORIST SALES MIX</span><h2>This Month · Sales by Item Type</h2><div className="sub">Monthly order quantity and sales by florist product type. Cancelled orders are excluded.</div></div><span className="ordersTypeMonth">{new Date(monthPrefix+'-01T00:00:00').toLocaleDateString('en-MY',{month:'long',year:'numeric'})}</span></div><div className="ordersTypeGrid">{currentMonthTypeRows.map(item=><div className="ordersTypeCard" key={item.name}><span>{item.name}</span><small>{item.orders} {item.orders===1?'order':'orders'} · {item.quantity} {item.quantity===1?'item':'items'}</small><strong>{money(item.sales)}</strong></div>)}{!currentMonthTypeRows.length&&<div className="emptyState">No florist sales for this month.</div>}</div></section>
-  
-  <div className="card">
+ <div className="card">
     <section className="upcomingOrdersPanel">
-    <div className="upcomingOrdersHead"><div><span className="eyebrow">COMING UP</span><h2>Upcoming 7 Days</h2><p>All confirmed and completed orders scheduled for the next seven days.</p></div><div className="upcomingOrdersHeadActions"><div className="upcomingOrdersCount"><strong>{upcoming7.length}</strong><span>Total Orders</span></div><button type="button" className="btn" onClick={()=>setShowUpcoming(v=>!v)}>{showUpcoming?'Hide Schedule':'Show Schedule'}</button></div></div>
-    {showUpcoming&&<div className="upcomingOrdersStrip">{Array.from({length:7},(_,i)=>{const d=dateShift(i);const dayRows=upcoming7.filter(x=>(x.collection_date||x.order_date)===d);const amount=dayRows.reduce((sum,x)=>sum+Number(x.amount||0),0);return <Link href={`/orders?date=${d}&mode=collection`} className="upcomingOrderMini" key={d}><span>{new Date(d+'T00:00:00').toLocaleDateString('en-MY',{weekday:'short'})}</span><strong>{new Date(d+'T00:00:00').toLocaleDateString('en-MY',{day:'2-digit',month:'short'})}</strong><b>{money(amount)}</b><small>{dayRows.length} orders</small></Link>})}{!upcoming7.length&&<div className="emptyState">No upcoming orders in the next seven days.</div>}</div>}
+    <div className="upcomingOrdersHead"><div><span className="eyebrow">COMING UP</span><h2>Upcoming 7 Days</h2><p>Collection schedule · {todayPreviewLabel} and the six days ahead.</p></div><div className="upcomingOrdersHeadActions"><div className="upcomingOrdersCount"><strong>{upcoming7.length}</strong><span>Total Orders</span><small>{todayPreviewLabel}</small></div><button type="button" className="btn" onClick={()=>setShowUpcoming(v=>!v)}>{showUpcoming?'Hide Schedule':'Show Schedule'}</button></div></div>
+    {showUpcoming&&<div className="upcomingOrdersStrip">{Array.from({length:7},(_,i)=>{const d=dateShift(i);const dayRows=upcoming7.filter(x=>(x.collection_date||x.order_date)===d);const amount=dayRows.reduce((sum,x)=>sum+Number(x.amount||0),0);return <Link href={`/orders?date=${d}&mode=collection`} className={d===todayKey?'upcomingOrderMini today':'upcomingOrderMini'} key={d}><span>{d===todayKey?'TODAY':new Date(d+'T00:00:00').toLocaleDateString('en-MY',{weekday:'short'})}</span><strong>{new Date(d+'T00:00:00').toLocaleDateString('en-MY',{day:'2-digit',month:'short'})}</strong><b>{money(amount)}</b><small>{dayRows.length} orders</small></Link>})}{!upcoming7.length&&<div className="emptyState">No upcoming orders in the next seven days.</div>}</div>}
   </section>
-  <div className="orderDateSwitch">
-      <button type="button" className={dateMode==='collection'?'orderDateTile collectionTile active':'orderDateTile collectionTile'} onClick={()=>{setDateMode('collection');setDateFilter('all');setCustomDate('')}}><span>COLLECTION DATE</span><strong>{money(collectionTodayAmount)}</strong><small>Collection today amount</small></button>
-      <button type="button" className={dateMode==='order'?'orderDateTile orderTile active':'orderDateTile orderTile'} onClick={()=>{setDateMode('order');setDateFilter('all');setCustomDate('')}}><span>ORDER DATE</span><strong>{money(orderTodayAmount)}</strong><small>Order date today amount</small></button>
+  <div className="ordersDatePanelHead"><div><span className="eyebrow">ORDER TAG</span><h2>View Orders by Date</h2><p>Select a date type. The list opens on today's date by default.</p></div><span className="ordersDatePreview">{todayPreviewLabel}</span></div>
+    <div className="orderDateSwitch">
+      <button type="button" className={dateMode==='collection'?'orderDateTile collectionTile active':'orderDateTile collectionTile'} onClick={()=>{setDateMode('collection');setDateFilter('today');setCustomDate(todayKey)}}><span>COLLECTION DATE</span><strong>{todayPreviewLabel}</strong><small>Today’s collection amount · {money(collectionTodayAmount)}</small></button>
+      <button type="button" className={dateMode==='order'?'orderDateTile orderTile active':'orderDateTile orderTile'} onClick={()=>{setDateMode('order');setDateFilter('today');setCustomDate(todayKey)}}><span>ORDER DATE</span><strong>{todayPreviewLabel}</strong><small>Today’s order amount · {money(orderTodayAmount)}</small></button>
     </div>
     <div className="sectionHead"><div><h2>{dateMode==='collection'?'Collection Date Orders':'Order Date Orders'}</h2><div className="sub">{dateMode==='collection'?'Filter orders by collection date.':'Filter orders by order date.'}</div></div></div>
     <div className="quickBar">
-      <button className={dateFilter==='today'?'quickActive':''} onClick={()=>{setDateFilter('today');setCustomDate('')}}>Today</button>
+      <button className={dateFilter==='today'?'quickActive':''} onClick={()=>{setDateFilter('today');setCustomDate(todayKey)}}>Today</button>
       <button className={dateFilter==='tomorrow'?'quickActive':''} onClick={()=>{setDateFilter('tomorrow');setCustomDate('')}}>Tomorrow</button>
       <button className={dateFilter==='yesterday'?'quickActive':''} onClick={()=>{setDateFilter('yesterday');setCustomDate('')}}>Yesterday</button>
       <button className={dateFilter==='next7'?'quickActive':''} onClick={()=>{setDateFilter('next7');setCustomDate('')}}>Next 7 Days</button>
@@ -107,4 +107,5 @@ useEffect(()=>{load()},[])
       {!filtered.length&&<div className="emptyState">No orders for this view.</div>}
     </div>
   </div>
+  <section className="section card ordersTypeBreakdown"><div className="sectionHead"><div><span className="eyebrow">FLORIST SALES MIX</span><h2>This Month · Sales by Item Type</h2><div className="sub">Monthly order quantity and sales by florist product type. Cancelled orders are excluded.</div></div><span className="ordersTypeMonth">{new Date(monthPrefix+'-01T00:00:00').toLocaleDateString('en-MY',{month:'long',year:'numeric'})}</span></div><div className="ordersTypeGrid">{currentMonthTypeRows.map(item=><div className="ordersTypeCard" key={item.name}><span>{item.name}</span><small>{item.orders} {item.orders===1?'order':'orders'} · {item.quantity} {item.quantity===1?'item':'items'}</small><strong>{money(item.sales)}</strong></div>)}{!currentMonthTypeRows.length&&<div className="emptyState">No florist sales for this month.</div>}</div></section>
 </Shell>}
