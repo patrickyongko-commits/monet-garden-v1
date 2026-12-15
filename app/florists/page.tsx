@@ -78,10 +78,14 @@ export default function Florists(){
     </div>
     {msg&&<div className="msg">{msg}</div>}
     <div className="card">
-      <div className="sectionHead floristRegisterHeading"><div><h2>Florist Register</h2><div className="sub">Register, edit and manage florist access names.</div></div></div><div style={{display:'flex',gap:10,marginBottom:18}}>
-        <input placeholder="Florist name" value={name} onChange={e=>setName(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')add()}} style={{flex:1,padding:11,border:'1px solid #dfe1e5',borderRadius:8}}/>
-        <input placeholder="HP Number" value={phone} onChange={e=>setPhone(e.target.value)} style={{width:210,padding:11,border:"1px solid #dfe1e5",borderRadius:8}}/><button className="primary" onClick={add}>Add Florist</button>
-      </div>
+      <div className="sectionHead floristRegisterHeading"><div><h2>Florist Register</h2><div className="sub">Register, edit and manage florist contact details.</div></div></div>
+      <form className="registerForm" onSubmit={e=>{e.preventDefault();void add()}}>
+        <div className="form">
+          <div className="field"><label>Florist Name</label><input value={name} onChange={e=>setName(e.target.value)} required placeholder="Enter florist name"/></div>
+          <div className="field"><label>Phone</label><input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Contact number"/></div>
+        </div>
+        <div className="modalActions"><button className="primary" type="submit">Register Florist</button></div>
+      </form>
       <table className="table">
         <thead><tr><th>Florist Name</th><th>HP Number</th><th>Status</th><th style={{textAlign:'right'}}>Actions</th></tr></thead>
         <tbody>
