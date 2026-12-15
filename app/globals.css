@@ -823,3 +823,31 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
  .brandVideoOverlay h1{font-size:38px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.monthComparisonSection{padding:20px;border:1px solid var(--mg-color-border-default);border-radius:16px;background:#fff;box-shadow:var(--mg-shadow-card)}
+.monthComparisonOverall{display:grid;gap:2px;text-align:right}
+.monthComparisonOverall strong{font-size:24px;font-weight:850;letter-spacing:-.045em;color:var(--mg-color-brand-wine)}
+.monthComparisonOverall span{font-size:10px;color:var(--mg-color-text-muted);font-weight:650}
+.monthComparisonGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.monthComparisonCard{display:grid;gap:5px;padding:15px;border:1px solid var(--mg-color-border-default);border-radius:12px;background:#FCF9F8;min-width:0}
+.monthComparisonCard>span{font-size:10px;font-weight:750;color:var(--mg-color-text-secondary)}
+.monthComparisonCard>strong{font-size:21px;font-weight:850;letter-spacing:-.04em;color:var(--mg-color-text-primary);font-variant-numeric:tabular-nums}
+.monthComparisonCard>small{font-size:10px;color:var(--mg-color-text-muted)}
+.monthComparisonCard>b{font-size:11px;font-weight:850}
+.monthComparisonCard>b.positive{color:#28734F}.monthComparisonCard>b.negative{color:#A13443}.monthComparisonCard>b.neutral{color:#8C8586}
+.yearlyChannelReport{overflow:hidden}
+.yearlyChannelTotals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 22px}
+.yearlyChannelTotals>div{display:grid;gap:4px;padding:13px;border:1px solid var(--mg-color-border-default);border-radius:11px;background:#FCF9F8}
+.yearlyChannelTotals span{font-size:10px;color:var(--mg-color-text-muted);font-weight:700}
+.yearlyChannelTotals strong{font-size:16px;color:var(--mg-color-text-primary);font-weight:850;letter-spacing:-.03em}
+.yearlyChannelTotals .grand{background:#F8F0F0;border-color:#EAD7D9}
+.yearlyChannelTotals .grand strong{color:var(--mg-color-brand-wine);font-size:19px}
+.yearlyChannelBars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:9px;align-items:end;padding:6px 0 0}
+.yearlyChannelMonth{display:grid;grid-template-rows:auto 130px auto;gap:7px;min-width:0;text-align:center}
+.yearlyChannelMonth>strong{font-size:9px;color:var(--mg-color-text-secondary);white-space:nowrap}
+.yearlyChannelMonth>span{font-size:10px;color:var(--mg-color-text-muted);font-weight:750}
+.yearlyChannelTrack{height:130px;display:flex;flex-direction:column-reverse;align-items:stretch;justify-content:flex-start;gap:2px;padding:3px;background:#F6F1EF;border-radius:8px;overflow:hidden}
+.yearlyChannelTrack i{display:block;flex-shrink:0;min-height:0;border-radius:3px}
+.yearlyChannelTrack .florist{background:#761F2D}.yearlyChannelTrack .local{background:#B8868D}.yearlyChannelTrack .outstation{background:#D8C1B2}
+@media(max-width:900px){.monthComparisonGrid{grid-template-columns:1fr 1fr}.yearlyChannelTotals{grid-template-columns:1fr 1fr}.yearlyChannelBars{overflow-x:auto;grid-template-columns:repeat(12,minmax(46px,1fr));padding-bottom:6px}}
+@media(max-width:600px){.monthComparisonGrid{grid-template-columns:1fr}.monthComparisonOverall{text-align:left}.yearlyChannelBars{grid-template-columns:repeat(12,minmax(42px,1fr))}.yearlyChannelMonth{grid-template-rows:auto 105px auto}.yearlyChannelTrack{height:105px}.yearlyChannelTotals strong{font-size:14px}}
