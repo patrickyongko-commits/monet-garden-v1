@@ -1146,3 +1146,5 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
  .ordersWorkspace .upcomingOrdersStrip{grid-template-columns:1fr 1fr}
  .ordersWorkspace .upcomingOrderMini{min-height:102px}
 }
+
+.ordersWorkspace + .ordersTypeBreakdown{margin-top:18px!important}
