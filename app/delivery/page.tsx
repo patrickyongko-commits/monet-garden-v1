@@ -301,8 +301,6 @@ export default function DeliveryPage(){
 
 
       <section className="section card deliveryCustomersSection"><div className="sectionHead"><div><span className="eyebrow">CUSTOMER RELATIONSHIPS</span><h2>Customer Performance</h2><div className="sub">Monthly customer order activity and sales. Select any customer to view their delivery history.</div></div><button className="btn" onClick={()=>setShowCustomer(true)}>+ New Customer</button></div><div className="deliveryCustomerGrid">{customerStats.slice(0,16).map(c=><button type="button" className="deliveryCustomerCard" key={c.id} onClick={()=>setCustomerView(c)}><span className="deliveryCustomerTitle">{c.name}</span><span className="deliveryCustomerMeta">{c.orders} {c.orders===1?'order':'orders'}</span><span className="deliveryCustomerSales">{money(c.sales)}</span><span className="deliveryCustomerHint">View customer history →</span></button>)}{!customerStats.length&&<div className="emptyState">No delivery sales for this month.</div>}</div></section>
-        
-      </section>
 
 
 
