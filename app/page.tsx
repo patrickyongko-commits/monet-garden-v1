@@ -10,6 +10,7 @@ const db=supabase
 const iso=(d:Date)=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)}
 const shift=(n:number)=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)}
 const pretty=(s:string)=>s?new Date(s+'T00:00:00').toLocaleDateString('en-MY',{day:'2-digit',month:'short',year:'numeric'}):'-'
+const rm=(n:number)=>'RM '+Number(n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})
 export default function Home(){
  const [user,setUser]=useState<any>(null),[orders,setOrders]=useState<any[]>([]),[deliverySales,setDeliverySales]=useState<any[]>([]),[loading,setLoading]=useState(true),[importMsg,setImportMsg]=useState(''),[isAdmin,setIsAdmin]=useState(false),[brandVideoUrl,setBrandVideoUrl]=useState(''),[brandImageUrl,setBrandImageUrl]=useState(''),[videoBusy,setVideoBusy]=useState(false),[videoMessage,setVideoMessage]=useState(''),[fileRef]=useState(useRef<HTMLInputElement|null>(null)),[quickDate,setQuickDate]=useState('today'),[collectionDateCustom,setCollectionDateCustom]=useState(''),[dashboardTab,setDashboardTab]=useState('collection'),[orderDateQuick,setOrderDateQuick]=useState('today'),[orderDateCustom,setOrderDateCustom]=useState('')
  useEffect(()=>{db.auth.getUser().then(({data})=>{setUser(data.user);if(data.user)load()});const {data}=db.auth.onAuthStateChange((_e,s)=>{setUser(s?.user??null);if(s)load()});return()=>data.subscription.unsubscribe()},[])
