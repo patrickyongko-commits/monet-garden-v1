@@ -220,3 +220,92 @@ input,select,textarea{font-size:14px!important;line-height:1.4}
 .deliveryYearlyReport h2{font-family:Georgia,serif;font-size:22px;margin:4px 0;color:#fff}.deliveryYearlyReport p{font-size:12px;color:#e0cfd1;margin:0}.deliveryYearlyReport .eyebrow{font-size:10px;letter-spacing:.18em;color:#e8cdd1}.deliveryYearlyReport select{min-width:100px;background:#fff;color:#271d1f;border:0;border-radius:8px;padding:9px}
 .deliveryYearlyFigures{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.deliveryYearlyFigures div{padding:14px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.06);display:grid;gap:5px}.deliveryYearlyFigures small{font-size:11px;color:#e4cfd2}.deliveryYearlyFigures strong{font-size:19px;color:#fff;font-variant-numeric:tabular-nums}
 @media(max-width:700px){.deliveryYearlyReport{grid-template-columns:1fr}.deliveryYearlyFigures{grid-template-columns:1fr}.deliveryYearlyReport select{width:100%}}
+
+
+/* MONET GARDEN · unified editorial dashboard refresh */
+:root{--mg-wine:#761f2d;--mg-ink:#171717;--mg-warm:#f7f5f3;--mg-muted:#77716f;--mg-line:#e9e4e1}
+html,body{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--mg-ink)}
+.title,.section h2,.card h2,.top h2{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:680;letter-spacing:-.035em}
+.portalBrand{white-space:nowrap}.portalBrand span{display:block;white-space:nowrap;letter-spacing:.11em;font-size:13px;font-weight:750}.portalBrand small{display:block;white-space:nowrap;font-size:8px;letter-spacing:.17em}
+.side .logo{width:110px!important;height:110px!important;object-fit:contain}
+.side{background:#fff}
+.navGroupLabel{letter-spacing:.15em;text-transform:uppercase}
+.brandVideoHero{margin-bottom:22px}
+.brandVideoFrame.dashboardVideoFrame{height:clamp(410px,52vw,650px);min-height:410px}
+.dashboardMonthGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin:8px 0 24px}
+.dashboardFloristPanel,.dashboardDeliveryPanel{border:1px solid var(--mg-line);border-radius:18px;padding:24px;background:#fff;box-shadow:0 8px 26px rgba(30,20,18,.035);min-width:0}
+.dashboardFloristPanel{background:linear-gradient(145deg,#fff,#faf5f4)}
+.dashboardPanelTitle{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.dashboardPanelTitle .eyebrow,.eyebrow{display:block;font-size:9px;font-weight:800;letter-spacing:.18em;color:#a16b71;text-transform:uppercase}
+.dashboardPanelTitle h2{font-size:22px;margin:5px 0 3px}
+.dashboardPanelTitle p{font-size:12px;color:var(--mg-muted);margin:0}
+.dashboardPanelIcon{display:grid;place-items:center;width:42px;height:42px;background:#f1e4e5;color:var(--mg-wine);border-radius:13px;font-size:22px}
+.dashboardPrimaryMetric{padding:25px 0 20px;border-bottom:1px solid #eadfdd;display:grid;gap:7px}
+.dashboardPrimaryMetric small,.dashboardMetricPair small{font-size:11px;color:var(--mg-muted)}
+.dashboardPrimaryMetric strong{font-size:clamp(27px,3.1vw,38px);letter-spacing:-.045em;color:var(--mg-wine);font-variant-numeric:tabular-nums}
+.dashboardMetricPair{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:17px 0}
+.dashboardMetricPair>div{display:grid;gap:7px;min-width:0}
+.dashboardMetricPair b{font-size:19px;font-variant-numeric:tabular-nums}
+.dashboardConfirmed{display:grid;gap:5px;padding:14px 16px;border-radius:12px;background:#281b1e;color:#fff}
+.dashboardConfirmed span{font-size:11px;color:#e6cfd2}
+.dashboardConfirmed strong{font-size:22px;font-variant-numeric:tabular-nums}
+.dashboardConfirmed small{font-size:10px;color:#c9b8ba}
+.dashboardDeliveryPair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 14px}
+.dashboardDeliveryPair>div{display:grid;gap:8px;background:#faf8f7;border:1px solid var(--mg-line);border-radius:13px;padding:16px;min-width:0}
+.dashboardDeliveryPair>div>span{font-size:9px;font-weight:800;letter-spacing:.13em;color:#8d555e}
+.dashboardDeliveryPair small{font-size:10px;color:var(--mg-muted)}
+.dashboardDeliveryPair strong{font-size:26px;letter-spacing:-.04em}
+.dashboardDeliveryPair b{font-size:15px;font-variant-numeric:tabular-nums}
+.dashboardDeliveryFooter{display:flex;justify-content:space-between;border-top:1px solid var(--mg-line);padding-top:13px;font-size:12px;color:var(--mg-muted)}
+.monthlyOverviewGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.monthlyOverviewCard{padding:15px;border-radius:13px;background:#fff}
+.monthlyOverviewCard>span{letter-spacing:.02em;text-transform:none;color:var(--mg-ink);font-size:12px}
+.monthlyOverviewCard strong{font-size:14px}
+.salesTrendCard{margin-top:20px;background:#fff;border:1px solid var(--mg-line);border-radius:18px;padding:22px}
+.chartControls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.chartControls select,.chartRange input{min-height:38px;border:1px solid var(--mg-line);border-radius:9px;padding:7px 10px;background:#fff}
+.chartRange{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.chartRange label{display:grid;gap:5px;font-size:11px;color:var(--mg-muted)}
+.salesTrendLegend{display:flex;gap:20px;font-size:11px;color:#655b59;margin:16px 0 8px}
+.salesTrendLegend span{display:flex;align-items:center;gap:7px}
+.salesTrendLegend i{width:18px;height:3px;display:inline-block;border-radius:3px}
+.floristLegend{background:#761f2d}.deliveryLegend{background:#b49a78}
+.salesTrendPlot{position:relative;height:245px;margin-left:82px}
+.salesTrendYAxis{position:absolute;left:-82px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:var(--mg-muted)}
+.salesTrendPlot svg{width:100%;height:100%;overflow:visible}
+.chartGridLine{stroke:#eee8e5;stroke-width:1}
+.trendFlorist{fill:none;stroke:#761f2d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.trendDelivery{fill:none;stroke:#b49a78;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.trendFloristDot{fill:#761f2d}.trendDeliveryDot{fill:#b49a78}
+.salesTrendMonths{display:flex;justify-content:space-between;margin-left:82px;font-size:10px;color:var(--mg-muted);padding-top:8px}
+.dashboardTypeBreakdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dashboardTypeBreakdown>div{display:grid;gap:5px;border:1px solid var(--mg-line);background:#fff;border-radius:12px;padding:13px}
+.dashboardTypeBreakdown span{font-size:12px;font-weight:700}.dashboardTypeBreakdown b{font-size:10px;color:var(--mg-muted);font-weight:500}.dashboardTypeBreakdown strong{color:var(--mg-wine);font-size:15px;font-variant-numeric:tabular-nums}
+.deliveryTopActions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.deliveryMonthlyHighlight{background:linear-gradient(135deg,#241719,#632631)}
+.deliveryMonthlyReport{border-radius:16px}
+.deliveryMonthlyReport .dateRangeControls input[type=month]{min-width:155px}
+.deliveryYearlyReport{border-radius:16px}
+.deliveryHero{border-radius:16px}
+.ordersWorkspaceCard{border:1px solid var(--mg-line);border-radius:16px;padding:18px}
+.ordersListGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ordersListGrid .orderCard{border:1px solid var(--mg-line);border-radius:14px;padding:13px;min-width:0;background:#fff}
+.ordersListGrid .orderGroups{gap:0}
+.ordersListGrid .orderGroup{padding:10px 11px}
+.ordersListGrid .orderGroup .groupLabel{font-size:10px}
+.ordersListGrid .orderGroup .groupMain strong{font-size:12px}
+.ordersListGrid .groupSub,.ordersListGrid .paymentLines{font-size:10px}
+.ordersListGrid .collectionDate{font-size:14px!important}
+.ordersListGrid .collectionTime{font-size:10px}
+.ordersListGrid .orderActionBar{padding-top:9px;margin-top:8px;gap:6px}
+.orderCardsHead{padding-bottom:12px}
+.driverTopActions{display:flex;gap:8px;flex-wrap:wrap}
+.loginMediaSettings{margin-top:18px}
+.loginPage{grid-template-columns:minmax(0,1.25fr) minmax(360px,.75fr)}
+.loginPanel{padding:42px clamp(24px,3vw,54px)}
+.loginLogoWrap{margin-bottom:38px}
+.loginLogoText strong{white-space:nowrap;font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:18px;letter-spacing:.01em;font-weight:800}
+.loginLogoText span{white-space:nowrap;font-size:8px;letter-spacing:.13em}
+.loginTitle{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:700}
+@media(max-width:1100px){.dashboardMonthGrid{grid-template-columns:1fr}.dashboardTypeBreakdown{grid-template-columns:repeat(2,minmax(0,1fr))}.monthlyOverviewGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.ordersListGrid{grid-template-columns:1fr}.dashboardTypeBreakdown{grid-template-columns:1fr}.dashboardDeliveryPair{grid-template-columns:1fr}.dashboardMetricPair{grid-template-columns:1fr 1fr}.brandVideoFrame.dashboardVideoFrame{height:340px;min-height:340px}.loginPage{grid-template-columns:1fr}.loginPanel{padding:32px 24px 72px}.loginLogoWrap{margin-bottom:30px}.loginLogoText strong{font-size:16px}.deliveryTopActions{justify-content:flex-start}}
