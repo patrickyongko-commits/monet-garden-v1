@@ -60,7 +60,7 @@ useEffect(()=>{load()},[])
   
   <div className="card">
     <section className="upcomingOrdersPanel">
-    <div className="upcomingOrdersHead"><div><span className="eyebrow">COMING UP</span><h2>Upcoming 7 Days</h2><p>All confirmed and completed orders scheduled for the next seven days.</p></div><button type="button" className="btn" onClick={()=>setShowUpcoming(v=>!v)}>{showUpcoming?'Hide':'Show'} · {upcoming7.length} orders</button></div>
+    <div className="upcomingOrdersHead"><div><span className="eyebrow">COMING UP</span><h2>Upcoming 7 Days</h2><p>All confirmed and completed orders scheduled for the next seven days.</p></div><div className="upcomingOrdersHeadActions"><div className="upcomingOrdersCount"><strong>{upcoming7.length}</strong><span>Total Orders</span></div><button type="button" className="btn" onClick={()=>setShowUpcoming(v=>!v)}>{showUpcoming?'Hide Schedule':'Show Schedule'}</button></div></div>
     {showUpcoming&&<div className="upcomingOrdersStrip">{Array.from({length:7},(_,i)=>{const d=dateShift(i);const dayRows=upcoming7.filter(x=>(x.collection_date||x.order_date)===d);const amount=dayRows.reduce((sum,x)=>sum+Number(x.amount||0),0);return <Link href={`/orders?date=${d}&mode=collection`} className="upcomingOrderMini" key={d}><span>{new Date(d+'T00:00:00').toLocaleDateString('en-MY',{weekday:'short'})}</span><strong>{new Date(d+'T00:00:00').toLocaleDateString('en-MY',{day:'2-digit',month:'short'})}</strong><b>{money(amount)}</b><small>{dayRows.length} orders</small></Link>})}{!upcoming7.length&&<div className="emptyState">No upcoming orders in the next seven days.</div>}</div>}
   </section>
   <div className="orderDateSwitch">
