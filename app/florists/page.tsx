@@ -9,7 +9,7 @@ const db=supabase
 
 export default function Florists(){
   const [rows,setRows]=useState<any[]>([])
-  const [name,setName]=useState('')
+  const [name,setName]=useState(''),[phone,setPhone]=useState(''),[editingPhone,setEditingPhone]=useState('')
   const [editingId,setEditingId]=useState<string|null>(null)
   const [editingName,setEditingName]=useState('')
   const [msg,setMsg]=useState('')
@@ -46,16 +46,16 @@ export default function Florists(){
     setMsg('')
     const value=name.trim()
     if(!value){setMsg('Please enter a florist name.');return}
-    const {error}=await db.from('florists').insert({name:value,active:true})
+    const {error}=await db.from('florists').insert({name:value,phone:phone.trim()||null,active:true})
     if(error)setMsg(error.message)
-    else{setName('');setMsg('Florist added successfully.');load()}
+    else{setName('');setPhone('');setMsg('Florist added successfully.');load()}
   }
-  function startEdit(x:any){setEditingId(x.id);setEditingName(x.name);setMsg('')}
-  function cancelEdit(){setEditingId(null);setEditingName('')}
+  function startEdit(x:any){setEditingId(x.id);setEditingName(x.name);setEditingPhone(x.phone||'');setMsg('')}
+  function cancelEdit(){setEditingId(null);setEditingName('');setEditingPhone('')}
   async function saveEdit(){
     const value=editingName.trim()
     if(!editingId||!value){setMsg('Please enter a florist name.');return}
-    const {error}=await db.from('florists').update({name:value}).eq('id',editingId)
+    const {error}=await db.from('florists').update({name:value,phone:editingPhone.trim()||null}).eq('id',editingId)
     if(error)setMsg(error.message)
     else{cancelEdit();setMsg('Florist name updated successfully.');load()}
   }
@@ -78,14 +78,15 @@ export default function Florists(){
     {msg&&<div className="msg">{msg}</div>}
     <div className="card">
       <div className="sectionHead floristRegisterHeading"><div><h2>Florist Register</h2><div className="sub">Register, edit and manage florist access names.</div></div></div><div style={{display:'flex',gap:10,marginBottom:18}}>
-        <input placeholder="New florist name" value={name} onChange={e=>setName(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')add()}} style={{flex:1,padding:11,border:'1px solid #dfe1e5',borderRadius:8}}/>
-        <button className="primary" onClick={add}>Add Florist</button>
+        <input placeholder="Florist name" value={name} onChange={e=>setName(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')add()}} style={{flex:1,padding:11,border:'1px solid #dfe1e5',borderRadius:8}}/>
+        <input placeholder="HP Number" value={phone} onChange={e=>setPhone(e.target.value)} style={{width:210,padding:11,border:"1px solid #dfe1e5",borderRadius:8}}/><button className="primary" onClick={add}>Add Florist</button>
       </div>
       <table className="table">
-        <thead><tr><th>Name</th><th>Status</th><th style={{textAlign:'right'}}>Actions</th></tr></thead>
+        <thead><tr><th>Florist Name</th><th>HP Number</th><th>Status</th><th style={{textAlign:'right'}}>Actions</th></tr></thead>
         <tbody>
           {rows.map(x=><tr key={x.id}>
             <td>{editingId===x.id?<input autoFocus value={editingName} onChange={e=>setEditingName(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')saveEdit();if(e.key==='Escape')cancelEdit()}} style={{width:'100%',padding:8,border:'1px solid #dfe1e5',borderRadius:8}}/>:x.name}</td>
+            <td>{editingId===x.id?<input value={editingPhone} onChange={e=>setEditingPhone(e.target.value)} placeholder="HP Number" style={{width:'100%',padding:8,border:'1px solid #dfe1e5',borderRadius:8}}/>:(x.phone||'—')}</td>
             <td>{x.active?'Active':'Inactive'}</td>
             <td style={{textAlign:'right'}}>
               {editingId===x.id
@@ -93,7 +94,7 @@ export default function Florists(){
                 : <div style={{display:'inline-flex',gap:7}}><button onClick={()=>startEdit(x)}>Edit</button><button onClick={()=>toggle(x.id,x.active)}>{x.active?'Deactivate':'Activate'}</button><button className="danger" onClick={()=>remove(x)}>Delete</button></div>}
             </td>
           </tr>)}
-          {!rows.length&&<tr><td colSpan={3} className="sub">No florists registered yet.</td></tr>}
+          {!rows.length&&<tr><td colSpan={4} className="sub">No florists registered yet.</td></tr>}
         </tbody>
       </table>
     </div>
