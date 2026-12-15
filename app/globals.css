@@ -1027,3 +1027,61 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
   .dashboardFloristPanel,.dashboardDeliveryPanel{padding:19px!important}
   .upcomingOrdersHeadActions{width:100%;justify-content:space-between}
 }
+
+/* Dashboard + Orders information layout */
+.mergedKpiBox{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;
+ padding:13px 16px!important;margin-top:18px!important;
+ border:1px solid rgba(255,255,255,.2)!important;border-radius:14px!important;
+ background:rgba(35,10,17,.42)!important;overflow:hidden!important;
+}
+.mergedKpiBox>div{display:grid;align-content:center;gap:7px;min-width:0;padding:2px 15px}
+.mergedKpiBox>div:first-child{padding-left:2px;border-right:1px solid rgba(255,255,255,.2)}
+.mergedKpiBox>div:last-child{padding-right:2px;padding-left:19px}
+.mergedKpiBox small{font-size:10px!important;line-height:1.35!important;color:#F0DCE0!important}
+.mergedKpiBox b{font-size:clamp(15px,1.5vw,20px)!important;font-weight:850!important;line-height:1.2!important;letter-spacing:-.025em!important;color:#fff!important;white-space:normal!important;overflow-wrap:anywhere}
+.dashboardMonthGrid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;align-items:stretch!important}
+.dashboardFloristPanel,.dashboardDeliveryPanel{height:100%;min-width:0}
+.dashboardDeliveryPair{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:10px!important}
+.dashboardDeliveryPanel .dashboardDeliveryPair>div{min-width:0;align-content:start}
+.monthComparisonSection{margin-top:18px!important}
+.monthComparisonSection .monthComparisonCard{min-width:0}
+.ordersTypeBreakdown{margin:0 0 16px!important;padding:16px!important}
+.ordersTypeBreakdown .sectionHead{align-items:center!important;margin-bottom:12px}
+.ordersTypeMonth{font-size:11px;font-weight:800;color:#761F2D;white-space:nowrap}
+.ordersTypeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:9px;align-items:stretch}
+.ordersTypeCard{display:grid;align-content:space-between;gap:6px;min-width:0;min-height:94px;padding:12px 13px;border:1px solid #E9DFDF;border-radius:11px;background:linear-gradient(145deg,#fff,#FCF8F7)}
+.ordersTypeCard>span{font-size:11px;font-weight:800;line-height:1.3;color:#34282B;overflow-wrap:anywhere}
+.ordersTypeCard>small{font-size:9px;color:#877B7D}
+.ordersTypeCard>strong{font-size:15px;font-weight:850;line-height:1.15;color:#761F2D;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.floristMonthlyCommission{overflow:hidden}
+.floristMonthCommissionKpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.floristMonthCommissionKpis>div{display:grid;align-content:center;gap:5px;padding:13px;border:1px solid #E9DFDF;border-radius:11px;background:#FCF9F8;min-width:0}
+.floristMonthCommissionKpis small{font-size:9px;color:#817678;font-weight:750;letter-spacing:.04em}
+.floristMonthCommissionKpis strong{font-size:15px;color:#2A2223;font-weight:850;line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.floristMonthCommissionKpis>div.primary{background:linear-gradient(140deg,#4B111D,#761F2D);border-color:#761F2D}
+.floristMonthCommissionKpis>div.primary small,.floristMonthCommissionKpis>div.primary strong{color:#fff}
+@media(max-width:1050px){
+ .dashboardMonthGrid{grid-template-columns:1fr!important}
+ .floristMonthCommissionKpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ordersTypeGrid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+}
+@media(max-width:700px){
+ .mergedKpiBox{grid-template-columns:1fr!important;gap:10px!important;padding:12px!important}
+ .mergedKpiBox>div{padding:2px!important}
+ .mergedKpiBox>div:first-child{border-right:0;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:11px!important}
+ .mergedKpiBox>div:last-child{padding-top:1px!important}
+ .dashboardDeliveryPair{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .ordersTypeGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .ordersTypeCard{min-height:88px;padding:10px}
+ .floristMonthCommissionKpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .ordersTypeBreakdown .sectionHead{align-items:flex-start!important}
+ .ordersTypeMonth{align-self:flex-start}
+}
+@media(max-width:390px){
+ .dashboardDeliveryPair{grid-template-columns:1fr!important}
+ .ordersTypeGrid{grid-template-columns:1fr 1fr}
+ .ordersTypeCard>strong{font-size:13px}
+ .floristMonthCommissionKpis>div{padding:10px}
+ .floristMonthCommissionKpis strong{font-size:13px}
+}
