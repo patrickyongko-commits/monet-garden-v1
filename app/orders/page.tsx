@@ -1,7 +1,8 @@
 'use client'
 import Image from 'next/image'
 import Link from 'next/link'
-import {useEffect,useMemo,useState} from 'react'
+import {useEffect,useMemo,useState,Suspense} from 'react'
+import {useSearchParams} from 'next/navigation'
 import {supabase} from '@/lib/supabase'
 import Shell from '@/components/Shell'
 const db=supabase
@@ -11,6 +12,10 @@ const iso=(d:Date)=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);r
 const dateShift=(n:number)=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)}
 const money=(n:number)=>'RM '+Number(n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})
 export default function Orders(){
+ return <Suspense fallback={<Shell active='Orders'><div className='card'>Loading orders…</div></Shell>}><OrdersContent/></Suspense>
+}
+function OrdersContent(){
+ const params=useSearchParams();
  const [rows,setRows]=useState<any[]>([]),[q,setQ]=useState(''),[msg,setMsg]=useState(''),[dateMode,setDateMode]=useState<'collection'|'order'>('collection'),[dateFilter,setDateFilter]=useState('today'),[customDate,setCustomDate]=useState(''),[selected,setSelected]=useState<string[]>([])
  function statusLabel(v:string){return statusOptions.find(x=>x[0]===v)?.[1]||v||'Select Status'}
  async function updateStatus(id:string,status:string){const {error}=await db.from('orders').update({status}).eq('id',id);if(error)setMsg(error.message);else setRows(x=>x.map(o=>o.id===id?{...o,status}:o))}
@@ -36,12 +41,13 @@ useEffect(()=>{load()},[])
  const filtered=useMemo(()=>rows.filter(o=>{const d=dateMode==='order'?(o.order_date||''):(o.collection_date||o.order_date||'');const dateOk=dateFilter==='all'||(dateFilter==='today'?d===dateShift(0):dateFilter==='tomorrow'?d===dateShift(1):dateFilter==='yesterday'?d===dateShift(-1):dateFilter==='next7'?d>=dateShift(0)&&d<=dateShift(6):d===customDate);return dateOk&&JSON.stringify(o).toLowerCase().includes(q.toLowerCase())}).sort((a,b)=>{const ad=(dateMode==='order'?(a.order_date||''):(a.collection_date||a.order_date||''))||'9999-12-31',bd=(dateMode==='order'?(b.order_date||''):(b.collection_date||b.order_date||''))||'9999-12-31';if(ad!==bd)return ad.localeCompare(bd);return (a.time_from||'99:99').localeCompare(b.time_from||'99:99')}),[rows,q,dateFilter,customDate,dateMode])
  const upcoming7=useMemo(()=>rows.filter(o=>o.status!=='cancelled'&&(o.collection_date||o.order_date)>=dateShift(0)&&(o.collection_date||o.order_date)<=dateShift(6)).sort((a,b)=>(a.collection_date||a.order_date||'').localeCompare(b.collection_date||b.order_date||'')),[rows]);
  const [showUpcoming,setShowUpcoming]=useState(true);
+ useEffect(()=>{const targetDate=params.get('date');if(targetDate){setDateMode(params.get('mode')==='order'?'order':'collection');setDateFilter('custom');setCustomDate(targetDate)}},[params]);
  const activeRows=rows.filter(o=>o.status!=='cancelled');
  const totalRevenue=activeRows.reduce((s,o)=>s+Number(o.amount||0),0);
  const now=new Date(); const monthPrefix=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
  const thisMonthRevenue=activeRows.filter(o=>(o.order_date||'').startsWith(monthPrefix)).reduce((s,o)=>s+Number(o.amount||0),0);
  const allFilteredSelected=filtered.length>0 && filtered.every(o=>selected.includes(o.id));
- const todayKey=dateShift(0); const [searchParams,setSearchParams]=useState('');
+ const todayKey=dateShift(0);
  const collectionTodayAmount=rows.filter(o=>o.status!=='cancelled'&&(o.collection_date||o.order_date)===todayKey).reduce((sum,o)=>sum+Number(o.amount||0),0);
  const orderTodayAmount=rows.filter(o=>o.status!=='cancelled'&&(o.order_date||'')===todayKey).reduce((sum,o)=>sum+Number(o.amount||0),0);
  function toggleAll(){setSelected(allFilteredSelected?[]:filtered.map(o=>o.id))}
@@ -55,7 +61,7 @@ useEffect(()=>{load()},[])
   <div className="card">
     <section className="upcomingOrdersPanel">
     <div className="upcomingOrdersHead"><div><span className="eyebrow">COMING UP</span><h2>Upcoming 7 Days</h2><p>All confirmed and completed orders scheduled for the next seven days.</p></div><button type="button" className="btn" onClick={()=>setShowUpcoming(v=>!v)}>{showUpcoming?'Hide':'Show'} · {upcoming7.length} orders</button></div>
-    {showUpcoming&&<div className="upcomingOrdersStrip">{upcoming7.map(x=><Link href={`/orders/new?edit=${x.id}`} className="upcomingOrderMini" key={x.id}><span>{x.collection_date||x.order_date}</span><strong>{x.customer_name||'Unnamed Customer'}</strong><small>{x.order_type||'Order'} · RM {Number(x.amount||0).toFixed(2)}</small></Link>)}{!upcoming7.length&&<div className="emptyState">No upcoming orders in the next seven days.</div>}</div>}
+    {showUpcoming&&<div className="upcomingOrdersStrip">{Array.from({length:7},(_,i)=>{const d=dateShift(i);const dayRows=upcoming7.filter(x=>(x.collection_date||x.order_date)===d);const amount=dayRows.reduce((sum,x)=>sum+Number(x.amount||0),0);return <Link href={`/orders?date=${d}&mode=collection`} className="upcomingOrderMini" key={d}><span>{new Date(d+'T00:00:00').toLocaleDateString('en-MY',{weekday:'short'})}</span><strong>{new Date(d+'T00:00:00').toLocaleDateString('en-MY',{day:'2-digit',month:'short'})}</strong><b>{money(amount)}</b><small>{dayRows.length} orders</small></Link>})}{!upcoming7.length&&<div className="emptyState">No upcoming orders in the next seven days.</div>}</div>}
   </section>
   <div className="orderDateSwitch">
       <button type="button" className={dateMode==='collection'?'orderDateTile collectionTile active':'orderDateTile collectionTile'} onClick={()=>{setDateMode('collection');setDateFilter('all');setCustomDate('')}}><span>COLLECTION DATE</span><strong>{money(collectionTodayAmount)}</strong><small>Collection today amount</small></button>
