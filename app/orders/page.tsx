@@ -75,7 +75,7 @@ useEffect(()=>{load()},[])
       <button className={dateFilter==='tomorrow'?'quickActive':''} onClick={()=>{setDateFilter('tomorrow');setCustomDate('')}}>Tomorrow</button>
       <button className={dateFilter==='yesterday'?'quickActive':''} onClick={()=>{setDateFilter('yesterday');setCustomDate('')}}>Yesterday</button>
       <button className={dateFilter==='next7'?'quickActive':''} onClick={()=>{setDateFilter('next7');setCustomDate('')}}>Next 7 Days</button>
-      <button className={dateFilter==='custom'?'quickActive':'btn'} onClick={()=>setDateFilter('custom')}>Custom Date</button>
+      <button className={dateFilter==='custom'?'quickActive':'btn'} onClick={()=>{setDateFilter('custom');setCustomDate(customDate||todayKey)}}>Custom Date</button>
       {dateFilter==='custom'&&<input aria-label={dateMode==='collection'?'Select collection date':'Select order date'} type="date" value={customDate} onChange={e=>setCustomDate(e.target.value)}/>}
       <button className={dateFilter==='all'?'quickActive':''} onClick={()=>{setDateFilter('all');setCustomDate('')}}>All Dates</button>
     </div>
