@@ -48,7 +48,7 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
  const chartRows=Array.from({length:12},(_,i)=>{const month=`${chartYear}-${String(i+1).padStart(2,'0')}`;return {month,florist:activeOrders.filter(o=>(o.order_date||'').startsWith(month)).reduce((s,o)=>s+Number(o.amount||0),0),delivery:deliverySales.filter(o=>o.status!=='cancelled'&&(o.order_date||'').startsWith(month)).reduce((s,o)=>s+Number(o.sales_amount||0),0)}});
  const visibleChartRows=chartMode==='year'?chartRows:chartRows.filter(x=>x.month>=chartFrom&&x.month<=chartTo);
  const chartMax=Math.max(1,...visibleChartRows.map(x=>Math.max(x.florist,x.delivery)));
- const [chartHover,setChartHover]=useState<{month:string;series:string;amount:number}|null>(null);
+ const [chartHover,setChartHover]=useState<{month:string;series:string;amount:number;left:number;top:number}|null>(null);
  const chartPoint=(value:number,index:number)=>{const x=visibleChartRows.length<=1?450:(index/(visibleChartRows.length-1))*900;const y=242-(value/chartMax)*224;return `${x},${y}`};
  const floristPoints=visibleChartRows.map((x,i)=>chartPoint(x.florist,i)).join(' ');
  const deliveryPoints=visibleChartRows.map((x,i)=>chartPoint(x.delivery,i)).join(' ');
