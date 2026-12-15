@@ -55,6 +55,13 @@ export default function DriversPortal(){
   setSaving(false)
  }
  function editDriver(d:Driver){setEditingId(d.id);setForm({driver_name:d.driver_name,phone:d.phone||'',remarks:d.remarks||''});window.scrollTo({top:0,behavior:'smooth'})}
+ async function deleteDriver(d:Driver){
+  if(!window.confirm(`Delete driver "${d.driver_name}" from the active register? Existing delivery records and commission history will be retained.`))return;
+  setSaving(true);setMessage('');
+  const {error}=await db.from('drivers').update({is_active:false}).eq('id',d.id);
+  if(error)setMessage(error.message);else{if(editingId===d.id)reset();setMessage('Driver removed from the active register. Historical deliveries are preserved.');await load()}
+  setSaving(false);
+ }
  async function toggleDriver(d:Driver){
   const {error}=await db.from('drivers').update({is_active:!d.is_active}).eq('id',d.id)
   if(error)setMessage(error.message);else{setMessage(d.is_active?'Driver marked inactive.':'Driver activated.');load()}
@@ -93,7 +100,7 @@ export default function DriversPortal(){
     <div className="field"><label>Phone</label><input value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})} placeholder="Contact number"/></div>
     <div className="field full"><label>Remarks</label><input value={form.remarks} onChange={e=>setForm({...form,remarks:e.target.value})} placeholder="Optional notes"/></div>
    </div><div className="modalActions">{editingId&&<button type="button" className="btn" onClick={reset}>Cancel Edit</button>}<button className="primary" disabled={saving}>{saving?'Saving…':editingId?'Save Driver':'Register Driver'}</button></div></form>
-   <div className="tableWrap"><table className="table"><thead><tr><th>Driver</th><th>Phone</th><th>Remarks</th><th>Status</th><th>Actions</th></tr></thead><tbody>{drivers.map(d=><tr key={d.id}><td><strong>{d.driver_name}</strong></td><td>{d.phone||'—'}</td><td>{d.remarks||'—'}</td><td>{d.is_active?'Active':'Inactive'}</td><td><div className="miniActions"><button className="btn" onClick={()=>editDriver(d)}>Edit</button><button className="btn" onClick={()=>toggleDriver(d)}>{d.is_active?'Deactivate':'Activate'}</button></div></td></tr>)}{!drivers.length&&<tr><td colSpan={5}>No drivers registered.</td></tr>}</tbody></table></div>
+   <div className="tableWrap"><table className="table"><thead><tr><th>Driver</th><th>Phone</th><th>Remarks</th><th>Status</th><th>Actions</th></tr></thead><tbody>{drivers.map(d=><tr key={d.id}><td><strong>{d.driver_name}</strong></td><td>{d.phone||'—'}</td><td>{d.remarks||'—'}</td><td>{d.is_active?'Active':'Inactive'}</td><td><div className="miniActions"><button className="btn" onClick={()=>editDriver(d)}>Edit</button><button className="btn" onClick={()=>toggleDriver(d)}>{d.is_active?'Deactivate':'Activate'}</button><button className="danger" onClick={()=>deleteDriver(d)} disabled={saving||!d.is_active}>Delete</button></div></td></tr>)}{!drivers.length&&<tr><td colSpan={5}>No drivers registered.</td></tr>}</tbody></table></div>
   </section>
   <section className="section card"><div className="sectionHead"><div><h2>Commission Settings</h2><div className="sub">Set the default fixed commission for new delivery records. Existing records retain the commission saved when they were created.</div>{commissionSettingsUpdatedAt&&<div className="rateLastUpdated">Last saved · {new Date(commissionSettingsUpdatedAt).toLocaleString('en-MY',{dateStyle:'medium',timeStyle:'short'})}</div>}</div><button className="primary" onClick={saveCommissionSettings} disabled={saving}>{saving?'Saving…':'Save Commission Settings'}</button></div><div className="form"><div className="field"><label>Local Commission / Trip (RM)</label><input type="number" min="0" step="0.01" value={localCommissionDefault} onChange={e=>setLocalCommissionDefault(Number(e.target.value))}/></div><div className="field"><label>Outstation Commission / Box (RM)</label><input type="number" min="0" step="0.01" value={outstationCommissionPerBox} onChange={e=>setOutstationCommissionPerBox(Number(e.target.value))}/></div></div></section>
   <section className="section card driverMonthlyCommission">
