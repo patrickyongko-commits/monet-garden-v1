@@ -309,3 +309,37 @@ html,body{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-s
 .loginTitle{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:700}
 @media(max-width:1100px){.dashboardMonthGrid{grid-template-columns:1fr}.dashboardTypeBreakdown{grid-template-columns:repeat(2,minmax(0,1fr))}.monthlyOverviewGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.ordersListGrid{grid-template-columns:1fr}.dashboardTypeBreakdown{grid-template-columns:1fr}.dashboardDeliveryPair{grid-template-columns:1fr}.dashboardMetricPair{grid-template-columns:1fr 1fr}.brandVideoFrame.dashboardVideoFrame{height:340px;min-height:340px}.loginPage{grid-template-columns:1fr}.loginPanel{padding:32px 24px 72px}.loginLogoWrap{margin-bottom:30px}.loginLogoText strong{font-size:16px}.deliveryTopActions{justify-content:flex-start}}
+
+/* Follow-up refinement */
+.loginVisualFallback{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,#75424a 0%,#3d2027 45%,#1c1315 100%)}
+.loginVisualVideo{opacity:0;transition:opacity .35s ease}
+.loginVisualVideo.isPlaying{opacity:1}
+.brandVideoBg{opacity:0;transition:opacity .35s ease}
+.brandVideoBg.isPlaying{opacity:1}
+.passwordInputWrap{position:relative;width:100%}
+.passwordInputWrap input{padding-right:72px!important}
+.showPasswordButton{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:#f4eeee;color:#761f2d;border-radius:7px;padding:7px 10px;font-size:11px;font-weight:800;cursor:pointer}
+.showPasswordButton:hover{background:#eadcde}
+.orderDateSwitch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:3px 0 20px}
+.orderDateTile{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;padding:17px 20px;border:1px solid #e8dfe0;border-radius:15px;text-align:left;background:linear-gradient(135deg,#fff8f8,#f6eeee);cursor:pointer;transition:all .18s ease;color:#33272a}
+.orderDateTile span{font-size:10px;letter-spacing:.14em;font-weight:850;color:#8e6067}
+.orderDateTile strong{font-size:23px;letter-spacing:-.035em;color:#761f2d;font-variant-numeric:tabular-nums}
+.orderDateTile small{font-size:11px;color:#847679}
+.orderDateTile.orderTile{background:linear-gradient(135deg,#f8f7f3,#efede7);border-color:#e8e4dc}
+.orderDateTile.orderTile span{color:#8a795d}
+.orderDateTile.orderTile strong{color:#6c5638}
+.orderDateTile.active{border-color:#761f2d;box-shadow:0 0 0 2px rgba(118,31,45,.09),0 8px 20px rgba(48,24,28,.06);transform:translateY(-1px)}
+.ordersSearchRow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.ordersSelectAllBar{display:flex;align-items:center;gap:16px;min-height:42px;margin-top:10px;padding:9px 14px;border:1px solid #eee5e4;border-radius:10px;background:#faf7f6;font-size:11px;color:#786e6d}
+.ordersSelectAllBar .selectAllControl{display:flex;align-items:center;gap:8px;font-weight:750;color:#5c343b}
+.deliveryCustomerGrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.deliveryCustomerCard{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;min-height:126px;padding:13px 12px;text-align:left;border:1px solid #e8e0df;border-radius:13px;background:linear-gradient(145deg,#fff,#faf6f5);cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.deliveryCustomerCard:hover{transform:translateY(-2px);border-color:#c9aeb1;box-shadow:0 8px 18px rgba(52,27,31,.07)}
+.deliveryCustomerTitle{font-size:12px;font-weight:800;line-height:1.35;color:#2c2525;overflow-wrap:anywhere}
+.deliveryCustomerMeta{font-size:10px;color:#817576}
+.deliveryCustomerSales{font-size:14px;font-weight:850;color:#761f2d;font-variant-numeric:tabular-nums}
+.deliveryCustomerHint{font-size:9px;color:#9a777b;margin-top:auto}
+.floristRegisterHeading{margin-bottom:10px}
+@media(max-width:1400px){.deliveryCustomerGrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:1100px){.deliveryCustomerGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.orderDateSwitch{grid-template-columns:1fr}.deliveryCustomerGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ordersSelectAllBar{flex-wrap:wrap}}
