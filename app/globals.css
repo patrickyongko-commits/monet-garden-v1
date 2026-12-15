@@ -574,3 +574,11 @@ html,body{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-s
 .historySixMonth strong{font-size:11px;color:#605659}
 @media(max-width:980px){.top3CustomerShowcase{grid-template-columns:1fr}.deliveryCombinedGrid{grid-template-columns:1fr}.historySixGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.deliveryMonthlyHighlight{padding-right:90px!important}.deliveryMonthlyHighlight:after{right:12px;width:66px;height:66px}.deliveryCombinedType{grid-template-columns:44px 1fr;padding:13px}.deliveryCombinedIcon{width:40px;height:40px}.deliveryCombinedFooter button{flex:1}.historySixGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.historySixMonth{grid-template-rows:auto 110px auto}.historySixTrack{height:110px}.brandVideoOverlay h1{font-size:clamp(42px,9vw,62px)!important}.loginVisualContent{left:26px;right:26px}.loginVisualTitle{font-size:clamp(40px,11vw,60px)!important}}
+
+.deliveryTypeGrid{display:none!important}
+.deliveryCustomersSection{padding:18px!important}
+.deliveryCustomersSection .deliveryCustomerGrid{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:9px!important}
+.deliveryCustomersSection .deliveryCustomerCard{min-width:0!important;min-height:106px!important}
+@media(max-width:1200px){.deliveryCustomersSection .deliveryCustomerGrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:760px){.deliveryCustomersSection .deliveryCustomerGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.deliveryCombinedGrid{grid-template-columns:1fr}.deliveryCombinedType{grid-template-columns:42px 1fr}.deliveryCombinedFooter{gap:6px}}
+@media(max-width:420px){.deliveryCombinedType{grid-template-columns:1fr}.deliveryCombinedIcon{width:38px;height:38px}.deliveryCombinedFooter button{font-size:10px;padding:8px 9px}}
