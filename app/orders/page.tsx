@@ -38,6 +38,9 @@ useEffect(()=>{load()},[])
  const now=new Date(); const monthPrefix=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
  const thisMonthRevenue=activeRows.filter(o=>(o.order_date||'').startsWith(monthPrefix)).reduce((s,o)=>s+Number(o.amount||0),0);
  const allFilteredSelected=filtered.length>0 && filtered.every(o=>selected.includes(o.id));
+ const todayKey=dateShift(0);
+ const collectionTodayAmount=rows.filter(o=>o.status!=='cancelled'&&(o.collection_date||o.order_date)===todayKey).reduce((sum,o)=>sum+Number(o.amount||0),0);
+ const orderTodayAmount=rows.filter(o=>o.status!=='cancelled'&&(o.order_date||'')===todayKey).reduce((sum,o)=>sum+Number(o.amount||0),0);
  function toggleAll(){setSelected(allFilteredSelected?[]:filtered.map(o=>o.id))}
  return <Shell active="Orders">
   <div className="top">
@@ -47,11 +50,11 @@ useEffect(()=>{load()},[])
   {msg&&<div className="msg">{msg}</div>}
   
   <div className="card">
-    <div className="dashboardTabs" style={{display:'flex',gap:8,borderBottom:'1px solid #eee',paddingBottom:12,marginBottom:16,flexWrap:'wrap'}}>
-      <button className={dateMode==='collection'?'quickActive':'btn'} onClick={()=>{setDateMode('collection');setDateFilter('all');setCustomDate('')}}>Collection Date</button>
-      <button className={dateMode==='order'?'quickActive':'btn'} onClick={()=>{setDateMode('order');setDateFilter('all');setCustomDate('')}}>Order Date</button>
+    <div className="orderDateSwitch">
+      <button type="button" className={dateMode==='collection'?'orderDateTile collectionTile active':'orderDateTile collectionTile'} onClick={()=>{setDateMode('collection');setDateFilter('all');setCustomDate('')}}><span>COLLECTION DATE</span><strong>{money(collectionTodayAmount)}</strong><small>Collection today amount</small></button>
+      <button type="button" className={dateMode==='order'?'orderDateTile orderTile active':'orderDateTile orderTile'} onClick={()=>{setDateMode('order');setDateFilter('all');setCustomDate('')}}><span>ORDER DATE</span><strong>{money(orderTodayAmount)}</strong><small>Order date today amount</small></button>
     </div>
-    <div className="sectionHead"><div><h2>{dateMode==='collection'?'Collection Date':'Order Date'}</h2><div className="sub">{dateMode==='collection'?'Find orders by Collection Date.':'Find orders by Order Date.'}</div></div></div>
+    <div className="sectionHead"><div><h2>{dateMode==='collection'?'Collection Date Orders':'Order Date Orders'}</h2><div className="sub">{dateMode==='collection'?'Filter orders by collection date.':'Filter orders by order date.'}</div></div></div>
     <div className="quickBar">
       <button className={dateFilter==='today'?'quickActive':''} onClick={()=>{setDateFilter('today');setCustomDate('')}}>Today</button>
       <button className={dateFilter==='tomorrow'?'quickActive':''} onClick={()=>{setDateFilter('tomorrow');setCustomDate('')}}>Tomorrow</button>
@@ -61,9 +64,10 @@ useEffect(()=>{load()},[])
       {dateFilter==='custom'&&<input aria-label={dateMode==='collection'?'Select collection date':'Select order date'} type="date" value={customDate} onChange={e=>setCustomDate(e.target.value)}/>}
       <button className={dateFilter==='all'?'quickActive':''} onClick={()=>{setDateFilter('all');setCustomDate('')}}>All Dates</button>
     </div>
-    <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12,marginTop:14,flexWrap:'wrap'}}><input className="searchInput" style={{marginTop:0,flex:1,minWidth:280}} placeholder="Search order, customer, phone, florist or type..." value={q} onChange={e=>setQ(e.target.value)}/>{selected.length>0&&<button className="danger" onClick={deleteSelected}>Delete Selected ({selected.length})</button>}</div>
+    <div className="ordersSearchRow"><input className="searchInput" style={{marginTop:0,flex:1,minWidth:280}} placeholder="Search order, customer, phone, florist or type..." value={q} onChange={e=>setQ(e.target.value)}/>{selected.length>0&&<button className="danger" onClick={deleteSelected}>Delete Selected ({selected.length})</button>}</div>
+    <div className="ordersSelectAllBar"><label className="selectAllControl"><input type="checkbox" checked={allFilteredSelected} onChange={toggleAll}/><span>Select All</span></label><span>{filtered.length} orders</span>{selected.length>0&&<span className="selectedCount">{selected.length} selected</span>}</div>
     <div className="orderCards ordersListGrid" style={{marginTop:14}}>
-      <div className="orderCardsHead"><div style={{display:'flex',alignItems:'center',gap:12,flexWrap:'wrap'}}><label className="selectAllControl"><input type="checkbox" checked={allFilteredSelected} onChange={toggleAll}/><span>Select All</span></label><div><strong>{filtered.length}</strong> order{filtered.length===1?'':'s'}</div>{selected.length>0&&<span className="selectedCount">{selected.length} selected</span>}</div><div className="sub">Grouped by collection, customer, item, payment and notes</div></div>
+      <div className="orderCardsHead"><div className="sub">Grouped by collection, customer, item, payment and notes</div></div>
       {filtered.map(o=>{
         const paid=o.amount_paid===null||o.amount_paid===undefined||o.amount_paid===''?null:Number(o.amount_paid||0);
         const total=Number(o.amount||0);
