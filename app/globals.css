@@ -862,3 +862,84 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .localAreaHeatTile span{font-size:9px;opacity:.9}
 @media(max-width:900px){.localAreaHeatmapGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.localAreaHeatmapGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.localAreaHeatTile{min-height:52px}}
+
+/* Dashboard hero & authentication video — final layout correction */
+.brandVideoHero{width:100%;overflow:hidden;border-radius:20px!important}
+.brandVideoFrame.dashboardVideoFrame{
+  position:relative!important;
+  width:100%!important;
+  height:clamp(320px,48svh,470px)!important;
+  min-height:320px!important;
+  max-height:470px!important;
+  aspect-ratio:auto!important;
+  overflow:hidden!important;
+  border-radius:20px!important;
+  background:#1D1215!important;
+}
+.brandVideoFrame.dashboardVideoFrame .brandVideoBg{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  display:block!important;object-fit:cover!important;object-position:center center!important;
+}
+.brandVideoFrame.dashboardVideoFrame .brandVideoOverlay{
+  position:absolute!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
+  transform:none!important;translate:none!important;
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:flex-start!important;
+  width:100%!important;max-width:none!important;height:100%!important;
+  padding:clamp(26px,4vw,52px)!important;
+  color:#fff!important;background:linear-gradient(90deg,rgba(18,9,12,.42),rgba(18,9,12,.08) 72%)!important;
+  opacity:1;box-sizing:border-box!important;overflow:hidden;
+}
+.brandVideoFrame.dashboardVideoFrame .brandVideoOverlayKicker{
+  display:block!important;font-size:10px!important;line-height:1.4!important;letter-spacing:.2em!important;
+  font-weight:800!important;margin:0 0 14px!important;color:rgba(255,255,255,.86)!important;
+}
+.brandVideoFrame.dashboardVideoFrame .brandVideoOverlay h1{
+  display:block!important;margin:0!important;padding:0!important;max-width:680px!important;
+  font-family:var(--font-brand)!important;font-size:clamp(38px,4.2vw,58px)!important;
+  line-height:1.04!important;letter-spacing:-.035em!important;font-weight:600!important;
+  color:#fff!important;text-shadow:0 2px 20px rgba(0,0,0,.22)!important;
+}
+.brandVideoFrame.dashboardVideoFrame .brandVideoOverlay h1 span{font-weight:500!important;font-style:italic}
+.brandVideoFrame.dashboardVideoFrame .brandVideoOverlay p{
+  max-width:480px!important;margin:14px 0 0!important;font-family:var(--font-ui)!important;
+  font-size:clamp(13px,1.2vw,16px)!important;line-height:1.5!important;font-weight:600!important;
+  color:rgba(255,255,255,.92)!important;
+}
+.brandVideoFrame.dashboardVideoFrame:has(video.brandVideoBg:not(.isPlaying)) .brandVideoOverlay{
+  opacity:0!important;pointer-events:none!important;
+}
+.brandVideoFrame.dashboardVideoFrame:has(img.brandVideoBg) .brandVideoOverlay,
+.brandVideoFrame.dashboardVideoFrame:has(.brandVideoPlaceholder) .brandVideoOverlay{
+  opacity:1!important;pointer-events:auto!important;
+}
+.brandVideoFrame.dashboardVideoFrame .brandVideoPlaceholder{
+  position:absolute!important;inset:0!important;z-index:0!important;
+}
+.brandVideoFrame.dashboardVideoFrame:after{
+  z-index:1!important;pointer-events:none!important;
+  background:linear-gradient(90deg,rgba(13,8,10,.25),transparent 72%),linear-gradient(0deg,rgba(13,8,10,.12),transparent 55%)!important;
+}
+.brandVideoFrame.dashboardVideoFrame .brandVideoOverlay{z-index:2!important}
+.loginVisual{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#28161B!important}
+.loginVisualFallback{position:absolute!important;inset:0!important;z-index:0!important;display:block!important;background:linear-gradient(135deg,#241216,#5b2632 58%,#27181b)!important}
+.loginVisualVideo{
+  position:absolute!important;inset:0!important;z-index:0!important;width:100%!important;height:100%!important;
+  display:block!important;object-fit:cover!important;object-position:center center!important;
+  background:#241216!important;opacity:.82!important;visibility:visible!important;
+}
+.loginVisualVideo.isPlaying{opacity:1!important}
+.loginVisual:after{z-index:1!important;pointer-events:none}
+.loginVisualContent{z-index:2!important}
+@media(max-width:900px){
+ .brandVideoFrame.dashboardVideoFrame{height:clamp(320px,52svh,430px)!important;min-height:320px!important}
+ .brandVideoFrame.dashboardVideoFrame .brandVideoOverlay{padding:28px!important}
+ .brandVideoFrame.dashboardVideoFrame .brandVideoOverlay h1{font-size:clamp(36px,5.5vw,48px)!important}
+}
+@media(max-width:600px){
+ .brandVideoFrame.dashboardVideoFrame{height:clamp(300px,48svh,380px)!important;min-height:300px!important}
+ .brandVideoFrame.dashboardVideoFrame .brandVideoOverlay{padding:23px!important}
+ .brandVideoFrame.dashboardVideoFrame .brandVideoOverlayKicker{font-size:8px!important;margin-bottom:10px!important}
+ .brandVideoFrame.dashboardVideoFrame .brandVideoOverlay h1{font-size:clamp(32px,8.5vw,42px)!important;line-height:1.04!important}
+ .brandVideoFrame.dashboardVideoFrame .brandVideoOverlay p{font-size:12px!important;margin-top:10px!important}
+ .loginVisualVideo{object-position:center center!important}
+}
