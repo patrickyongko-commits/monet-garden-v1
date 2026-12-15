@@ -15,7 +15,7 @@ export default function AdminPage(){
   if(file.size>100*1024*1024){setMessage('Video maximum is 100 MB.');return}
   setBusy(true);setUploading(kind);
   const path=kind==='dashboard'?'dashboard/brand-video.mp4':'login/login-video.mp4';
-  const {error}=await db.storage.from('brand-videos').upload(path,file,{upsert:true,contentType:file.type,cacheControl:'3600'});
+  const {error}=await db.storage.from('brand-videos').upload(path,file,{upsert:true,contentType:file.type,cacheControl:'60'});
   if(error)setMessage(error.message);else{setMessage(kind==='dashboard'?'Dashboard cover video updated.':'Login page video updated.');await refresh()}
   setBusy(false);setUploading(null)
  }
