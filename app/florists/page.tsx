@@ -40,6 +40,7 @@ export default function Florists(){
   }
   function updateRate(type:string,value:string){setRates((old:any[])=>old.map(x=>x.order_type===type?{...x,commission_rate:value}:x))}
   const commissionByFlorist=rows.map((f:any)=>{const own=commissionRows.filter((o:any)=>o.florist_name===f.name);const sales=own.reduce((n:number,o:any)=>n+Number(o.amount||0),0);const commission=own.reduce((n:number,o:any)=>n+Number(o.florist_commission_amount??0),0);return {...f,orders:own.length,sales,commission}})
+  const latestRateUpdate=rates.reduce((latest:any,r:any)=>!r.updated_at?latest:(!latest||new Date(r.updated_at)>new Date(latest)?r.updated_at:latest),null as string|null)
   useEffect(()=>{load()},[])
 
   async function add(){
@@ -99,7 +100,7 @@ export default function Florists(){
       </table>
     </div>
     <section className="card section">
-      <div className="sectionHead"><div><h2>Commission Rate by Flower Type</h2><div className="sub">Set a percentage for each order type. Commission is calculated from the order amount and saved with the order. {isAdmin?'administrator can update these rates.':'Only Admin can update these rates.'}</div></div>{isAdmin&&<button className="primary" onClick={saveRates} disabled={savingRates}>{savingRates?'Saving…':'Save Commission Rates'}</button>}</div>
+      <div className="sectionHead"><div><h2>Commission Rate by Flower Type</h2><div className="sub">Set a percentage for each order type. Commission is calculated from the order amount and saved with the order. {isAdmin?'Administrator can update these rates.':'Only Admin can update these rates.'} Existing orders keep their saved commission snapshot.</div>{latestRateUpdate&&<div className="rateLastUpdated">Latest rate update · {new Date(latestRateUpdate).toLocaleString('en-MY',{dateStyle:'medium',timeStyle:'short'})}</div>}</div>{isAdmin&&<button className="primary" onClick={saveRates} disabled={savingRates}>{savingRates?'Saving…':'Save Commission Rates'}</button>}</div>
       <div className="form">{rates.map((r:any)=><div className="field" key={r.order_type}><label>{r.order_type} (%)</label><input type="number" min="0" max="100" step="0.01" value={r.commission_rate} disabled={!isAdmin} onChange={e=>updateRate(r.order_type,e.target.value)}/></div>)}</div>
     </section>
     <section className="card section"><div className="sectionHead"><div><h2>Florist Commission Summary</h2><div className="sub">Summary of non-cancelled orders by florist.</div></div></div><div className="tableWrap"><table className="table"><thead><tr><th>Florist</th><th>Orders</th><th>Sales</th><th>Commission</th></tr></thead><tbody>{commissionByFlorist.map((x:any)=><tr key={x.id}><td><strong>{x.name}</strong></td><td>{x.orders}</td><td>RM {x.sales.toFixed(2)}</td><td><strong>RM {x.commission.toFixed(2)}</strong></td></tr>)}</tbody></table></div></section>
