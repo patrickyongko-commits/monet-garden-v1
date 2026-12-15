@@ -130,7 +130,8 @@ export default function DeliveryPage(){
     const quantity=deliveryType==='outstation'?Math.max(1,Number(form.delivery_quantity)||1):1
     const existing=editingId?deliveries.find(x=>x.id===editingId):null
     const deliveryFee=editingId&&existing?Number(existing.delivery_fee||0):(deliveryType==='outstation'?quantity*outstationFee:localFee)
-    const payload={order_date:form.order_date,customer_id:form.customer_id,driver_id:form.driver_id||null,location:finalLocation(),sales_area:deliveryType,delivery_type:deliveryType,delivery_quantity:quantity,delivery_fee:deliveryFee,items:finalItems(),sales_amount:Number(form.sales_amount)||0,commission:Number(form.commission)||0,status:form.status}
+    const defaultCommission=deliveryType==='outstation'?quantity*outstationCommissionPerBox:localCommissionDefault
+  const payload={order_date:form.order_date,customer_id:form.customer_id,driver_id:form.driver_id||null,location:finalLocation(),sales_area:deliveryType,delivery_type:deliveryType,delivery_quantity:quantity,delivery_fee:deliveryFee,items:finalItems(),sales_amount:Number(form.sales_amount)||0,commission:editingId?Number(form.commission)||0:defaultCommission,status:form.status}
     const res=editingId?await db.from('wholesale_orders').update(payload).eq('id',editingId):await db.from('wholesale_orders').insert(payload)
     if(res.error) setMessage(res.error.message)
     else {setShowDelivery(false);await load();setMessage(editingId?'Delivery updated.':'Delivery saved.')}
