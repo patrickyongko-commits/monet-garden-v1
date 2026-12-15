@@ -88,7 +88,7 @@ export default function DriversPortal(){
   {message&&<div className="msg">{message}</div>}
   <section className="section card">
    <div className="sectionHead"><div><h2>{editingId?'Edit Driver':'Driver Register'}</h2><div className="sub">Maintain driver contact details. Inactive drivers remain in historical delivery reports.</div></div></div>
-   <form onSubmit={saveDriver}><div className="form">
+   <form className="registerForm" onSubmit={saveDriver}><div className="form">
     <div className="field"><label>Driver Name</label><input value={form.driver_name} onChange={e=>setForm({...form,driver_name:e.target.value})} required placeholder="Enter driver name"/></div>
     <div className="field"><label>Phone</label><input value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})} placeholder="Contact number"/></div>
     <div className="field full"><label>Remarks</label><input value={form.remarks} onChange={e=>setForm({...form,remarks:e.target.value})} placeholder="Optional notes"/></div>
