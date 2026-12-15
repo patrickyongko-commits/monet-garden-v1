@@ -5,6 +5,8 @@ import {useEffect,useMemo,useState} from 'react'
 import {supabase} from '@/lib/supabase'
 import Shell from '@/components/Shell'
 
+type CommissionTypeSummary={item:string;orders:number;quantity:number;sales:number;commission:number;rate:number}
+
 const db=supabase
 
 export default function Florists(){
@@ -42,10 +44,10 @@ export default function Florists(){
   function updateRate(type:string,value:string){setRates((old:any[])=>old.map(x=>x.order_type===type?{...x,commission_rate:value}:x))}
   const commissionRateFor=(o:any)=>{if(o.florist_commission_rate!==null&&o.florist_commission_rate!==undefined&&o.florist_commission_rate!=='')return Number(o.florist_commission_rate)||0;const current=rates.find((r:any)=>r.order_type===o.order_type);if(o.created_at&&current?.updated_at&&Date.parse(o.created_at)>=Date.parse(current.updated_at))return Number(current.commission_rate||0);return 0};const commissionFor=(o:any)=>{if(o.florist_commission_amount!==null&&o.florist_commission_amount!==undefined&&o.florist_commission_amount!=='')return Number(o.florist_commission_amount)||0;return Number((Number(o.amount||0)*commissionRateFor(o)/100).toFixed(2))};const commissionByFlorist=rows.map((f:any)=>{const own=commissionRows.filter((o:any)=>o.florist_name===f.name);const sales=own.reduce((n:number,o:any)=>n+Number(o.amount||0),0);const commission=own.reduce((n:number,o:any)=>n+commissionFor(o),0);return {...f,orders:own.length,sales,commission}})
   const commissionMonthOptions=Array.from({length:12},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`});
-  const commissionByType=useMemo(()=>{const map=new Map<string,{orders:number;quantity:number;sales:number;commission:number}>();for(const o of commissionRows){if((o.order_date||'').slice(0,7)!==commissionMonth)continue;const key=o.order_type==='Others'&&o.other_item_type?`Others · ${o.other_item_type}`:(o.order_type||'Others');const item=map.get(key)||{orders:0,quantity:0,sales:0,commission:0};item.orders++;item.quantity+=Number(o.quantity||1);item.sales+=Number(o.amount||0);item.commission+=commissionFor(o);map.set(key,item)}return [...map.entries()].map(([item,x])=>({item,...x,rate:x.sales>0?x.commission/x.sales*100:0})).sort((a,b)=>b.commission-a.commission)},[commissionRows,commissionMonth,rates]);
-  const monthCommissionTotal=commissionByType.reduce((n,x)=>n+x.commission,0);
-  const monthCommissionSales=commissionByType.reduce((n,x)=>n+x.sales,0);
-  const monthCommissionOrders=commissionByType.reduce((n,x)=>n+x.orders,0);
+  const commissionByType=useMemo<CommissionTypeSummary[]>(()=>{const map=new Map<string,{orders:number;quantity:number;sales:number;commission:number}>();for(const o of commissionRows){if((o.order_date||'').slice(0,7)!==commissionMonth)continue;const key=o.order_type==='Others'&&o.other_item_type?`Others · ${o.other_item_type}`:(o.order_type||'Others');const item=map.get(key)||{orders:0,quantity:0,sales:0,commission:0};item.orders++;item.quantity+=Number(o.quantity||1);item.sales+=Number(o.amount||0);item.commission+=commissionFor(o);map.set(key,item)}return Array.from(map.entries()).map(([item,x])=>({item,...x,rate:x.sales>0?x.commission/x.sales*100:0})).sort((a,b)=>b.commission-a.commission)},[commissionRows,commissionMonth,rates]);
+  const monthCommissionTotal=commissionByType.reduce((n:number,x:CommissionTypeSummary)=>n+x.commission,0);
+  const monthCommissionSales=commissionByType.reduce((n:number,x:CommissionTypeSummary)=>n+x.sales,0);
+  const monthCommissionOrders=commissionByType.reduce((n:number,x:CommissionTypeSummary)=>n+x.orders,0);
   const commissionMonthLabel=new Date(commissionMonth+'-01T00:00:00').toLocaleDateString('en-MY',{month:'long',year:'numeric'});
   const latestRateUpdate=rates.reduce((latest:any,r:any)=>!r.updated_at?latest:(!latest||new Date(r.updated_at)>new Date(latest)?r.updated_at:latest),null as string|null)
   useEffect(()=>{load()},[])
