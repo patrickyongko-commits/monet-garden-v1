@@ -41,11 +41,11 @@ useEffect(()=>{load()},[])
  function toggleAll(){setSelected(allFilteredSelected?[]:filtered.map(o=>o.id))}
  return <Shell active="Orders">
   <div className="top">
-    <div><div className="title">Orders</div><div className="sub">Active orders — filter by Order Date or Collection Date</div></div>
+    <div><div className="title">Orders</div><div className="sub">Order management · schedule, status and customer details</div></div>
     <div style={{display:'flex',gap:8}}><Link className="btn" href="/florists">Manage Florists</Link><Link className="btn" href="/orders/deleted">Deleted History</Link><Link className="btn primary" href="/orders/new">+ New Order</Link></div>
   </div>
   {msg&&<div className="msg">{msg}</div>}
-  <div className="grid dashboardStats" style={{marginBottom:16}}><div className="card"><div className="label">Total Revenue</div><div className="num">RM {totalRevenue.toFixed(2)}</div></div><div className="card"><div className="label">This Month Revenue</div><div className="num">RM {thisMonthRevenue.toFixed(2)}</div></div></div>
+  
   <div className="card">
     <div className="dashboardTabs" style={{display:'flex',gap:8,borderBottom:'1px solid #eee',paddingBottom:12,marginBottom:16,flexWrap:'wrap'}}>
       <button className={dateMode==='collection'?'quickActive':'btn'} onClick={()=>{setDateMode('collection');setDateFilter('all');setCustomDate('')}}>Collection Date</button>
@@ -62,7 +62,7 @@ useEffect(()=>{load()},[])
       <button className={dateFilter==='all'?'quickActive':''} onClick={()=>{setDateFilter('all');setCustomDate('')}}>All Dates</button>
     </div>
     <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12,marginTop:14,flexWrap:'wrap'}}><input className="searchInput" style={{marginTop:0,flex:1,minWidth:280}} placeholder="Search order, customer, phone, florist or type..." value={q} onChange={e=>setQ(e.target.value)}/>{selected.length>0&&<button className="danger" onClick={deleteSelected}>Delete Selected ({selected.length})</button>}</div>
-    <div className="orderCards" style={{marginTop:14}}>
+    <div className="orderCards ordersListGrid" style={{marginTop:14}}>
       <div className="orderCardsHead"><div style={{display:'flex',alignItems:'center',gap:12,flexWrap:'wrap'}}><label className="selectAllControl"><input type="checkbox" checked={allFilteredSelected} onChange={toggleAll}/><span>Select All</span></label><div><strong>{filtered.length}</strong> order{filtered.length===1?'':'s'}</div>{selected.length>0&&<span className="selectedCount">{selected.length} selected</span>}</div><div className="sub">Grouped by collection, customer, item, payment and notes</div></div>
       {filtered.map(o=>{
         const paid=o.amount_paid===null||o.amount_paid===undefined||o.amount_paid===''?null:Number(o.amount_paid||0);
