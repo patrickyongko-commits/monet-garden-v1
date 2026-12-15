@@ -1085,3 +1085,64 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
  .floristMonthCommissionKpis>div{padding:10px}
  .floristMonthCommissionKpis strong{font-size:13px}
 }
+
+
+/* Orders page layout refresh */
+.ordersPageTop{align-items:flex-end!important;margin-bottom:20px!important}
+.ordersPageIntro{display:grid;gap:4px;min-width:0}
+.ordersPageIntro .eyebrow{margin-bottom:2px}
+.ordersPageIntro .title{font-size:30px;line-height:1.1;letter-spacing:-.045em}
+.ordersPageIntro .sub{font-size:12px}
+.ordersTopActions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.ordersTopActions .btn{min-height:38px;padding:9px 13px;border-color:#e5d9da;color:#56343a;background:#fff}
+.ordersWorkspace{padding:20px!important;border-color:#e9e1e1!important;box-shadow:0 12px 34px rgba(50,28,31,.045)!important}
+.ordersWorkspace .upcomingOrdersPanel{margin:0 0 20px!important;padding:18px!important;border:1px solid #eadfe0!important;border-radius:16px!important;background:linear-gradient(145deg,#fff 0%,#fbf5f4 100%)!important}
+.ordersWorkspace .upcomingOrdersHead h2{font-size:20px;letter-spacing:-.025em}
+.ordersWorkspace .upcomingOrdersHead p{font-size:11px;line-height:1.5}
+.ordersWorkspace .upcomingOrdersStrip{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:16px}
+.ordersWorkspace .upcomingOrderMini{min-height:112px;padding:12px 10px;border-color:#eee4e4;border-radius:12px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.ordersWorkspace .upcomingOrderMini:hover{transform:translateY(-2px);border-color:#d5b9bd;box-shadow:0 7px 17px rgba(57,30,35,.06)}
+.ordersWorkspace .upcomingOrderMini.today{border-color:#761f2d;background:#fff8f8;box-shadow:inset 0 0 0 1px rgba(118,31,45,.07)}
+.ordersWorkspace .upcomingOrderMini>b{font-size:12px;color:#761f2d;font-variant-numeric:tabular-nums}
+.ordersWorkspace .upcomingOrderMini small{margin-top:auto}
+.ordersWorkspace .upcomingOrdersCount{display:grid;grid-template-columns:auto auto;column-gap:8px;row-gap:2px;align-items:center;padding:8px 13px}
+.ordersWorkspace .upcomingOrdersCount strong{grid-row:span 2;font-size:27px}
+.ordersWorkspace .upcomingOrdersCount span{align-self:end}
+.ordersWorkspace .upcomingOrdersCount small{font-size:9px;color:#9b7479;white-space:nowrap}
+.ordersDatePanelHead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:2px 2px 12px}
+.ordersDatePanelHead h2{margin:4px 0 3px;font-size:18px;letter-spacing:-.025em}
+.ordersDatePanelHead p{margin:0;color:#83787a;font-size:11px}
+.ordersDatePreview{padding:7px 11px;border:1px solid #e9dedf;border-radius:9px;background:#faf6f5;color:#76525a;font-size:10px;font-weight:800;white-space:nowrap}
+.ordersWorkspace .orderDateSwitch{gap:12px;margin:0 0 16px}
+.ordersWorkspace .orderDateTile{min-height:112px;padding:16px 18px;border-radius:13px;gap:8px;box-shadow:none;text-align:left}
+.ordersWorkspace .orderDateTile strong{font-size:18px;line-height:1.25;letter-spacing:-.02em}
+.ordersWorkspace .orderDateTile small{font-size:10px;line-height:1.5}
+.ordersWorkspace .orderDateTile.active{transform:none;box-shadow:0 0 0 2px rgba(118,31,45,.08)}
+.ordersWorkspace .sectionHead{margin:5px 2px 10px}
+.ordersWorkspace .quickBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 12px;border:1px solid #eee6e5;border-radius:12px;background:#fcfaf9}
+.ordersWorkspace .quickBar button{padding:8px 12px;border-radius:8px;font-size:11px}
+.ordersWorkspace .quickBar input[type="date"]{min-height:35px;border:1px solid #e4d9d9;border-radius:8px;padding:6px 9px;font:inherit;font-size:11px}
+.ordersWorkspace .ordersSearchRow{margin-top:13px}
+.ordersWorkspace .ordersSelectAllBar{background:#fbf8f7}
+@media(max-width:1100px){
+ .ordersWorkspace .upcomingOrdersStrip{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .ordersPageTop{align-items:flex-start!important;flex-direction:column;gap:12px}
+ .ordersTopActions{width:100%}
+ .ordersTopActions .btn{flex:1;text-align:center}
+ .ordersWorkspace{padding:13px!important}
+ .ordersWorkspace .upcomingOrdersHead{align-items:flex-start;flex-direction:column}
+ .ordersWorkspace .upcomingOrdersHeadActions{width:100%;justify-content:space-between}
+ .ordersWorkspace .upcomingOrdersStrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ordersDatePanelHead{align-items:flex-start;flex-direction:column}
+ .ordersWorkspace .orderDateSwitch{grid-template-columns:1fr;gap:9px}
+ .ordersWorkspace .orderDateTile{min-height:100px;padding:14px}
+ .ordersWorkspace .quickBar{gap:7px;padding:9px}
+ .ordersWorkspace .quickBar button{flex:1 1 auto}
+ .ordersWorkspace .ordersSearchRow input{min-width:100%!important}
+}
+@media(max-width:420px){
+ .ordersWorkspace .upcomingOrdersStrip{grid-template-columns:1fr 1fr}
+ .ordersWorkspace .upcomingOrderMini{min-height:102px}
+}
