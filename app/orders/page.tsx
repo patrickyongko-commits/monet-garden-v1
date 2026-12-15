@@ -34,6 +34,8 @@ export default function Orders(){
 }
 useEffect(()=>{load()},[])
  const filtered=useMemo(()=>rows.filter(o=>{const d=dateMode==='order'?(o.order_date||''):(o.collection_date||o.order_date||'');const dateOk=dateFilter==='all'||(dateFilter==='today'?d===dateShift(0):dateFilter==='tomorrow'?d===dateShift(1):dateFilter==='yesterday'?d===dateShift(-1):dateFilter==='next7'?d>=dateShift(0)&&d<=dateShift(6):d===customDate);return dateOk&&JSON.stringify(o).toLowerCase().includes(q.toLowerCase())}).sort((a,b)=>{const ad=(dateMode==='order'?(a.order_date||''):(a.collection_date||a.order_date||''))||'9999-12-31',bd=(dateMode==='order'?(b.order_date||''):(b.collection_date||b.order_date||''))||'9999-12-31';if(ad!==bd)return ad.localeCompare(bd);return (a.time_from||'99:99').localeCompare(b.time_from||'99:99')}),[rows,q,dateFilter,customDate,dateMode])
+ const upcoming7=useMemo(()=>rows.filter(o=>o.status!=='cancelled'&&(o.collection_date||o.order_date)>=dateShift(0)&&(o.collection_date||o.order_date)<=dateShift(6)).sort((a,b)=>(a.collection_date||a.order_date||'').localeCompare(b.collection_date||b.order_date||'')),[rows]);
+ const [showUpcoming,setShowUpcoming]=useState(true);
  const activeRows=rows.filter(o=>o.status!=='cancelled');
  const totalRevenue=activeRows.reduce((s,o)=>s+Number(o.amount||0),0);
  const now=new Date(); const monthPrefix=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
@@ -51,7 +53,11 @@ useEffect(()=>{load()},[])
   {msg&&<div className="msg">{msg}</div>}
   
   <div className="card">
-    <div className="orderDateSwitch">
+    <section className="upcomingOrdersPanel">
+    <div className="upcomingOrdersHead"><div><span className="eyebrow">COMING UP</span><h2>Upcoming 7 Days</h2><p>All confirmed and completed orders scheduled for the next seven days.</p></div><button type="button" className="btn" onClick={()=>setShowUpcoming(v=>!v)}>{showUpcoming?'Hide':'Show'} · {upcoming7.length} orders</button></div>
+    {showUpcoming&&<div className="upcomingOrdersStrip">{upcoming7.map(x=><Link href={`/orders/new?edit=${x.id}`} className="upcomingOrderMini" key={x.id}><span>{x.collection_date||x.order_date}</span><strong>{x.customer_name||'Unnamed Customer'}</strong><small>{x.order_type||'Order'} · RM {Number(x.amount||0).toFixed(2)}</small></Link>)}{!upcoming7.length&&<div className="emptyState">No upcoming orders in the next seven days.</div>}</div>}
+  </section>
+  <div className="orderDateSwitch">
       <button type="button" className={dateMode==='collection'?'orderDateTile collectionTile active':'orderDateTile collectionTile'} onClick={()=>{setDateMode('collection');setDateFilter('all');setCustomDate('')}}><span>COLLECTION DATE</span><strong>{money(collectionTodayAmount)}</strong><small>Collection today amount</small></button>
       <button type="button" className={dateMode==='order'?'orderDateTile orderTile active':'orderDateTile orderTile'} onClick={()=>{setDateMode('order');setDateFilter('all');setCustomDate('')}}><span>ORDER DATE</span><strong>{money(orderTodayAmount)}</strong><small>Order date today amount</small></button>
     </div>
