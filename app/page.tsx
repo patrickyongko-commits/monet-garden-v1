@@ -40,7 +40,7 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
  const confirmedAmount=monthConfirmed.reduce((s,o)=>s+Number(o.amount||0),0);
  const activeOrders=orders.filter(o=>o.status!=='cancelled');
  const upcoming7=activeOrders.filter(o=>{const d=o.collection_date||o.order_date;return d>=shift(0)&&d<=shift(6)});
- const upcomingByDay=Array.from({length:7},(_,i)=>{const date=shift(i);const dayOrders=activeOrders.filter(o=>(o.collection_date||o.order_date)===date);return {date,count:dayOrders.length,qty:dayOrders.reduce((s,o)=>s+Number(o.quantity||1),0)}});
+ const upcomingByDay=Array.from({length:7},(_,i)=>{const date=shift(i);const dayOrders=activeOrders.filter(o=>(o.collection_date||o.order_date)===date);return {date,count:dayOrders.length,qty:dayOrders.reduce((s,o)=>s+Number(o.quantity||1),0),amount:dayOrders.reduce((s,o)=>s+Number(o.amount||0),0)}});
  const allMonthKeys=Array.from(new Set([...activeOrders.map(o=>(o.order_date||'').slice(0,7)),...deliverySales.map(o=>(o.order_date||'').slice(0,7))].filter(Boolean))).sort();
  const monthlySales=allMonthKeys.slice(-6).map(month=>({month,orders:activeOrders.filter(o=>(o.order_date||'').startsWith(month)).reduce((s,o)=>s+Number(o.amount||0),0),delivery:deliverySales.filter(o=>(o.order_date||'').startsWith(month)&&o.status!=='cancelled').reduce((s,o)=>s+Number(o.sales_amount||0),0)}));
  const [chartYear,setChartYear]=useState(String(now.getFullYear())),[chartFrom,setChartFrom]=useState(`${now.getFullYear()}-01`),[chartTo,setChartTo]=useState(monthPrefix);
