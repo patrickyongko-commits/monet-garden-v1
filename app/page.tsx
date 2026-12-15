@@ -74,6 +74,10 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
    <div className="dashboardDeliveryFooter"><span>Delivery records</span><b>{deliveryMonth.length}</b></div>
   </div>
  </section>
+ <section className="section card dashboardUpcomingSchedule">
+  <div className="dashboardSectionHead"><div><span className="eyebrow">ORDER SCHEDULE</span><h2>Upcoming 7 Days</h2><p>Daily confirmed order amount. Select a date to open its order details.</p></div></div>
+  <div className="upcomingDayGrid">{upcomingByDay.map(day=>{const dayOrders=activeOrders.filter(o=>(o.collection_date||o.order_date)===day.date);const dayAmount=dayOrders.reduce((sum,o)=>sum+Number(o.amount||0),0);return <Link key={day.date} href={`/orders?date=${day.date}&mode=collection`} className="upcomingDayCard"><span>{new Date(day.date+'T00:00:00').toLocaleDateString('en-MY',{weekday:'short'})}</span><strong>{new Date(day.date+'T00:00:00').toLocaleDateString('en-MY',{day:'2-digit',month:'short'})}</strong><b>{rm(dayAmount)}</b><small>{dayOrders.length} orders · {day.qty} items</small><em>View orders →</em></Link>})}</div>
+ </section>
  <section className="section dashboardOverview">
   <div className="dashboardSectionHead"><div><span className="eyebrow">RECENT ACTIVITY</span><h2>Monthly Overview</h2><p>Latest six months · florist and delivery sales remain separate.</p></div></div>
   <div className="monthlyOverviewGrid">{monthlySales.map(row=><div className="monthlyOverviewCard" key={row.month}><span>{new Date(row.month+'-01T00:00:00').toLocaleDateString('en-MY',{month:'short',year:'numeric'})}</span><div><small>Florist Sales · {activeOrders.filter(o=>(o.order_date||'').startsWith(row.month)).length} orders</small><strong>{rm(row.orders)}</strong></div><div><small>Delivery Sales · {deliverySales.filter(o=>o.status!=='cancelled'&&(o.order_date||'').startsWith(row.month)).length} records</small><strong>{rm(row.delivery)}</strong></div></div>)}{!monthlySales.length&&<div className="emptyState">No monthly sales records yet.</div>}</div>
