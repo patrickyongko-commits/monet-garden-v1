@@ -38,7 +38,14 @@ export default function DriversPortal(){
  }
  useEffect(()=>{load()},[])
  function reset(){setEditingId(null);setForm({driver_name:'',phone:'',remarks:''})}
- async function saveCommissionSettings(){setSaving(true);setMessage('');const {error}=await db.from('delivery_settings').upsert({id:1,local_commission_per_trip:Number(localCommissionDefault)||0,outstation_commission_per_box:Number(outstationCommissionPerBox)||0,updated_at:new Date().toISOString()});if(error)setMessage(error.message);else setMessage('Driver commission defaults updated. Existing delivery records keep their saved commission.');setSaving(false)}
+ async function saveCommissionSettings(){
+  setSaving(true);setMessage('')
+  const localRate=Number(localCommissionDefault),outRate=Number(outstationCommissionPerBox)
+  if(!Number.isFinite(localRate)||localRate<0||!Number.isFinite(outRate)||outRate<0){setMessage('Enter valid non-negative commission amounts.');setSaving(false);return}
+  const {error}=await db.from('delivery_settings').upsert({id:1,local_commission_per_trip:localRate,outstation_commission_per_box:outRate,updated_at:new Date().toISOString()})
+  if(error)setMessage(error.message);else setMessage('Driver commission defaults updated. These are fixed RM amounts per trip/box. Existing delivery records are unchanged.')
+  setSaving(false)
+ }
  async function saveDriver(e:any){
   e.preventDefault();setSaving(true);setMessage('')
   const payload={driver_name:form.driver_name.trim(),phone:form.phone.trim()||null,remarks:form.remarks.trim()||null}
@@ -83,7 +90,7 @@ export default function DriversPortal(){
    </div><div className="modalActions">{editingId&&<button type="button" className="btn" onClick={reset}>Cancel Edit</button>}<button className="primary" disabled={saving}>{saving?'Saving…':editingId?'Save Driver':'Register Driver'}</button></div></form>
    <div className="tableWrap"><table className="table"><thead><tr><th>Driver</th><th>Phone</th><th>Remarks</th><th>Status</th><th>Actions</th></tr></thead><tbody>{drivers.map(d=><tr key={d.id}><td><strong>{d.driver_name}</strong></td><td>{d.phone||'—'}</td><td>{d.remarks||'—'}</td><td>{d.is_active?'Active':'Inactive'}</td><td><div className="miniActions"><button className="btn" onClick={()=>editDriver(d)}>Edit</button><button className="btn" onClick={()=>toggleDriver(d)}>{d.is_active?'Deactivate':'Activate'}</button></div></td></tr>)}{!drivers.length&&<tr><td colSpan={5}>No drivers registered.</td></tr>}</tbody></table></div>
   </section>
-  <section className="section card"><div className="sectionHead"><div><h2>Commission Settings</h2><div className="sub">Default commission for new local and outstation delivery records. Existing records are not recalculated.</div></div><button className="primary" onClick={saveCommissionSettings} disabled={saving}>{saving?'Saving…':'Save Commission Settings'}</button></div><div className="form"><div className="field"><label>Local Commission / Trip (RM)</label><input type="number" min="0" step="0.01" value={localCommissionDefault} onChange={e=>setLocalCommissionDefault(Number(e.target.value))}/></div><div className="field"><label>Outstation Commission / Box (RM)</label><input type="number" min="0" step="0.01" value={outstationCommissionPerBox} onChange={e=>setOutstationCommissionPerBox(Number(e.target.value))}/></div></div></section>
+  <section className="section card"><div className="sectionHead"><div><h2>Commission Settings</h2><div className="sub">Set the default fixed commission for new delivery records. Existing records retain the commission saved when they were created.</div></div><button className="primary" onClick={saveCommissionSettings} disabled={saving}>{saving?'Saving…':'Save Commission Settings'}</button></div><div className="form"><div className="field"><label>Local Commission / Trip (RM)</label><input type="number" min="0" step="0.01" value={localCommissionDefault} onChange={e=>setLocalCommissionDefault(Number(e.target.value))}/></div><div className="field"><label>Outstation Commission / Box (RM)</label><input type="number" min="0" step="0.01" value={outstationCommissionPerBox} onChange={e=>setOutstationCommissionPerBox(Number(e.target.value))}/></div></div></section>
   <section className="section card">
    <div className="sectionHead"><div><h2>Driver Commission Summary</h2><div className="sub">Summary is based on saved local and outstation delivery commissions. Cancelled deliveries are excluded.</div></div><div className="miniActions"><button className="btn" onClick={printReport}>Print / PDF</button><button className="primary" onClick={exportReport}>Export Excel</button></div></div>
    <div className="report-filters"><div className="form"><div className="field"><label>From Date</label><input type="date" value={from} onChange={e=>setFrom(e.target.value)}/></div><div className="field"><label>To Date</label><input type="date" value={to} onChange={e=>setTo(e.target.value)}/></div></div></div>
