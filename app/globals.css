@@ -392,3 +392,24 @@ html,body{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-s
 .settingsVideoCard{padding:22px!important}
 .settingsVideoCard h2{margin:0 0 7px}
 .settingsVideoCard .adminUploadButton{margin:8px 0}
+
+/* Final screenshot alignment */
+.ordersListGrid .orderCardsHead{grid-column:1/-1;width:100%}
+.ordersListGrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;justify-items:stretch}
+.ordersListGrid>.orderCard{grid-column:auto;justify-self:stretch;width:100%;min-width:0}
+.ordersListGrid>.emptyState{grid-column:1/-1}
+.section.splitCards{display:block!important;width:100%}
+.section.splitCards>section.card{display:block;width:100%;max-width:none}
+.section.splitCards .deliveryCustomerGrid{width:100%;grid-template-columns:repeat(8,minmax(0,1fr))}
+.dashboardFloristPanel{background:linear-gradient(145deg,#4b111d 0%,#761f2d 58%,#a74752 100%)!important;border-color:#702332;color:#fff}
+.dashboardFloristPanel .dashboardPanelTitle h2{color:#fff}
+.dashboardFloristPanel .dashboardPanelTitle p{color:#f0dce0}
+.dashboardFloristPanel .dashboardPanelIcon{background:rgba(255,255,255,.14);color:#fff}
+.dashboardFloristPanel .dashboardPrimaryMetric{border-bottom-color:rgba(255,255,255,.2)}
+.dashboardFloristPanel .dashboardPrimaryMetric small{color:#f3dfe2!important}
+.dashboardFloristPanel .dashboardPrimaryMetric strong{color:#fff!important}
+.dashboardFloristPanel .dashboardMetricPair small{color:#f0d9dd}
+.dashboardFloristPanel .dashboardMetricPair b{color:#fff}
+.dashboardFloristPanel .dashboardConfirmed{background:rgba(28,8,14,.55);border:1px solid rgba(255,255,255,.13)}
+@media(max-width:1150px){.section.splitCards .deliveryCustomerGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:800px){.ordersListGrid{grid-template-columns:1fr}.section.splitCards .deliveryCustomerGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
