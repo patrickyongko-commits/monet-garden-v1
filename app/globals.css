@@ -378,3 +378,17 @@ html,body{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-s
 .salesTrendPlot svg{overflow:visible}
 @media(max-width:1050px){.settingsVideoGrid{grid-template-columns:1fr}.upcomingOrdersStrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.upcomingOrdersStrip{grid-template-columns:1fr}.upcomingOrdersHead{align-items:flex-start;flex-direction:column}}
+
+.dashboardPanelTitle h2{color:#241b1d}
+.dashboardFloristPanel{background:linear-gradient(145deg,#fff,#faf5f4)}
+.dashboardWineMetric{display:grid;gap:7px}
+.dashboardWineDelivery{min-height:100%;border-radius:15px!important;padding:15px!important}
+.deliveryMetricLine{min-height:35px}
+.salesTrendPlot{position:relative}
+.chartHoverTooltip{z-index:20;white-space:nowrap}
+.recordMonthPicker{display:flex;align-items:center;gap:8px;font-size:11px;color:#76696b}
+.recordMonthPicker input{border:1px solid #e8dfe0;border-radius:8px;padding:8px;background:#fff}
+.settingsVideoGrid{margin-bottom:24px}
+.settingsVideoCard{padding:22px!important}
+.settingsVideoCard h2{margin:0 0 7px}
+.settingsVideoCard .adminUploadButton{margin:8px 0}
