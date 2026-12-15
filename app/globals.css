@@ -220,6 +220,3 @@ input,select,textarea{font-size:14px!important;line-height:1.4}
 .deliveryYearlyReport h2{font-family:Georgia,serif;font-size:22px;margin:4px 0;color:#fff}.deliveryYearlyReport p{font-size:12px;color:#e0cfd1;margin:0}.deliveryYearlyReport .eyebrow{font-size:10px;letter-spacing:.18em;color:#e8cdd1}.deliveryYearlyReport select{min-width:100px;background:#fff;color:#271d1f;border:0;border-radius:8px;padding:9px}
 .deliveryYearlyFigures{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.deliveryYearlyFigures div{padding:14px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.06);display:grid;gap:5px}.deliveryYearlyFigures small{font-size:11px;color:#e4cfd2}.deliveryYearlyFigures strong{font-size:19px;color:#fff;font-variant-numeric:tabular-nums}
 @media(max-width:700px){.deliveryYearlyReport{grid-template-columns:1fr}.deliveryYearlyFigures{grid-template-columns:1fr}.deliveryYearlyReport select{width:100%}}
-
-/* Monet Garden flower identity */
-.loginFlowerMark{object-fit:contain;flex:0 0 auto}.loginVisualFlowerMark{display:block;object-fit:contain;margin-bottom:22px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.12))}
