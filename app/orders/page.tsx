@@ -46,6 +46,7 @@ useEffect(()=>{load()},[])
  const totalRevenue=activeRows.reduce((s,o)=>s+Number(o.amount||0),0);
  const now=new Date(); const monthPrefix=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
  const thisMonthRevenue=activeRows.filter(o=>(o.order_date||'').startsWith(monthPrefix)).reduce((s,o)=>s+Number(o.amount||0),0);
+ const currentMonthTypeRows=useMemo(()=>{const map=new Map<string,{orders:number;quantity:number;sales:number}>();for(const o of rows){if(o.status==='cancelled'||!(o.order_date||'').startsWith(monthPrefix))continue;const label=o.order_type==='Others'&&o.other_item_type?`Others · ${o.other_item_type}`:(o.order_type||'Others');const item=map.get(label)||{orders:0,quantity:0,sales:0};item.orders++;item.quantity+=Number(o.quantity||1);item.sales+=Number(o.amount||0);map.set(label,item)}return [...map.entries()].map(([name,data])=>({name,...data})).sort((a,b)=>b.sales-a.sales)},[rows,monthPrefix]);
  const allFilteredSelected=filtered.length>0 && filtered.every(o=>selected.includes(o.id));
  const todayKey=dateShift(0);
  const collectionTodayAmount=rows.filter(o=>o.status!=='cancelled'&&(o.collection_date||o.order_date)===todayKey).reduce((sum,o)=>sum+Number(o.amount||0),0);
@@ -57,6 +58,7 @@ useEffect(()=>{load()},[])
     <div style={{display:'flex',gap:8}}><Link className="btn" href="/florists">Manage Florists</Link><Link className="btn" href="/orders/deleted">Deleted History</Link><Link className="btn primary" href="/orders/new">+ New Order</Link></div>
   </div>
   {msg&&<div className="msg">{msg}</div>}
+  <section className="section card ordersTypeBreakdown"><div className="sectionHead"><div><span className="eyebrow">FLORIST SALES MIX</span><h2>This Month · Sales by Item Type</h2><div className="sub">Monthly order quantity and sales by florist product type. Cancelled orders are excluded.</div></div><span className="ordersTypeMonth">{new Date(monthPrefix+'-01T00:00:00').toLocaleDateString('en-MY',{month:'long',year:'numeric'})}</span></div><div className="ordersTypeGrid">{currentMonthTypeRows.map(item=><div className="ordersTypeCard" key={item.name}><span>{item.name}</span><small>{item.orders} {item.orders===1?'order':'orders'} · {item.quantity} {item.quantity===1?'item':'items'}</small><strong>{money(item.sales)}</strong></div>)}{!currentMonthTypeRows.length&&<div className="emptyState">No florist sales for this month.</div>}</div></section>
   
   <div className="card">
     <section className="upcomingOrdersPanel">
