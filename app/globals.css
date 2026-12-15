@@ -501,3 +501,12 @@ html,body{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-s
  .deliveryCustomerTitle{font-size:12px!important}
  .deliveryCustomerSales{font-size:15px!important}
 }
+
+.upcomingOrdersStrip{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.upcomingOrdersStrip .upcomingOrderMini{display:flex;flex-direction:column;gap:5px;min-width:0;padding:12px 10px;border:1px solid #e9dedd;border-radius:12px;background:linear-gradient(150deg,#fff,#faf4f3);text-decoration:none;color:#211c1c}
+.upcomingOrdersStrip .upcomingOrderMini span{font-size:10px;color:#896a70;text-transform:uppercase;font-weight:800;letter-spacing:.13em}
+.upcomingOrdersStrip .upcomingOrderMini strong{font-size:15px}
+.upcomingOrdersStrip .upcomingOrderMini b{font-size:16px;color:#761f2d;font-weight:850}
+.upcomingOrdersStrip .upcomingOrderMini small{font-size:10px;color:#77716f}
+@media(max-width:1200px){.upcomingOrdersStrip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.upcomingOrdersStrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
