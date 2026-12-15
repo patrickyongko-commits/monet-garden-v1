@@ -9,6 +9,7 @@ const statusOptions=[['confirmed','Confirmed'],['delivered_collected','Delivered
 const fulfilmentLabel=(v:string)=>v==='delivery'?'Delivery':v==='walk_in'?'Walk In':'Self Pick'
 const iso=(d:Date)=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)}
 const dateShift=(n:number)=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+const money=(n:number)=>'RM '+Number(n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})
 export default function Orders(){
  const [rows,setRows]=useState<any[]>([]),[q,setQ]=useState(''),[msg,setMsg]=useState(''),[dateMode,setDateMode]=useState<'collection'|'order'>('collection'),[dateFilter,setDateFilter]=useState('today'),[customDate,setCustomDate]=useState(''),[selected,setSelected]=useState<string[]>([])
  function statusLabel(v:string){return statusOptions.find(x=>x[0]===v)?.[1]||v||'Select Status'}
