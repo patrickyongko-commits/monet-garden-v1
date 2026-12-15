@@ -851,3 +851,14 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .yearlyChannelTrack .florist{background:#761F2D}.yearlyChannelTrack .local{background:#B8868D}.yearlyChannelTrack .outstation{background:#D8C1B2}
 @media(max-width:900px){.monthComparisonGrid{grid-template-columns:1fr 1fr}.yearlyChannelTotals{grid-template-columns:1fr 1fr}.yearlyChannelBars{overflow-x:auto;grid-template-columns:repeat(12,minmax(46px,1fr));padding-bottom:6px}}
 @media(max-width:600px){.monthComparisonGrid{grid-template-columns:1fr}.monthComparisonOverall{text-align:left}.yearlyChannelBars{grid-template-columns:repeat(12,minmax(42px,1fr))}.yearlyChannelMonth{grid-template-rows:auto 105px auto}.yearlyChannelTrack{height:105px}.yearlyChannelTotals strong{font-size:14px}}
+
+.localAreaHeatmap{margin-top:16px;padding-top:14px;border-top:1px solid var(--mg-color-border-default)}
+.localAreaHeatmapHead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:9px}
+.localAreaHeatmapHead strong{font-size:11px;font-weight:800;color:var(--mg-color-text-primary)}
+.localAreaHeatmapHead span{font-size:9px;color:var(--mg-color-text-muted)}
+.localAreaHeatmapGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.localAreaHeatTile{display:grid;gap:4px;align-content:center;min-height:58px;padding:9px;border:1px solid rgba(118,31,45,.08);border-radius:9px;color:#fff;min-width:0}
+.localAreaHeatTile strong{font-size:10px;line-height:1.25;font-weight:800;overflow-wrap:anywhere}
+.localAreaHeatTile span{font-size:9px;opacity:.9}
+@media(max-width:900px){.localAreaHeatmapGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.localAreaHeatmapGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.localAreaHeatTile{min-height:52px}}
