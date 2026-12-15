@@ -8,8 +8,8 @@ import { supabase } from '@/lib/supabase'
 const navGroups = [
   { label: 'Workspace', items: [{ name: 'Dashboard', href: '/' }, { name: 'Orders', href: '/orders' }, { name: 'Customers', href: '/customers' }, { name: 'Delivery', href: '/delivery' }] },
   { label: 'Team', items: [{ name: 'Florist Portal', href: '/florists' }, { name: 'Driver Portal', href: '/drivers' }] },
-  { label: 'Administration', items: [{ name: 'Settings', href: '/admin' }] },
   { label: 'Reports', items: [{ name: 'Florist Sales Report', href: '/reports' }, { name: 'Driver Delivery Report', href: '/delivery-report' }] },
+  { label: 'Administration', items: [{ name: 'Settings', href: '/admin' }] },
 ]
 
 export default function Shell({children,active}:{children:ReactNode,active:string}){
