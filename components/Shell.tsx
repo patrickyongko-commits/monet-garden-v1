@@ -6,8 +6,8 @@ import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 
 const navGroups = [
-  { label: 'Workspace', items: [{ name: 'Dashboard', href: '/' }, { name: 'Orders', href: '/orders' }, { name: 'Customers', href: '/customers' }, { name: 'Delivery', href: '/delivery' }] },
-  { label: 'Team', items: [{ name: 'Florist Portal', href: '/florists' }, { name: 'Driver Portal', href: '/drivers' }] },
+  { label: 'Workspace', items: [{ name: 'Dashboard', href: '/' }, { name: 'Orders', href: '/orders' }, { name: 'Delivery', href: '/delivery' }] },
+  { label: 'Team', items: [{ name: 'Florist Portal', href: '/florists' }, { name: 'Driver Portal', href: '/drivers' }, { name: 'Customer Portal', href: '/customers' }] },
   { label: 'Reports', items: [{ name: 'Florist Sales Report', href: '/reports' }, { name: 'Driver Delivery Report', href: '/delivery-report' }] },
   { label: 'Administration', items: [{ name: 'Settings', href: '/admin' }] },
 ]
