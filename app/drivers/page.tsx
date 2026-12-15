@@ -21,7 +21,7 @@ export default function DriversPortal(){
  const [form,setForm]=useState({driver_name:'',phone:'',remarks:''})
  const [selectedDriver,setSelectedDriver]=useState<string>('all')
  const [localCommissionDefault,setLocalCommissionDefault]=useState(15)
- const [outstationCommissionPerBox,setOutstationCommissionPerBox]=useState(15)
+ const [outstationCommissionPerBox,setOutstationCommissionPerBox]=useState(15),[commissionSettingsUpdatedAt,setCommissionSettingsUpdatedAt]=useState<string|null>(null)
  async function load(){
   setLoading(true)
   const [{data:d,error:dError},{data:o,error:oError},{data:settings}]=await Promise.all([
@@ -33,7 +33,7 @@ export default function DriversPortal(){
   if(oError)setMessage(oError.message)
   setDrivers((d||[]) as Driver[])
   setDeliveries((o||[]) as Delivery[])
-  if(settings){setLocalCommissionDefault(Number(settings.local_commission_per_trip??15));setOutstationCommissionPerBox(Number(settings.outstation_commission_per_box??15))}
+  if(settings){setLocalCommissionDefault(Number(settings.local_commission_per_trip??15));setOutstationCommissionPerBox(Number(settings.outstation_commission_per_box??15));setCommissionSettingsUpdatedAt(settings.updated_at||null)}
   setLoading(false)
  }
  useEffect(()=>{load()},[])
@@ -43,7 +43,7 @@ export default function DriversPortal(){
   const localRate=Number(localCommissionDefault),outRate=Number(outstationCommissionPerBox)
   if(!Number.isFinite(localRate)||localRate<0||!Number.isFinite(outRate)||outRate<0){setMessage('Enter valid non-negative commission amounts.');setSaving(false);return}
   const {error}=await db.from('delivery_settings').upsert({id:1,local_commission_per_trip:localRate,outstation_commission_per_box:outRate,updated_at:new Date().toISOString()})
-  if(error)setMessage(error.message);else setMessage('Driver commission defaults updated. These are fixed RM amounts per trip/box. Existing delivery records are unchanged.')
+  if(error)setMessage(error.message);else {setCommissionSettingsUpdatedAt(new Date().toISOString());setMessage('Driver commission defaults updated. These are fixed RM amounts per trip/box. Existing delivery records are unchanged.')}
   setSaving(false)
  }
  async function saveDriver(e:any){
@@ -95,7 +95,7 @@ export default function DriversPortal(){
    </div><div className="modalActions">{editingId&&<button type="button" className="btn" onClick={reset}>Cancel Edit</button>}<button className="primary" disabled={saving}>{saving?'Saving…':editingId?'Save Driver':'Register Driver'}</button></div></form>
    <div className="tableWrap"><table className="table"><thead><tr><th>Driver</th><th>Phone</th><th>Remarks</th><th>Status</th><th>Actions</th></tr></thead><tbody>{drivers.map(d=><tr key={d.id}><td><strong>{d.driver_name}</strong></td><td>{d.phone||'—'}</td><td>{d.remarks||'—'}</td><td>{d.is_active?'Active':'Inactive'}</td><td><div className="miniActions"><button className="btn" onClick={()=>editDriver(d)}>Edit</button><button className="btn" onClick={()=>toggleDriver(d)}>{d.is_active?'Deactivate':'Activate'}</button></div></td></tr>)}{!drivers.length&&<tr><td colSpan={5}>No drivers registered.</td></tr>}</tbody></table></div>
   </section>
-  <section className="section card"><div className="sectionHead"><div><h2>Commission Settings</h2><div className="sub">Set the default fixed commission for new delivery records. Existing records retain the commission saved when they were created.</div></div><button className="primary" onClick={saveCommissionSettings} disabled={saving}>{saving?'Saving…':'Save Commission Settings'}</button></div><div className="form"><div className="field"><label>Local Commission / Trip (RM)</label><input type="number" min="0" step="0.01" value={localCommissionDefault} onChange={e=>setLocalCommissionDefault(Number(e.target.value))}/></div><div className="field"><label>Outstation Commission / Box (RM)</label><input type="number" min="0" step="0.01" value={outstationCommissionPerBox} onChange={e=>setOutstationCommissionPerBox(Number(e.target.value))}/></div></div></section>
+  <section className="section card"><div className="sectionHead"><div><h2>Commission Settings</h2><div className="sub">Set the default fixed commission for new delivery records. Existing records retain the commission saved when they were created.</div>{commissionSettingsUpdatedAt&&<div className="rateLastUpdated">Last saved · {new Date(commissionSettingsUpdatedAt).toLocaleString('en-MY',{dateStyle:'medium',timeStyle:'short'})}</div>}</div><button className="primary" onClick={saveCommissionSettings} disabled={saving}>{saving?'Saving…':'Save Commission Settings'}</button></div><div className="form"><div className="field"><label>Local Commission / Trip (RM)</label><input type="number" min="0" step="0.01" value={localCommissionDefault} onChange={e=>setLocalCommissionDefault(Number(e.target.value))}/></div><div className="field"><label>Outstation Commission / Box (RM)</label><input type="number" min="0" step="0.01" value={outstationCommissionPerBox} onChange={e=>setOutstationCommissionPerBox(Number(e.target.value))}/></div></div></section>
   <section className="section card driverMonthlyCommission">
    <div className="sectionHead"><div><span className="eyebrow">COMMISSION TREND</span><h2>Monthly Driver Commission · Last 6 Months</h2><div className="sub">Saved commissions across all delivery records. Cancelled deliveries are excluded.</div></div><strong className="redText">RM {monthlyCommissionHistory.reduce((n,x)=>n+x.commission,0).toFixed(2)}</strong></div>
    <div className="driverCommissionTrend">{monthlyCommissionHistory.map(row=><div className="driverCommissionMonth" key={row.month}><strong>RM {row.commission.toFixed(0)}</strong><div className="driverCommissionTrack"><i style={{height:`${row.commission?Math.max(5,(row.commission/maxMonthlyCommission)*100):0}%`}}/></div><span>{monthName(row.month)}</span><small>{row.records} records</small></div>)}</div>
