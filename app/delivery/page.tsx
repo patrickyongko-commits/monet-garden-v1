@@ -184,6 +184,7 @@ export default function DeliveryPage(){
   const totalBoxes=outstation.reduce((s,x)=>s+Number(x.delivery_quantity||0),0)
   const selectedMonth=reportFrom.slice(0,7)||today().slice(0,7)
   const monthRows=active.filter(o=>(o.order_date||'').slice(0,7)===selectedMonth)
+  const recentMonthDeliveries=[...monthRows].sort((a,b)=>(b.order_date||'').localeCompare(a.order_date||''))
   const reportDeliveries=monthRows
   const reportLocal=reportDeliveries.filter(o=>o.sales_area==='local')
   const reportOutstation=reportDeliveries.filter(o=>o.sales_area==='outstation')
@@ -300,7 +301,7 @@ export default function DeliveryPage(){
         
       </section>
 
-      <section className="section card"><div className="sectionHead"><div><h2>Recent Deliveries</h2><div className="sub">Local and outstation records are kept separate.</div></div></div>{loading?<div className="emptyState">Loading...</div>:<div className="deliveryList">{deliveries.map(o=><div className="deliveryRow" key={o.id}><div><strong>{o.customer?.customer_name||'Unknown'}</strong><div className="groupSub">{o.order_date} · {o.sales_area==='local'?'Local':'Outstation'}</div></div><div><b>{o.location}</b><div className="groupSub">{o.items||'—'}</div></div><div><b>{money(o.sales_amount)}</b><div className="groupSub">Delivery record</div></div><div className="miniActions"><span className={`status-badge delivery-status-${o.status}`}>{o.status}</span><button className="btn" onClick={()=>openEdit(o)}>Edit</button></div></div>)}{!deliveries.length&&<div className="emptyState">No delivery records yet.</div>}</div>}</section>
+      <section className="section card"><div className="sectionHead"><div><h2>Delivery Records · {new Date(selectedMonth+'-01T00:00:00').toLocaleDateString('en-MY',{month:'long',year:'numeric'})}</h2><div className="sub">Only records for the selected month are shown. A new month starts a fresh monthly list.</div></div></div>{loading?<div className="emptyState">Loading...</div>:<div className="deliveryList">{recentMonthDeliveries.map(o=><div className="deliveryRow" key={o.id}><div><strong>{o.customer?.customer_name||'Unknown'}</strong><div className="groupSub">{o.order_date} · {o.sales_area==='local'?'Local':'Outstation'}</div></div><div><b>{o.location}</b><div className="groupSub">{o.items||'—'}</div></div><div><b>{money(o.sales_amount)}</b><div className="groupSub">Delivery record</div></div><div className="miniActions"><span className={`status-badge delivery-status-${o.status}`}>{o.status}</span><button className="btn" onClick={()=>openEdit(o)}>Edit</button></div></div>)}{!recentMonthDeliveries.length&&<div className="emptyState">No delivery records for this month yet.</div>}</div>}</section>
 
       {showDelivery&&<div className="modalBackdrop" onMouseDown={e=>{if(e.currentTarget===e.target)setShowDelivery(false)}}><form className="modal card" onSubmit={saveDelivery}><div className="modalHead"><div><h2>{editingId?'Edit Delivery':deliveryType==='local'?'New Local Delivery':'New Outstation Delivery'}</h2><div className="sub">Only the information you need for delivery records.</div></div><button type="button" onClick={()=>setShowDelivery(false)}>✕</button></div><div className="form neatForm">
         <div className="field"><label>Date</label><input type="date" value={form.order_date} onChange={e=>setField('order_date',e.target.value)} required/></div>
