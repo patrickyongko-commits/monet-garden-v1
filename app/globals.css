@@ -1148,3 +1148,104 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 }
 
 .ordersWorkspace + .ordersTypeBreakdown{margin-top:18px!important}
+
+
+/* MONET GARDEN — 16 Dec 2026 dashboard and navigation refinements */
+.ordersTopActions .ordersNewOrderButton{
+  color:#fff!important;border:1px solid #761f2d!important;
+  background:linear-gradient(120deg,#641222 0%,#8b2838 55%,#b34d5c 100%)!important;
+  box-shadow:0 6px 15px rgba(118,31,45,.16)!important;
+}
+.ordersWorkspace .upcomingOrdersHead h2{
+  display:inline-flex;align-items:center;width:max-content;max-width:100%;
+  margin:4px 0 8px!important;padding:9px 14px!important;border-radius:10px!important;
+  color:#fff!important;background:linear-gradient(120deg,#641222 0%,#8b2838 55%,#b34d5c 100%)!important;
+  box-shadow:0 7px 16px rgba(118,31,45,.18)!important;
+}
+.ordersWorkspace .ordersDatePanelHead{margin-bottom:14px!important}
+.ordersWorkspace .ordersDatePanelHead p{margin-top:4px!important}
+.ordersWorkspace .orderDateTile{min-height:82px!important}
+.ordersWorkspace .orderDateTile>strong{display:none!important}
+
+/* One shared dashboard card for Florist Orders + Delivery Orders */
+.dashboardMonthGrid.dashboardCombinedMonthPanel{
+  display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;
+  gap:0!important;align-items:stretch!important;overflow:hidden!important;
+  padding:0!important;border:1px solid #eadfe0!important;border-radius:20px!important;
+  background:linear-gradient(145deg,#fff 0%,#fcf8f7 100%)!important;
+  box-shadow:0 12px 32px rgba(50,28,31,.055)!important;
+}
+.dashboardCombinedMonthPanel .dashboardFloristPanel,
+.dashboardCombinedMonthPanel .dashboardDeliveryPanel{
+  min-width:0!important;min-height:0!important;height:100%!important;
+  margin:0!important;padding:25px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;color:#302326!important;
+}
+.dashboardCombinedMonthPanel .dashboardFloristPanel{border-right:1px solid #eadfe0!important}
+.dashboardCombinedMonthPanel .dashboardPanelTitle h2{color:#241b1d!important}
+.dashboardCombinedMonthPanel .dashboardPanelTitle p{color:#827679!important}
+.dashboardCombinedMonthPanel .dashboardPanelIcon{
+  background:#f3e8e9!important;color:#761f2d!important;border:1px solid #eadbdd!important;
+}
+.dashboardCombinedMonthPanel .dashboardPrimaryMetric{border-bottom-color:#eadfe0!important}
+.dashboardCombinedMonthPanel .dashboardPrimaryMetric small{color:#86777a!important}
+.dashboardCombinedMonthPanel .dashboardPrimaryMetric strong{color:#761f2d!important}
+.dashboardCombinedMonthPanel .mergedKpiBox{
+  background:linear-gradient(145deg,#fbf4f4 0%,#f8eded 100%)!important;
+  border:1px solid #eadbdd!important;color:#302326!important;
+}
+.dashboardCombinedMonthPanel .mergedKpiBox>div:first-child{border-right:1px solid #e6d9db!important}
+.dashboardCombinedMonthPanel .mergedKpiBox small{color:#807376!important}
+.dashboardCombinedMonthPanel .mergedKpiBox b{color:#761f2d!important}
+.dashboardCombinedMonthPanel .dashboardConfirmed{
+  margin-top:14px!important;padding:13px 15px!important;border:1px solid #eee4e5!important;
+  border-radius:13px!important;background:#fbf7f6!important;
+}
+.dashboardCombinedMonthPanel .dashboardConfirmed span{color:#807477!important}
+.dashboardCombinedMonthPanel .dashboardConfirmed strong{color:#761f2d!important}
+.dashboardCombinedMonthPanel .dashboardConfirmed small{color:#827779!important}
+.dashboardCombinedMonthPanel .dashboardDeliveryPair{margin-top:18px!important}
+.dashboardCombinedMonthPanel .dashboardDeliveryPair>div{
+  background:#fff!important;border-color:#ebdfdf!important;
+  box-shadow:0 5px 16px rgba(54,25,30,.035)!important;
+}
+.dashboardCombinedMonthPanel .dashboardDeliveryPair>div>span{color:#8d555e!important}
+.dashboardCombinedMonthPanel .dashboardDeliveryPair>div>small{color:#77716f!important}
+.dashboardCombinedMonthPanel .dashboardDeliveryPair>div>strong{color:#2b2224!important}
+.dashboardCombinedMonthPanel .dashboardDeliveryPair>div>b{color:#761f2d!important}
+.dashboardCombinedMonthPanel .dashboardDeliveryFooter{border-top-color:#eadfe0!important;color:#77716f!important}
+.dashboardCombinedMonthPanel .dashboardDeliveryFooter b{color:#292122!important}
+
+/* Live Malaysia date/time badge over the dashboard brand video */
+.brandVideoFrame.dashboardVideoFrame{position:relative!important}
+.dashboardVideoClock{
+  position:absolute!important;z-index:4!important;top:22px!important;right:24px!important;
+  display:grid!important;gap:3px!important;min-width:178px!important;padding:12px 15px!important;
+  border:1px solid rgba(255,255,255,.24)!important;border-radius:13px!important;
+  background:rgba(35,12,18,.48)!important;backdrop-filter:blur(12px)!important;
+  -webkit-backdrop-filter:blur(12px)!important;color:#fff!important;text-align:right!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.12)!important;
+}
+.dashboardVideoClock span{font-size:10px!important;font-weight:700!important;letter-spacing:.02em!important;color:rgba(255,255,255,.9)!important}
+.dashboardVideoClock strong{font-size:24px!important;line-height:1.15!important;font-weight:800!important;letter-spacing:.04em!important;font-variant-numeric:tabular-nums!important;color:#fff!important}
+.dashboardVideoClock small{font-size:9px!important;letter-spacing:.08em!important;color:rgba(255,255,255,.7)!important;text-transform:uppercase!important}
+.driverTopActions{align-items:center!important}
+.driverBackButton{
+  display:inline-flex!important;align-items:center!important;gap:7px!important;min-height:38px!important;
+  padding:9px 15px!important;color:#fff!important;border:1px solid #761f2d!important;
+  border-radius:10px!important;text-decoration:none!important;
+  background:linear-gradient(120deg,#641222 0%,#8b2838 55%,#b34d5c 100%)!important;
+  box-shadow:0 6px 15px rgba(118,31,45,.14)!important;
+}
+@media(max-width:900px){
+  .dashboardMonthGrid.dashboardCombinedMonthPanel{grid-template-columns:1fr!important}
+  .dashboardCombinedMonthPanel .dashboardFloristPanel{border-right:0!important;border-bottom:1px solid #eadfe0!important}
+}
+@media(max-width:600px){
+  .dashboardCombinedMonthPanel .dashboardFloristPanel,
+  .dashboardCombinedMonthPanel .dashboardDeliveryPanel{padding:18px!important}
+  .dashboardVideoClock{top:12px!important;right:12px!important;min-width:136px!important;padding:9px 11px!important}
+  .dashboardVideoClock span{font-size:8px!important}
+  .dashboardVideoClock strong{font-size:19px!important}
+  .dashboardVideoClock small{font-size:7px!important}
+}
