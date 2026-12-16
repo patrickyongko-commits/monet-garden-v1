@@ -1576,3 +1576,18 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
   .ordersListGrid .orderGroup:nth-child(2),
   .ordersListGrid .orderGroup:nth-child(4){border-right:0!important}
 }
+
+
+/* Orders readability correction: give each order the full row width */
+.ordersListGrid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-items:stretch!important;
+  gap:12px!important;
+}
+.ordersListGrid>.orderCard{
+  grid-column:1/-1!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
