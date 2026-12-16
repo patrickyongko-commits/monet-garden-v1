@@ -1249,3 +1249,10 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
   .dashboardVideoClock strong{font-size:19px!important}
   .dashboardVideoClock small{font-size:7px!important}
 }
+
+
+/* Driver Delivery Report — per-driver commission summary */
+.driverCommissionSummaryReport .driverCommissionSummaryKpis{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0 18px}
+.driverCommissionSummaryReport .driverCommissionSummaryKpis>div{min-width:0}
+.driverCommissionSummaryTotal td{background:#fbf2f3;border-top:2px solid #d9bfc3;font-weight:800}
+@media(max-width:850px){.driverCommissionSummaryReport .driverCommissionSummaryKpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
