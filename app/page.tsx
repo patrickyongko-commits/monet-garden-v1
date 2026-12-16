@@ -40,6 +40,9 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
  const monthOutSales=outstationDelivery.reduce((s,o)=>s+Number(o.sales_amount||0),0);
  const monthOutTripAmount=outstationDelivery.reduce((s,o)=>s+Number(o.delivery_fee||0),0);
  const confirmedAmount=monthConfirmed.reduce((s,o)=>s+Number(o.amount||0),0);
+ const deliverySalesTotal=monthLocalSales+monthOutSales;
+ const deliveryFeesTotal=monthLocalTripAmount+monthOutTripAmount;
+ const outstationBoxes=outstationDelivery.reduce((n,o)=>n+Number(o.delivery_quantity||1),0);
  const activeOrders=orders.filter(o=>o.status!=='cancelled');
  const previousDate=new Date(now.getFullYear(),now.getMonth()-1,1);
  const previousMonthPrefix=`${previousDate.getFullYear()}-${String(previousDate.getMonth()+1).padStart(2,'0')}`;
@@ -77,17 +80,86 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
  const quickRows=useMemo(()=>{if(quickDate==='all')return [...activeOrders].sort(sortByCollection);if(quickDate==='upcoming')return activeOrders.filter(o=>(o.collection_date||o.order_date)>=shift(0)).sort(sortByCollection);return activeOrders.filter(o=>(o.collection_date||o.order_date)===quickDateValue).sort(sortByCollection)},[orders,quickDate,collectionDateCustom])
  if(!user)return <Login/>
  return <Shell active="Dashboard"><div className="main"><section className="brandVideoHero"><div className="brandVideoFrame dashboardVideoFrame">{brandVideoUrl?<video className={`brandVideoBg ${dashboardVideoPlaying?"isPlaying":""}`} key={brandVideoUrl} src={brandVideoUrl} autoPlay muted loop playsInline preload="auto" poster="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" onPlaying={()=>setDashboardVideoPlaying(true)} onWaiting={()=>setDashboardVideoPlaying(false)} onError={()=>{setDashboardVideoPlaying(false);setBrandVideoUrl('')}} aria-label="MONET GARDEN brand film"/>:brandImageUrl?<img className="brandVideoBg" src={brandImageUrl} alt="MONET GARDEN brand visual" onError={()=>setBrandImageUrl('')}/>:<div className="brandVideoPlaceholder"><div className="brandVideoMark">MONET GARDEN SDN BHD</div><div className="brandVideoCaption">A little beauty in every bloom.</div></div>}<div className="brandVideoOverlay"><div className="brandVideoOverlayKicker">MONET GARDEN SDN BHD</div><h1>Good to see you,<br/><span>Monet's Team.</span></h1><p>Everything in bloom. Everything in motion.</p></div><div className="dashboardVideoClock" aria-live="off"><span>{dashboardClock.date}</span><strong>{dashboardClock.time}</strong><small>Malaysia Time · GMT+8</small></div></div>{isAdmin&&videoMessage&&<div className="brandVideoAdminNote">{videoMessage}</div>}</section><div className="top dashboardSalesHeader"><div><span className="eyebrow">MONET GARDEN SDN BHD</span><div className="title">Sales Management Portal</div><div className="sub">Sales, florist operations & delivery overview</div></div></div>
- <section className="dashboardMonthGrid dashboardCombinedMonthPanel">
-  <div className="dashboardFloristPanel">
-   <div className="dashboardPanelTitle"><div><span className="eyebrow">MONTHLY PERFORMANCE</span><h2>Florist Orders</h2><p>{new Date(monthPrefix+'-01T00:00:00').toLocaleDateString('en-MY',{month:'long',year:'numeric'})}</p></div><span className="dashboardPanelIcon">✿</span></div>
-   <div className="dashboardPrimaryMetric"><small>Florist Sales Amount</small><strong>{rm(floristSales)}</strong></div>
-   <div className="dashboardMetricPair mergedKpiBox"><div><small>Delivered / Collected Amount</small><b>{rm(deliveredCollectedAmount)}</b></div><div><small>Orders Not Completed</small><b>{pendingOrders} orders</b></div></div>
-   <div className="dashboardConfirmed"><span>Total Confirmed Orders Amount</span><strong>{rm(confirmedAmount)}</strong><small>{monthConfirmed.length} confirmed orders awaiting completion</small></div>
+ <section className="dashboardPerformancePanel section card">
+  <div className="performanceHeader">
+   <div>
+    <span className="eyebrow">MONTHLY PERFORMANCE</span>
+    <h2>Sales Overview</h2>
+    <p>Clear breakdown of florist orders, local and outstation delivery performance.</p>
+   </div>
+   <div className="performancePeriod">
+    <span>REPORTING PERIOD</span>
+    <strong>{new Date(monthPrefix+'-01T00:00:00').toLocaleDateString('en-MY',{month:'long',year:'numeric'})}</strong>
+   </div>
   </div>
-  <div className="dashboardDeliveryPanel">
-   <div className="dashboardPanelTitle"><div><span className="eyebrow">MONTHLY PERFORMANCE</span><h2>Delivery Orders</h2><p>Local trips and outstation deliveries</p></div><span className="dashboardPanelIcon">↗</span></div>
-   <div className="dashboardDeliveryPair"><div><span>LOCAL DELIVERY</span><small>Trips</small><strong>{localDelivery.length}</strong><small>Local Delivery Amount</small><b>{rm(monthLocalTripAmount)}</b><small>Sales Amount</small><b>{rm(monthLocalSales)}</b></div><div><span>OUTSTATION DELIVERY</span><small>Trips / Records</small><strong>{outstationDelivery.length}</strong><small>Boxes</small><b>{outstationDelivery.reduce((n,o)=>n+Number(o.delivery_quantity||1),0)}</b><small>Outstation Delivery Amount</small><b>{rm(monthOutTripAmount)}</b><small>Sales Amount</small><b>{rm(monthOutSales)}</b></div></div>
-   <div className="dashboardDeliveryFooter"><span>Delivery records</span><b>{deliveryMonth.length}</b></div>
+  <div className="performanceHero">
+   <div className="performanceHeroMain">
+    <span>TOTAL SALES AMOUNT</span>
+    <strong>{rm(currentMonthCombined)}</strong>
+    <small>Florist and delivery sales · delivery fees excluded</small>
+   </div>
+   <div className="performanceHeroStats">
+    <div>
+     <span>DELIVERED / COLLECTED</span>
+     <strong>{rm(deliveredCollectedAmount)}</strong>
+     <small>Florist orders completed</small>
+    </div>
+    <div>
+     <span>AWAITING COMPLETION</span>
+     <strong>{pendingOrders} orders</strong>
+     <small>{rm(confirmedAmount)} in confirmed orders</small>
+    </div>
+   </div>
+  </div>
+  <div className="performanceKpiGrid">
+   <div className="performanceKpi">
+    <div className="performanceKpiTop"><span className="performanceKpiIcon">✿</span><small>FLORIST SALES</small></div>
+    <strong>{rm(floristSales)}</strong>
+    <span>{monthOrders.length} active orders</span>
+   </div>
+   <div className="performanceKpi">
+    <div className="performanceKpiTop"><span className="performanceKpiIcon">↗</span><small>DELIVERY SALES</small></div>
+    <strong>{rm(deliverySalesTotal)}</strong>
+    <span>{deliveryMonth.length} delivery records</span>
+   </div>
+   <div className="performanceKpi">
+    <div className="performanceKpiTop"><span className="performanceKpiIcon">▤</span><small>DELIVERY FEES</small></div>
+    <strong>{rm(deliveryFeesTotal)}</strong>
+    <span>Shown separately from sales</span>
+   </div>
+  </div>
+  <div className="performanceTableHeader">
+   <div><h3>Channel Breakdown</h3><p>Monthly totals by business channel</p></div>
+   <span className="performanceTableNote">Cancelled records excluded</span>
+  </div>
+  <div className="performanceTableWrap">
+   <table className="performanceTable">
+    <thead><tr><th>Sales Channel</th><th>Activity</th><th>Sales Amount</th><th>Delivery Fees</th><th>Operational Summary</th></tr></thead>
+    <tbody>
+     <tr>
+      <td><div className="performanceChannel"><span className="performanceChannelMark floristMark">✿</span><div><strong>Florist Orders</strong><small>Retail & floral arrangements</small></div></div></td>
+      <td><strong>{monthOrders.length}</strong><small>orders</small></td>
+      <td><strong className="performanceAmount">{rm(floristSales)}</strong></td>
+      <td><span className="performanceNotApplicable">—</span></td>
+      <td><div className="performanceOps"><span className="performanceStatus completed">Completed · {rm(deliveredCollectedAmount)}</span><span className="performanceStatus pending">{pendingOrders} pending · {rm(confirmedAmount)}</span></div></td>
+     </tr>
+     <tr>
+      <td><div className="performanceChannel"><span className="performanceChannelMark localMark">↗</span><div><strong>Local Delivery</strong><small>Kuching local routes</small></div></div></td>
+      <td><strong>{localDelivery.length}</strong><small>trips</small></td>
+      <td><strong className="performanceAmount">{rm(monthLocalSales)}</strong></td>
+      <td><strong>{rm(monthLocalTripAmount)}</strong></td>
+      <td><span className="performanceStatus neutral">Local delivery trips</span></td>
+     </tr>
+     <tr>
+      <td><div className="performanceChannel"><span className="performanceChannelMark outstationMark">⌁</span><div><strong>Outstation Delivery</strong><small>Regional & interstate fulfilment</small></div></div></td>
+      <td><strong>{outstationDelivery.length}</strong><small>records · {outstationBoxes} boxes</small></td>
+      <td><strong className="performanceAmount">{rm(monthOutSales)}</strong></td>
+      <td><strong>{rm(monthOutTripAmount)}</strong></td>
+      <td><span className="performanceStatus neutral">{outstationBoxes} boxes dispatched</span></td>
+     </tr>
+    </tbody>
+    <tfoot><tr><td><strong>Total</strong><small>All active sales channels</small></td><td><strong>{monthOrders.length + deliveryMonth.length}</strong><small>orders / records</small></td><td><strong className="performanceAmount">{rm(currentMonthCombined)}</strong></td><td><strong>{rm(deliveryFeesTotal)}</strong></td><td><span className="performanceStatus summary">Delivery fees excluded from sales total</span></td></tr></tfoot>
+   </table>
   </div>
  </section>
  <section className="section monthComparisonSection"><div className="sectionHead"><div><span className="eyebrow">MONTH-ON-MONTH</span><h2>Current Month vs Previous Month</h2><div className="sub">All active sales channels · {new Date(monthPrefix+'-01T00:00:00').toLocaleDateString('en-MY',{month:'short',year:'numeric'})} compared with {new Date(previousMonthPrefix+'-01T00:00:00').toLocaleDateString('en-MY',{month:'short',year:'numeric'})}.</div></div><div className="monthComparisonOverall"><strong>{rm(currentMonthCombined)}</strong><span>{dashboardMonthGrowth===null?'No previous-month baseline':`${dashboardMonthGrowth>=0?'+':''}${dashboardMonthGrowth.toFixed(1)}% vs previous month`}</span></div></div><div className="monthComparisonGrid">{dashboardMonthComparison.map(x=><div className="monthComparisonCard" key={x.key}><span>{x.label}</span><strong>{rm(x.current)}</strong><small>Previous · {rm(x.previous)}</small><b className={x.change===null?'neutral':x.change>=0?'positive':'negative'}>{x.change===null?'No baseline':`${x.change>=0?'+':''}${x.change.toFixed(1)}%`}</b></div>)}</div></section>
