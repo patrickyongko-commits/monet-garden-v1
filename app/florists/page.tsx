@@ -18,8 +18,11 @@ export default function Florists(){
   const [msg,setMsg]=useState('')
   const [rates,setRates]=useState<any[]>([])
   const [commissionRows,setCommissionRows]=useState<any[]>([])
+  const [allOrders,setAllOrders]=useState<any[]>([])
   const [savingRates,setSavingRates]=useState(false)
   const [isAdmin,setIsAdmin]=useState(false)
+  const [applyFrom,setApplyFrom]=useState(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-01`})
+  const [applying,setApplying]=useState(false)
   const [commissionMonth,setCommissionMonth]=useState(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`})
 
   async function load(){
@@ -33,6 +36,7 @@ export default function Florists(){
     ])
     if(error)setMsg(error.message); else setRows(data||[])
     setRates(rateData||[])
+    setAllOrders(orders||[])
     setCommissionRows((orders||[]).filter((o:any)=>o.status!=='cancelled'))
   }
   async function saveRates(){
@@ -52,6 +56,45 @@ export default function Florists(){
   const commissionMonthLabel=new Date(commissionMonth+'-01T00:00:00').toLocaleDateString('en-MY',{month:'long',year:'numeric'});
   const latestRateUpdate=rates.reduce((latest:any,r:any)=>!r.updated_at?latest:(!latest||new Date(r.updated_at)>new Date(latest)?r.updated_at:latest),null as string|null)
   useEffect(()=>{load()},[])
+
+  // ── Apply the current rates to orders from a chosen date (e.g. 1 December) ──
+  const rateByType=new Map(rates.map((r:any)=>[r.order_type,Number(r.commission_rate)||0]))
+  const newCommission=(o:any)=>o.status==='cancelled'?0:Number((Number(o.amount||0)*(rateByType.get(o.order_type)??0)/100).toFixed(2))
+  const applyRows=allOrders.filter((o:any)=>(o.order_date||'')>=applyFrom)
+  const applyChanged=applyRows.filter((o:any)=>Number(o.florist_commission_amount??-1)!==newCommission(o)||Number(o.florist_commission_rate??-1)!==(o.status==='cancelled'?Number(o.florist_commission_rate??0):(rateByType.get(o.order_type)??0)))
+  const applyBefore=applyRows.filter((o:any)=>o.status!=='cancelled').reduce((n:number,o:any)=>n+commissionFor(o),0)
+  const applyAfter=applyRows.reduce((n:number,o:any)=>n+newCommission(o),0)
+  const missingRateTypes=Array.from(new Set(applyRows.filter((o:any)=>o.status!=='cancelled'&&!rateByType.has(o.order_type)).map((o:any)=>o.order_type||'(no type)')))
+  async function applyRates(){
+    if(!applyChanged.length){setMsg('Every order from this date already uses the current rates.');return}
+    const label=new Date(applyFrom+'T00:00:00').toLocaleDateString('en-MY',{day:'numeric',month:'long',year:'numeric'})
+    if(!window.confirm(`Recalculate florist commission for ${applyChanged.length} orders dated from ${label} using the current rates?\n\nTotal commission changes from RM ${amount2(applyBefore)} to RM ${amount2(applyAfter)}. Orders before this date are not changed.`))return
+    setApplying(true);setMsg('')
+    let failed=0
+    for(let i=0;i<applyChanged.length;i+=20){
+      const batch=applyChanged.slice(i,i+20)
+      const results=await Promise.all(batch.map((o:any)=>db.from('orders').update({florist_commission_rate:o.status==='cancelled'?(o.florist_commission_rate??0):(rateByType.get(o.order_type)??0),florist_commission_amount:newCommission(o)}).eq('id',o.id)))
+      failed+=results.filter(r=>r.error).length
+    }
+    setApplying(false)
+    setMsg(failed?`Updated ${applyChanged.length-failed} orders. ${failed} could not be updated — try again.`:`Commission recalculated for ${applyChanged.length} orders from ${label}.`)
+    load()
+  }
+
+  // ── Commission per florist and product for the selected month ──
+  const floristBreakdown=useMemo(()=>{
+    const map=new Map<string,{florist:string;items:Map<string,{orders:number;quantity:number;sales:number;commission:number}>}>()
+    for(const o of commissionRows){
+      if((o.order_date||'').slice(0,7)!==commissionMonth)continue
+      const florist=o.florist_name||'Unassigned'
+      const item=o.order_type==='Others'&&o.other_item_type?`Others · ${o.other_item_type}`:(o.order_type||'Others')
+      const f=map.get(florist)||{florist,items:new Map()}
+      const x=f.items.get(item)||{orders:0,quantity:0,sales:0,commission:0}
+      x.orders++;x.quantity+=Number(o.quantity||1);x.sales+=Number(o.amount||0);x.commission+=commissionFor(o)
+      f.items.set(item,x);map.set(florist,f)
+    }
+    return Array.from(map.values()).map(f=>{const items=Array.from(f.items.entries()).map(([item,x])=>({item,...x})).sort((a,b)=>b.commission-a.commission);return {florist:f.florist,items,orders:items.reduce((n,x)=>n+x.orders,0),sales:items.reduce((n,x)=>n+x.sales,0),commission:items.reduce((n,x)=>n+x.commission,0)}}).sort((a,b)=>b.commission-a.commission)
+  },[commissionRows,commissionMonth,rates])
 
   async function add(){
     setMsg('')
@@ -122,6 +165,22 @@ export default function Florists(){
       <div className="floristMonthCommissionKpis"><div><small>Month</small><strong>{commissionMonthLabel}</strong></div><div><small>Eligible Orders</small><strong>{monthCommissionOrders}</strong></div><div><small>Sales Amount</small><strong>RM {amount2(monthCommissionSales)}</strong></div><div className="primary"><small>Total Florist Commission</small><strong>RM {amount2(monthCommissionTotal)}</strong></div></div>
       <div className="tableWrap"><table className="table"><thead><tr><th>Product / Order Type</th><th>Orders</th><th>Quantity</th><th>Sales (RM)</th><th>Effective Rate</th><th>Commission (RM)</th></tr></thead><tbody>{commissionByType.map(x=><tr key={x.item}><td><strong>{x.item}</strong></td><td>{x.orders}</td><td>{x.quantity}</td><td>{amount2(x.sales)}</td><td>{x.rate.toFixed(2)}%</td><td><strong className="redText">RM {amount2(x.commission)}</strong></td></tr>)}{!commissionByType.length&&<tr><td colSpan={6}><div className="emptyState">No commission-eligible florist orders for {commissionMonthLabel}.</div></td></tr>}</tbody></table></div>
     </section>
-    <section className="card section"><div className="sectionHead"><div><h2>Florist Commission Summary</h2><div className="sub">Summary of non-cancelled orders by florist. Orders created after a rate update use that effective rate if a commission snapshot is missing; older history is not recalculated.</div></div></div><div className="tableWrap"><table className="table"><thead><tr><th>Florist</th><th>Orders</th><th>Sales</th><th>Commission</th></tr></thead><tbody>{commissionByFlorist.map((x:any)=><tr key={x.id}><td><strong>{x.name}</strong></td><td>{x.orders}</td><td>RM {amount2(x.sales)}</td><td><strong>RM {amount2(x.commission)}</strong></td></tr>)}</tbody></table></div></section>
+    <section className="card section floristCommissionByFlorist">
+      <div className="sectionHead"><div><span className="eyebrow">PAYOUT BY FLORIST</span><h2>Commission per Florist · {commissionMonthLabel}</h2><div className="sub">Each florist's orders for the month, split by product, using each order's saved commission. Change the month in the section above.</div></div></div>
+      {floristBreakdown.map(f=><div className="floristPayout" key={f.florist}>
+        <div className="floristPayoutHead"><strong>{f.florist}</strong><span>{f.orders} {f.orders===1?'order':'orders'} · Sales RM {amount2(f.sales)}</span><b>RM {amount2(f.commission)}</b></div>
+        <div className="tableWrap"><table className="table"><thead><tr><th>Product</th><th>Orders</th><th>Quantity</th><th>Sales (RM)</th><th>Rate</th><th>Commission (RM)</th></tr></thead><tbody>{f.items.map(x=><tr key={x.item}><td>{x.item}</td><td>{x.orders}</td><td>{x.quantity}</td><td>{amount2(x.sales)}</td><td>{x.sales>0?(x.commission/x.sales*100).toFixed(1):'0.0'}%</td><td><strong>RM {amount2(x.commission)}</strong></td></tr>)}</tbody></table></div>
+      </div>)}
+      {!floristBreakdown.length&&<div className="emptyState">No florist orders for {commissionMonthLabel}.</div>}
+    </section>
+    {isAdmin&&<section className="card section applyRatesCard">
+      <div className="sectionHead"><div><span className="eyebrow">RECALCULATE</span><h2>Apply Current Rates to Orders</h2><div className="sub">Use this after setting the rates above, so orders already entered from a chosen date get commission by product type. Orders before the date are not touched.</div></div></div>
+      <div className="applyRatesRow">
+        <label className="field"><span>Orders dated from</span><input type="date" value={applyFrom} onChange={e=>setApplyFrom(e.target.value)}/></label>
+        <div className="applyRatesFigures"><div><small>Orders from this date</small><strong>{applyRows.length}</strong></div><div><small>Will change</small><strong>{applyChanged.length}</strong></div><div><small>Commission now</small><strong>RM {amount2(applyBefore)}</strong></div><div className="primary"><small>After recalculation</small><strong>RM {amount2(applyAfter)}</strong></div></div>
+        <button className="primary" onClick={applyRates} disabled={applying||!applyChanged.length}>{applying?'Recalculating…':applyChanged.length?`Recalculate ${applyChanged.length} orders`:'Already up to date'}</button>
+      </div>
+      {missingRateTypes.length>0&&<div className="loginError" role="alert">No rate is set for: {missingRateTypes.join(', ')}. These orders will get RM 0 commission until you add a rate.</div>}
+    </section>}
   </Shell>
 }

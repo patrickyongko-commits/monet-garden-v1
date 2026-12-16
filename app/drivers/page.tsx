@@ -1,4 +1,5 @@
 'use client'
+import {withLetterhead} from '@/lib/letterhead'
 import {amount2,formatRM} from '@/lib/format'
 import Link from 'next/link'
 import {useEffect,useMemo,useState} from 'react'
@@ -89,7 +90,7 @@ export default function DriversPortal(){
  function printReport(){
   const rows=commissionRows.map(x=>`<tr><td>${x.name}</td><td>${x.localTrips}</td><td>${x.outstationOrders}</td><td>${x.boxes}</td><td>${money(x.sales)}</td><td>${money(x.commission)}</td></tr>`).join('')
   const w=window.open('','_blank','width=1100,height=760');if(!w)return
-  w.document.write(`<!doctype html><html><head><title>MONET GARDEN · Driver Commission Summary</title><style>body{font-family:Arial;padding:24px;color:#222}h1{font-size:20px}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #ccc;padding:8px;text-align:left}th{background:#f3f3f3}.total{margin-top:18px;text-align:right;font-size:17px;font-weight:bold}</style></head><body><h1>MONET GARDEN · DRIVER COMMISSION SUMMARY</h1><p>Period: ${from||'All'} to ${to||'All'} · Cancelled records excluded</p><table><thead><tr><th>Driver</th><th>Local Trips</th><th>Outstation Orders</th><th>Boxes</th><th>Outstation Sales</th><th>Commission</th></tr></thead><tbody>${rows||'<tr><td colspan="6">No records</td></tr>'}</tbody></table><div class="total">TOTAL COMMISSION: ${money(totalCommission)}</div></body></html>`)
+  w.document.write(withLetterhead(`<!doctype html><html><head><title>MONET GARDEN · Driver Commission Summary</title><style>body{font-family:Arial;padding:24px;color:#222}h1{font-size:20px}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #ccc;padding:8px;text-align:left}th{background:#f3f3f3}.total{margin-top:18px;text-align:right;font-size:17px;font-weight:bold}</style></head><body><h1>MONET GARDEN · DRIVER COMMISSION SUMMARY</h1><p>Period: ${from||'All'} to ${to||'All'} · Cancelled records excluded</p><table><thead><tr><th>Driver</th><th>Local Trips</th><th>Outstation Orders</th><th>Boxes</th><th>Outstation Sales</th><th>Commission</th></tr></thead><tbody>${rows||'<tr><td colspan="6">No records</td></tr>'}</tbody></table><div class="total">TOTAL COMMISSION: ${money(totalCommission)}</div></body></html>`,`Driver Commission Summary`))
   w.document.close();w.focus();setTimeout(()=>w.print(),300)
  }
  return <Shell active="Driver Portal">

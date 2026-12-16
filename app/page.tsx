@@ -4,6 +4,7 @@ import React from 'react'
 import Link from 'next/link'
 import Shell from '@/components/Shell'
 import SalesTrendChart from '@/components/SalesTrendChart'
+import {FlowerIcon,PinIcon,TruckIcon,SumIcon} from '@/components/Icons'
 import {useEffect,useMemo,useRef,useState} from 'react'
 import * as XLSX from 'xlsx'
 import {supabase} from '@/lib/supabase'
@@ -42,6 +43,12 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
  const activeOrders=orders.filter(o=>o.status!=='cancelled');
  const previousDate=new Date(now.getFullYear(),now.getMonth()-1,1);
  const previousMonthPrefix=`${previousDate.getFullYear()}-${String(previousDate.getMonth()+1).padStart(2,'0')}`;
+ // Banner copy: greeting by time of day, and what's left to collect today.
+ const heroHour=now.getHours();
+ const heroGreeting=heroHour<12?'Good morning':heroHour<18?'Good afternoon':'Good evening';
+ const heroToday=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+ const heroToCollect=activeOrders.filter(o=>o.collection_date===heroToday&&o.status==='confirmed').length;
+ const heroLine=heroToCollect>0?`${heroToCollect} ${heroToCollect===1?'order is':'orders are'} waiting to be collected or delivered today.`:'Every order for today is done. Time to get tomorrow\'s flowers ready.';
  // Compare like with like: this month so far (day 1 to today) against the same days of last month.
  const comparisonDay=Math.min(now.getDate(),new Date(previousDate.getFullYear(),previousDate.getMonth()+1,0).getDate());
  const withinComparisonDays=(d:string)=>Number((d||'').slice(8,10))<=comparisonDay;
@@ -85,7 +92,7 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
  const quickDateValue=quickDate==='today'?shift(0):quickDate==='tomorrow'?shift(1):quickDate==='yesterday'?shift(-1):quickDate==='custom'?collectionDateCustom:''
  const quickRows=useMemo(()=>{if(quickDate==='all')return [...activeOrders].sort(sortByCollection);if(quickDate==='upcoming')return activeOrders.filter(o=>(o.collection_date||o.order_date)>=shift(0)).sort(sortByCollection);return activeOrders.filter(o=>(o.collection_date||o.order_date)===quickDateValue).sort(sortByCollection)},[orders,quickDate,collectionDateCustom])
  if(!user)return <Login/>
- return <Shell active="Dashboard"><div className="main"><section className="brandVideoHero"><div className="brandVideoFrame dashboardVideoFrame">{brandVideoUrl?<video className={`brandVideoBg ${dashboardVideoPlaying?"isPlaying":""}`} key={brandVideoUrl} src={brandVideoUrl} autoPlay muted loop playsInline preload="auto" poster="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" onPlaying={()=>setDashboardVideoPlaying(true)} onWaiting={()=>setDashboardVideoPlaying(false)} onError={()=>{setDashboardVideoPlaying(false);setBrandVideoUrl('')}} aria-label="MONET GARDEN brand film"/>:brandImageUrl?<img className="brandVideoBg" src={brandImageUrl} alt="MONET GARDEN brand visual" onError={()=>setBrandImageUrl('')}/>:<div className="brandVideoPlaceholder"><div className="brandVideoMark">MONET GARDEN SDN BHD</div><div className="brandVideoCaption">A little beauty in every bloom.</div></div>}<div className="brandVideoOverlay"><div className="brandVideoOverlayKicker">MONET GARDEN SDN BHD</div><h1>Good to see you,<br/><span>Monet's Team.</span></h1><p>Everything in bloom. Everything in motion.</p></div><div className="dashboardVideoClock" aria-live="off"><span>{dashboardClock.date}</span><strong>{dashboardClock.time}</strong><small>Malaysia Time · GMT+8</small></div></div>{isAdmin&&videoMessage&&<div className="brandVideoAdminNote">{videoMessage}</div>}</section><div className="top dashboardSalesHeader"><div><span className="eyebrow">MONET GARDEN SDN BHD</span><div className="title">Sales Management Portal</div><div className="sub">Sales, florist operations & delivery overview</div></div></div>
+ return <Shell active="Dashboard"><div className="main"><section className="brandVideoHero"><div className="brandVideoFrame dashboardVideoFrame">{brandVideoUrl?<video className={`brandVideoBg ${dashboardVideoPlaying?"isPlaying":""}`} key={brandVideoUrl} src={brandVideoUrl} autoPlay muted loop playsInline preload="auto" poster="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" onPlaying={()=>setDashboardVideoPlaying(true)} onWaiting={()=>setDashboardVideoPlaying(false)} onError={()=>{setDashboardVideoPlaying(false);setBrandVideoUrl('')}} aria-label="MONET GARDEN brand film"/>:brandImageUrl?<img className="brandVideoBg" src={brandImageUrl} alt="MONET GARDEN brand visual" onError={()=>setBrandImageUrl('')}/>:<div className="brandVideoPlaceholder"><div className="brandVideoMark">MONET GARDEN SDN BHD</div><div className="brandVideoCaption">A little beauty in every bloom.</div></div>}<div className="brandVideoOverlay"><div className="brandVideoOverlayKicker">MONET GARDEN · KUCHING</div><h1>{heroGreeting},<br/><span>Monet Garden team.</span></h1><p>{heroLine}</p></div><div className="dashboardVideoClock" aria-live="off"><span>{dashboardClock.date}</span><strong>{dashboardClock.time}</strong><small>Malaysia Time · GMT+8</small></div></div>{isAdmin&&videoMessage&&<div className="brandVideoAdminNote">{videoMessage}</div>}</section><div className="top dashboardSalesHeader"><div><span className="eyebrow">MONET GARDEN SDN BHD</span><div className="title">Sales Management Portal</div><div className="sub">Sales, florist operations & delivery overview</div></div></div>
  <section className="dashboardPerformancePanel section card">
   <div className="performanceHeader">
    <div>
@@ -119,12 +126,12 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
   </div>
   <div className="performanceKpiGrid">
    <div className="performanceKpi">
-    <div className="performanceKpiTop"><span className="performanceKpiIcon">✿</span><small>FLORIST SALES</small></div>
+    <div className="performanceKpiTop"><span className="performanceKpiIcon florist"><FlowerIcon/></span><small>FLORIST SALES</small></div>
     <strong>{rm(floristSales)}</strong>
     <span>{monthOrders.length} {monthOrders.length===1?'order':'orders'} this month</span>
    </div>
    <div className="performanceKpi">
-    <div className="performanceKpiTop"><span className="performanceKpiIcon">↗</span><small>OUTSTATION SALES</small></div>
+    <div className="performanceKpiTop"><span className="performanceKpiIcon outstation"><TruckIcon/></span><small>OUTSTATION SALES</small></div>
     <strong>{rm(monthOutSales)}</strong>
     <span>{outstationDelivery.length} records · {outstationBoxes} boxes</span>
    </div>
@@ -138,25 +145,25 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
     <thead><tr><th>Sales Channel</th><th>Activity</th><th>Sales Amount</th><th>Operational Summary</th></tr></thead>
     <tbody>
      <tr>
-      <td><div className="performanceChannel"><span className="performanceChannelMark floristMark">✿</span><div><strong>Florist Orders</strong><small>Retail & floral arrangements</small></div></div></td>
+      <td><div className="performanceChannel"><span className="performanceChannelMark floristMark"><FlowerIcon/></span><div><strong>Florist Orders</strong><small>Retail & floral arrangements</small></div></div></td>
       <td><strong>{monthOrders.length}</strong><small>orders</small></td>
       <td><strong className="performanceAmount">{rm(floristSales)}</strong></td>
       <td><div className="performanceOps"><span className="performanceStatus completed">Completed · {rm(deliveredCollectedAmount)}</span><span className="performanceStatus pending">{pendingOrders} pending · {rm(confirmedAmount)}</span></div></td>
      </tr>
      <tr>
-      <td><div className="performanceChannel"><span className="performanceChannelMark localMark">↗</span><div><strong>Local Delivery</strong><small>Kuching local routes</small></div></div></td>
+      <td><div className="performanceChannel"><span className="performanceChannelMark localMark"><PinIcon/></span><div><strong>Local Delivery</strong><small>Kuching local routes</small></div></div></td>
       <td><strong>{localDelivery.length}</strong><small>{localDelivery.length===1?'order':'orders'}</small></td>
       <td><span className="performanceNotApplicable">—</span></td>
       <td><span className="performanceStatus neutral">Order count only · not counted as sales</span></td>
      </tr>
      <tr>
-      <td><div className="performanceChannel"><span className="performanceChannelMark outstationMark" role="img" aria-label="Outstation truck"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M2.75 6.5h11.5v11h-11.5zM14.25 10h4.1l3 3.15v4.35h-7.1z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/><path d="M17 10.2v3h4.05M6.6 17.5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM17.9 17.5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></span><div><strong>Outstation Delivery</strong><small>Regional & interstate fulfilment</small></div></div></td>
+      <td><div className="performanceChannel"><span className="performanceChannelMark outstationMark"><TruckIcon/></span><div><strong>Outstation Delivery</strong><small>Regional & interstate fulfilment</small></div></div></td>
       <td><strong>{outstationDelivery.length}</strong><small>records · {outstationBoxes} boxes</small></td>
       <td><strong className="performanceAmount">{rm(monthOutSales)}</strong></td>
       <td><span className="performanceStatus neutral">{outstationBoxes} boxes dispatched</span></td>
      </tr>
     </tbody>
-    <tfoot><tr><td><strong>Total Sales</strong><small>Florist + outstation</small></td><td><strong>{monthOrders.length + outstationDelivery.length}</strong><small>orders / records</small></td><td><strong className="performanceAmount">{rm(currentMonthCombined)}</strong></td><td><span className="performanceStatus summary">Local delivery not counted as sales</span></td></tr></tfoot>
+    <tfoot><tr><td><div className="performanceChannel"><span className="performanceChannelMark totalMark"><SumIcon/></span><div><strong>Total Sales</strong><small>Florist + outstation</small></div></div></td><td><strong>{monthOrders.length + outstationDelivery.length}</strong><small>orders / records</small></td><td><strong className="performanceAmount">{rm(currentMonthCombined)}</strong></td><td><span className="performanceStatus summary">Local delivery not counted as sales</span></td></tr></tfoot>
    </table>
   </div>
  </section>

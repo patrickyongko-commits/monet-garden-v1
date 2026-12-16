@@ -1892,3 +1892,65 @@ select.timeSelect{width:100%;min-height:44px}
   .trend2Tip{min-width:0;width:172px;padding:8px 10px}
   .trend2Tip em{padding-left:8px}
 }
+/* Florist commission: per-florist payout and recalculation */
+.floristPayout{border:1px solid #efe9e4;border-radius:12px;padding:12px 14px;margin-top:12px;background:#fff}
+.floristPayoutHead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.floristPayoutHead strong{font-size:var(--fs-lg)}
+.floristPayoutHead span{font-size:var(--fs-sm);color:#6f6462}
+.floristPayoutHead b{margin-left:auto;font-size:var(--fs-xl);color:#761f2d}
+.applyRatesRow{display:grid;grid-template-columns:200px 1fr auto;gap:16px;align-items:end;margin-top:8px}
+.applyRatesRow .field span{display:block;font-size:var(--fs-xs);font-weight:600;color:#574a4b;margin-bottom:6px}
+.applyRatesFigures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.applyRatesFigures>div{background:#f7f4f1;border-radius:10px;padding:10px 12px}
+.applyRatesFigures>div.primary{background:#761f2d;color:#fff}
+.applyRatesFigures small{display:block;font-size:var(--fs-xs);opacity:.8}
+.applyRatesFigures strong{display:block;font-size:var(--fs-lg);margin-top:2px}
+.applyRatesCard .loginError{margin-top:12px}
+@media(max-width:900px){.applyRatesRow{grid-template-columns:1fr}.applyRatesFigures{grid-template-columns:1fr 1fr}}
+/* Sales Overview icons: one shape language, colour = channel */
+.performanceKpiIcon,.performanceChannelMark{display:inline-flex!important;align-items:center;justify-content:center;width:34px!important;height:34px!important;
+  border-radius:10px!important;font-size:0!important;flex:0 0 auto;border:0!important;box-shadow:none!important}
+.performanceKpiIcon svg,.performanceChannelMark svg{width:18px;height:18px}
+.performanceKpiIcon.florist,.performanceChannelMark.floristMark{background:#f6e9eb!important;color:#761f2d!important}
+.performanceKpiIcon.outstation,.performanceChannelMark.outstationMark{background:#f6efe6!important;color:#8a5a26!important}
+.performanceChannelMark.localMark{background:#eef1f4!important;color:#4a5866!important}
+.performanceChannelMark.totalMark{background:#761f2d!important;color:#fff!important}
+/* Video banners: display serif for the greeting only (dashboard + login) */
+.brandVideoOverlay h1,.loginVisualTitle{font-family:var(--font-cormorant),"Cormorant Garamond",Georgia,serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.02!important}
+.brandVideoOverlay h1 span,.brandVideoOverlay h1 em,.loginVisualTitle em{font-family:var(--font-cormorant),"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:500!important}
+.brandVideoOverlay h1{font-size:clamp(38px,4.4vw,58px)!important}
+.loginVisualTitle{font-size:clamp(40px,4.6vw,64px)!important}
+.brandVideoOverlay p{font-size:var(--fs-md)!important;font-weight:500!important;opacity:.92;max-width:40ch}
+.brandVideoOverlayKicker{font-size:var(--fs-2xs)!important;letter-spacing:.16em!important;font-weight:600!important}
+@media(max-width:700px){.brandVideoOverlay h1{font-size:34px!important}.loginVisualTitle{font-size:34px!important}}
+/* Printed order ticket: letterhead */
+@font-face{font-family:'MG Display';src:url('/fonts/CormorantGaramond-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@media print{
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{margin:14mm 14mm 16mm}
+  .printTicket{position:relative}
+  .ticketLetterhead{display:flex;align-items:center;gap:14px;padding:10px 0 12px;margin-bottom:16px;border-bottom:1.5px solid #761f2d;border-top:4px solid #761f2d}
+  .ticketLetterhead img{width:54px;height:54px;object-fit:contain}
+  .ticketLetterhead .co{flex:1;min-width:0}
+  .ticketLetterhead .co b{display:block;font-family:'MG Display',var(--font-cormorant),Georgia,serif;font-weight:600;font-size:24px;color:#761f2d;letter-spacing:.02em;line-height:1.1}
+  .ticketLetterhead .co span{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6f6462;margin-top:3px}
+  .ticketLetterhead .co small{display:block;font-size:9.5px;color:#6f6462;margin-top:2px}
+  .ticketLetterhead .doc{text-align:right}
+  .ticketLetterhead .doc b{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+  .ticketLetterhead .doc span{display:block;font-size:10px;color:#6f6462;margin-top:3px}
+  .printTicket .mg-wm{position:fixed;right:-30mm;bottom:-24mm;width:120mm;height:120mm;opacity:.045;pointer-events:none;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23761f2d' stroke-width='.6' stroke-linecap='round'><circle cx='12' cy='12' r='3'/><path d='M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5'/></svg>") no-repeat center/contain}
+  .ticketFooter{margin-top:22px;padding-top:6px;border-top:.5px solid #d9d0cb;display:flex;justify-content:space-between;font-size:9px;color:#8a7f7d}
+  .printTicket .ticketGrid span,.printTicket .ticketBlock span{color:#6f6462!important}
+}
+
+/* Order ticket printing: show only the ticket (the old rule hid the whole page, ticket included) */
+@media print{
+  html:has(.printTicket),body:has(.printTicket){background:#fff!important}
+  .wrap:has(.printTicket){display:block!important;min-height:0!important;background:#fff!important}
+  .wrap:has(.printTicket) .side{display:none!important}
+  .main:has(.printTicket){padding:0!important;margin:0!important;max-width:none!important}
+  .main:has(.printTicket)>*:not(.printTicket){display:none!important}
+  .printTicket{display:block!important}
+}
+.brandVideoFrame.dashboardVideoFrame .brandVideoOverlay h1,.brandVideoHero .brandVideoOverlay h1,.loginPage .loginVisualTitle{font-family:var(--font-cormorant),"Cormorant Garamond",Georgia,serif!important;font-weight:600!important}

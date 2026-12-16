@@ -14,6 +14,16 @@ const inter = localFont({
   display: 'swap',
 })
 
+// Display serif for the large greeting on the video banners only (also SIL OFL).
+const cormorant = localFont({
+  src: [
+    { path: './fonts/CormorantGaramond-600.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/CormorantGaramond-500-Italic.woff2', weight: '500', style: 'italic' },
+  ],
+  variable: '--font-cormorant',
+  display: 'swap',
+})
+
 export const metadata: Metadata = {
   title: 'MONET GARDEN · Management Portal',
   description: 'Florist, driver, sales and delivery management portal for MONET GARDEN SDN BHD',
@@ -30,4 +40,4 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#761f2d' }
 
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en" className={inter.variable}><body>{children}</body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en" className={`${inter.variable} ${cormorant.variable}`}><body>{children}</body></html>}
