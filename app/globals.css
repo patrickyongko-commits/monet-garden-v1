@@ -1576,3 +1576,57 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
   .ordersListGrid .orderGroup:nth-child(2),
   .ordersListGrid .orderGroup:nth-child(4){border-right:0!important}
 }
+
+/* ───────────────────────────────────────────────────────────────
+   Login page polish (Dec 2026)
+   - still poster under the video: something shows immediately, and phones never load the video
+   - minimum 11–12px text and AA contrast on the cream panel
+   - phone layout: short photo banner so "Sign in" is on the first screen
+   - "Forgot password?" link and reset-link notice
+   ─────────────────────────────────────────────────────────────── */
+.loginVisualPoster{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;filter:saturate(.88)}
+.loginVisualVideo{z-index:0!important}
+.loginVisualVideo:not(.isPlaying){opacity:0!important}
+.loginVisualVideo.isPlaying{opacity:1!important;transition:opacity .5s ease}
+
+.loginLogoText span{font-size:11px!important;letter-spacing:.12em!important;color:#6f5d5f!important}
+.loginEyebrow{font-size:12px!important;color:#7a5558!important}
+.loginSubtitle{font-size:14px!important;color:#5f5556!important}
+.loginField label{font-size:12px!important;letter-spacing:.1em!important;color:#574a4b!important}
+.loginSubmit{font-size:13px!important;letter-spacing:.12em!important}
+.loginSecurity{font-size:12px!important;color:#6f6462!important;letter-spacing:.04em!important}
+.loginCopyright{font-size:11px!important;color:#776d6a!important}
+
+.loginLogoText,.loginLogoText strong,.loginLogoText span{min-width:0}
+@media(max-width:1100px){.loginLogoText span{white-space:normal!important}}
+.loginFieldHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:9px}
+.loginFieldHead label{margin-bottom:0!important}
+.loginTextLink{appearance:none;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0;height:auto!important;
+  font-size:13px!important;font-weight:600;color:#761f2d!important;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(118,31,45,.35);text-underline-offset:3px}
+.loginTextLink:hover{text-decoration-color:#761f2d}
+.loginTextLink:focus-visible,.loginSubmit:focus-visible,.showPasswordButton:focus-visible{outline:2px solid #761f2d;outline-offset:3px}
+.loginBackLink{display:inline-block;margin-top:20px}
+.loginNotice{padding:12px 14px;background:#f1f6ef;border:1px solid #d3e3cd;color:#2f5a2a;font-size:13px;line-height:1.5;border-radius:3px}
+.loginSubmitLink{display:flex;align-items:center;justify-content:center;text-decoration:none}
+
+@media(max-width:700px){
+  .loginPage{grid-template-columns:1fr!important;min-height:100svh}
+  .loginVisual{height:176px!important;min-height:176px!important}
+  .loginVisualContent{left:22px!important;right:22px!important;bottom:20px!important}
+  .loginBrandMark,.loginVisualCopy,.loginVisualRule,.loginVisualFoot{display:none!important}
+  .loginVisualTitle{font-size:30px!important;line-height:1.02!important;margin:0!important}
+  .loginPanel{min-height:0!important;padding:26px 22px 64px!important;align-items:flex-start!important;justify-content:flex-start!important}
+  .loginLogoWrap{margin-bottom:24px!important}
+  .loginLogoWrap img{width:44px!important;height:44px!important}
+  .loginTitle{font-size:28px!important;margin-bottom:6px!important}
+  .loginSubtitle{margin-bottom:20px!important}
+  .loginForm{gap:16px!important}
+  .loginField input{height:48px!important;font-size:16px!important}
+  .loginSubmit{height:50px!important}
+  .loginSecurity{margin-top:20px!important}
+}
+@media(max-width:700px) and (max-height:700px){
+  .loginVisual{height:128px!important;min-height:128px!important}
+  .loginVisualTitle{font-size:24px!important}
+}
+@media(prefers-reduced-motion:reduce){.loginAnimatedTitle span,.loginAnimatedTitle em{animation:none!important}}
