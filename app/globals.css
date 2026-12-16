@@ -1490,3 +1490,46 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 
 /* Truck icon for outstation sales channel */
 .performanceChannelMark.outstationMark svg{display:block;width:19px;height:19px}
+
+
+/* Compact Orders information cards — reduce vertical height without hiding details */
+.ordersListGrid .orderCard{border-radius:11px!important;box-shadow:0 3px 12px rgba(25,25,25,.035)!important}
+.ordersListGrid .orderCardTop{padding:7px 12px!important}
+.ordersListGrid .orderCheck{font-size:10px!important;gap:6px!important}
+.ordersListGrid .orderCheck input{width:15px!important;height:15px!important}
+.ordersListGrid .orderGroups{align-items:stretch!important}
+.ordersListGrid .orderGroup{min-height:0!important;padding:10px 12px!important}
+.ordersListGrid .groupLabel{font-size:9px!important;letter-spacing:.55px!important;margin-bottom:4px!important}
+.ordersListGrid .groupMain{gap:5px!important}
+.ordersListGrid .groupMain>strong{font-size:13px!important;line-height:1.25!important}
+.ordersListGrid .groupSub{font-size:10px!important;line-height:1.35!important;margin-top:3px!important}
+.ordersListGrid .collectionGroup .collectionDate{font-size:11px!important;padding:4px 7px!important;border-radius:6px!important}
+.ordersListGrid .collectionGroup .collectionTime{font-size:10px!important}
+.ordersListGrid .fulfilmentBadge{margin-top:5px!important;padding:3px 7px!important;font-size:9px!important}
+.ordersListGrid .paymentLines{gap:3px!important;font-size:10px!important;line-height:1.25!important}
+.ordersListGrid .referenceMini{gap:8px!important;min-height:40px!important;align-items:flex-start!important}
+.ordersListGrid .referenceMini img{width:44px!important;height:44px!important;border-radius:6px!important}
+.ordersListGrid .noReference{font-size:10px!important}
+.ordersListGrid .remarkText{font-size:10px!important;line-height:1.35!important;-webkit-line-clamp:2!important;max-width:210px!important}
+.ordersListGrid .cardActionBar{padding:6px 10px!important;gap:6px!important}
+.ordersListGrid .cardActionBar .actionLabel{font-size:9px!important}
+.ordersListGrid .cardActionBar .btn,
+.ordersListGrid .cardActionBar button{padding:5px 9px!important;font-size:10px!important;min-height:29px!important}
+@media(max-width:800px){
+  .ordersListGrid .orderGroups{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .ordersListGrid .orderGroup:nth-child(1),
+  .ordersListGrid .orderGroup:nth-child(5){grid-column:1/-1!important}
+  .ordersListGrid .orderGroup:nth-child(2),
+  .ordersListGrid .orderGroup:nth-child(4){border-right:1px solid #eee!important}
+  .ordersListGrid .orderGroup:nth-child(3){border-right:0!important}
+  .ordersListGrid .orderGroup:nth-child(n+2){border-top:1px solid #eee!important}
+  .ordersListGrid .referenceMini{min-height:34px!important}
+}
+@media(max-width:480px){
+  .ordersListGrid .orderGroups{grid-template-columns:1fr!important}
+  .ordersListGrid .orderGroup{grid-column:1!important;border-right:0!important;border-top:1px solid #eee!important}
+  .ordersListGrid .orderGroup:first-child{border-top:0!important}
+  .ordersListGrid .orderGroup:nth-child(2),
+  .ordersListGrid .orderGroup:nth-child(4){border-right:0!important}
+  .ordersListGrid .referenceMini{min-height:32px!important}
+}
