@@ -1374,3 +1374,119 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .dashboardPerformancePanel .performanceKpiGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .performanceTable{min-width:760px}
 @media(max-width:650px){.dashboardPerformancePanel .performanceKpiGrid{grid-template-columns:1fr}}
+
+
+/* MONET GARDEN — refined upcoming collection schedule */
+.ordersWorkspace .upcomingOrdersPanel{
+  padding:20px 20px 18px!important;border:1px solid #e9dfe0!important;
+  border-radius:18px!important;background:linear-gradient(150deg,#fff 0%,#fdf9f8 100%)!important;
+  box-shadow:0 8px 24px rgba(48,24,30,.035)!important;
+}
+.ordersWorkspace .upcomingOrdersHead{
+  display:flex!important;justify-content:space-between!important;align-items:center!important;
+  gap:18px!important;padding:2px 1px 15px!important;border-bottom:1px solid #f0e7e7!important;
+}
+.ordersWorkspace .upcomingOrdersHead .eyebrow{
+  color:#94616a!important;font-size:8px!important;letter-spacing:.18em!important;
+}
+.ordersWorkspace .upcomingOrdersHead h2{
+  display:block!important;width:auto!important;max-width:none!important;
+  margin:5px 0 4px!important;padding:0!important;border-radius:0!important;
+  color:#2e2226!important;background:none!important;box-shadow:none!important;
+  font-size:21px!important;font-weight:820!important;line-height:1.2!important;letter-spacing:-.035em!important;
+}
+.ordersWorkspace .upcomingOrdersHead p{margin:0!important;color:#827679!important;font-size:10px!important;line-height:1.5!important}
+.ordersWorkspace .upcomingOrdersHeadActions{display:flex!important;align-items:center!important;gap:9px!important;flex-wrap:nowrap!important}
+.ordersWorkspace .upcomingOrdersCount{
+  display:grid!important;grid-template-columns:auto auto!important;grid-template-rows:auto auto!important;
+  column-gap:9px!important;row-gap:1px!important;align-items:center!important;min-width:128px!important;
+  padding:8px 12px!important;border:1px solid #eadbdd!important;border-radius:11px!important;
+  background:#fbf4f4!important;color:#761f2d!important;
+}
+.ordersWorkspace .upcomingOrdersCount strong{
+  grid-column:1;grid-row:1/3!important;font-size:27px!important;line-height:1!important;
+  font-weight:850!important;letter-spacing:-.04em!important;
+}
+.ordersWorkspace .upcomingOrdersCount span{
+  grid-column:2;grid-row:1!important;align-self:end!important;font-size:8px!important;
+  font-weight:850!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:#6d2935!important;
+}
+.ordersWorkspace .upcomingOrdersCount small{
+  display:block!important;grid-column:2;grid-row:2!important;font-size:8px!important;
+  color:#9a777c!important;white-space:nowrap!important;
+}
+.ordersWorkspace .upcomingOrdersHeadActions>.btn{
+  min-height:38px!important;padding:8px 12px!important;border-radius:10px!important;
+  border:1px solid #e8dfe0!important;background:#fff!important;color:#57494c!important;
+  font-size:10px!important;font-weight:750!important;white-space:nowrap!important;
+}
+.ordersWorkspace .upcomingOrdersStrip{
+  display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;
+  gap:9px!important;margin-top:15px!important;
+}
+.ordersWorkspace .scheduleDayCard{
+  position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:8px!important;min-width:0!important;min-height:130px!important;padding:12px 11px 11px!important;
+  overflow:hidden!important;border:1px solid #eee5e5!important;border-radius:13px!important;
+  background:#fff!important;color:#33272a!important;text-decoration:none!important;
+  box-shadow:0 2px 6px rgba(43,22,27,.018)!important;
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease!important;
+}
+.ordersWorkspace .scheduleDayCard::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:transparent;transition:background .16s ease;
+}
+.ordersWorkspace .scheduleDayCard:hover{
+  transform:translateY(-2px)!important;border-color:#d8c2c5!important;
+  box-shadow:0 8px 18px rgba(57,30,35,.07)!important;
+}
+.ordersWorkspace .scheduleDayTop{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:5px!important}
+.ordersWorkspace .scheduleDayTop>span{
+  font-size:8px!important;font-weight:850!important;letter-spacing:.14em!important;
+  color:#8c777b!important;text-transform:uppercase!important;
+}
+.ordersWorkspace .scheduleDayTop>em{
+  display:grid!important;place-items:center!important;min-width:19px!important;height:19px!important;
+  padding:0 5px!important;border-radius:6px!important;background:#f5f1f0!important;
+  color:#7e6f72!important;font-size:9px!important;font-style:normal!important;font-weight:850!important;
+}
+.ordersWorkspace .scheduleDayDate{
+  margin-top:1px!important;font-size:16px!important;line-height:1.15!important;
+  font-weight:850!important;letter-spacing:-.025em!important;color:#33262a!important;
+  white-space:nowrap!important;
+}
+.ordersWorkspace .scheduleDayAmount{
+  margin-top:auto!important;font-size:12px!important;font-weight:850!important;
+  line-height:1.2!important;color:#762435!important;font-variant-numeric:tabular-nums!important;
+  white-space:nowrap!important;
+}
+.ordersWorkspace .scheduleDayCard>small{
+  margin-top:0!important;font-size:8px!important;line-height:1.3!important;
+  color:#8b7e80!important;font-weight:600!important;
+}
+.ordersWorkspace .scheduleDayCard.today{
+  border-color:#8a3442!important;background:linear-gradient(145deg,#fff9f9 0%,#fbf0f1 100%)!important;
+  box-shadow:0 0 0 1px rgba(118,31,45,.06),0 5px 13px rgba(118,31,45,.055)!important;
+}
+.ordersWorkspace .scheduleDayCard.today::before{background:#761f2d!important}
+.ordersWorkspace .scheduleDayCard.today .scheduleDayTop>span{color:#761f2d!important}
+.ordersWorkspace .scheduleDayCard.today .scheduleDayTop>em{background:#761f2d!important;color:#fff!important}
+.ordersWorkspace .scheduleDayCard:not(.today) .scheduleDayTop>em{background:#f4efee!important;color:#8a777a!important}
+@media(max-width:1100px){
+  .ordersWorkspace .upcomingOrdersStrip{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:720px){
+  .ordersWorkspace .upcomingOrdersHead{align-items:flex-start!important;flex-direction:column!important}
+  .ordersWorkspace .upcomingOrdersHeadActions{width:100%!important;justify-content:space-between!important}
+  .ordersWorkspace .upcomingOrdersStrip{
+    grid-template-columns:repeat(7,minmax(145px,1fr))!important;overflow-x:auto!important;
+    padding:2px 2px 8px!important;scroll-snap-type:x mandatory!important;
+  }
+  .ordersWorkspace .scheduleDayCard{scroll-snap-align:start!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .ordersWorkspace .scheduleDayCard,.ordersWorkspace .scheduleDayCard::before{transition:none!important}
+}
+
+/* Truck icon for outstation sales channel */
+.performanceChannelMark.outstationMark svg{display:block;width:19px;height:19px}
