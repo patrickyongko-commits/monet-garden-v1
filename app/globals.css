@@ -1764,3 +1764,5 @@ h1,h2,h3,h4,strong,b{letter-spacing:-0.01em}
 }
 /* Wide tables scroll sideways inside their card on small screens instead of stretching the page */
 @media(max-width:800px){.main table.table{display:block;max-width:100%;min-width:0!important;width:auto!important;overflow-x:auto;-webkit-overflow-scrolling:touch}.main table.table th,.main table.table td{white-space:nowrap}}
+/* New Order: time pickers are dropdowns */
+select.timeSelect{width:100%;min-height:44px}

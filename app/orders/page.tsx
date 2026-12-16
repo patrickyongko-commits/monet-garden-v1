@@ -104,9 +104,7 @@ function chooseView(v:'cards'|'list'){setViewMode(v);try{localStorage.setItem('m
       </tr>})}</tbody></table>{!filtered.length&&<div className="emptyState">No orders for this view.</div>}</div>:
     <div className="orderCards ordersListGrid" style={{marginTop:14}}>
       {filtered.map(o=>{
-        const paid=o.amount_paid===null||o.amount_paid===undefined||o.amount_paid===''?null:Number(o.amount_paid||0);
         const total=Number(o.amount||0);
-        const balance=paid===null?null:Math.max(0,total-paid);
         const item=o.order_type==='Others'&&o.other_item_type?o.other_item_type:(o.order_type||'-');
         const time=timeLabel(o);const late=isOverdue(o);
         return <div className={late?'orderCard isOverdue':'orderCard'} key={o.id}>
@@ -118,7 +116,7 @@ function chooseView(v:'cards'|'list'){setViewMode(v);try{localStorage.setItem('m
             <div className="orderGroup collectionGroup"><div className="groupLabel">Collection</div><div className="groupMain"><strong className="collectionDate">{o.collection_date||'-'}</strong><span className="collectionTime">{time}</span></div><span className="fulfilmentBadge">{fulfilmentLabel(o.fulfilment)}</span>{o.fulfilment==='delivery'&&o.address&&<div className="groupSub">{o.address}</div>}</div>
             <div className="orderGroup"><div className="groupLabel">Customer</div><div className="groupMain"><strong>{o.customer_name||'-'}</strong></div><div className="groupSub">{o.customer_phone||'No telephone number'}</div>{o.customer_source&&<div className="groupSub">Source · {o.customer_source}</div>}</div>
             <div className="orderGroup"><div className="groupLabel">Item</div><div className="groupMain"><strong>{item}</strong></div><div className="groupSub">Quantity <b>{o.quantity||1}</b>{o.occasion?<> · {o.occasion}</>:null}</div></div>
-            <div className="orderGroup paymentGroup"><div className="groupLabel">{paid===null?'Amount':'Amount & Paid'}</div><div className="paymentLines"><span>Total <b>{money(total)}</b></span>{paid!==null&&<><span>Paid <b>{money(paid)}</b></span><span className={balance===0?'paidText':'balanceText'}>Balance <b>{money(balance||0)}</b></span></>}</div></div>
+            <div className="orderGroup paymentGroup"><div className="groupLabel">Amount</div><div className="paymentLines"><span>Total <b>{money(total)}</b></span></div></div>
             <div className="orderGroup notesGroup"><div className="groupLabel">Reference & Remarks</div><div className="referenceMini">{o.reference_image_url?<a href={o.reference_image_url} target="_blank" rel="noreferrer"><img src={o.reference_image_url} alt="Reference"/></a>:<span className="noReference">No reference</span>}<div>{o.remarks?<div className="remarkText">{o.remarks}</div>:<div className="groupSub">No remarks</div>}</div></div></div>
           </div>
           <div className="orderActionBar cardActionBar"><span className="actionLabel">Order Actions</span><Link className="btn" href={`/orders/new?edit=${o.id}`}>View / Edit</Link><Link className="btn" href={`/orders/new?duplicate=${o.id}`}>Duplicate</Link><button className="danger" onClick={()=>deleteOrder(o)}>Delete</button><button className="whatsapp" onClick={()=>sendWhatsApp(o)}>WhatsApp</button></div>

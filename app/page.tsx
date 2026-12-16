@@ -90,7 +90,7 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
    <div>
     <span className="eyebrow">MONTHLY PERFORMANCE</span>
     <h2>Sales Overview</h2>
-    <p>Florist sales and outstation sales, with local delivery shown as fulfilment activity.</p>
+    <p>Florist sales and outstation sales. Local delivery is shown as an order count only.</p>
    </div>
    <div className="performancePeriod">
     <span>REPORTING PERIOD</span>
@@ -101,7 +101,7 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
    <div className="performanceHeroMain">
     <span>TOTAL SALES AMOUNT</span>
     <strong>{rm(currentMonthCombined)}</strong>
-    <small>Florist sales + outstation sales · local delivery is already included in florist sales</small>
+    <small>Florist sales + outstation sales · local delivery is not counted as sales</small>
    </div>
    <div className="performanceHeroStats">
     <div>
@@ -144,9 +144,9 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
      </tr>
      <tr>
       <td><div className="performanceChannel"><span className="performanceChannelMark localMark">↗</span><div><strong>Local Delivery</strong><small>Kuching local routes</small></div></div></td>
-      <td><strong>{localDelivery.length}</strong><small>trips</small></td>
+      <td><strong>{localDelivery.length}</strong><small>{localDelivery.length===1?'order':'orders'}</small></td>
       <td><span className="performanceNotApplicable">—</span></td>
-      <td><span className="performanceStatus neutral">Fulfilment for florist orders · sales counted above</span></td>
+      <td><span className="performanceStatus neutral">Order count only · not counted as sales</span></td>
      </tr>
      <tr>
       <td><div className="performanceChannel"><span className="performanceChannelMark outstationMark" role="img" aria-label="Outstation truck"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M2.75 6.5h11.5v11h-11.5zM14.25 10h4.1l3 3.15v4.35h-7.1z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/><path d="M17 10.2v3h4.05M6.6 17.5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM17.9 17.5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></span><div><strong>Outstation Delivery</strong><small>Regional & interstate fulfilment</small></div></div></td>
@@ -155,13 +155,13 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
       <td><span className="performanceStatus neutral">{outstationBoxes} boxes dispatched</span></td>
      </tr>
     </tbody>
-    <tfoot><tr><td><strong>Total Sales</strong><small>Florist + outstation</small></td><td><strong>{monthOrders.length + outstationDelivery.length}</strong><small>orders / records</small></td><td><strong className="performanceAmount">{rm(currentMonthCombined)}</strong></td><td><span className="performanceStatus summary">Local fulfilment not counted twice</span></td></tr></tfoot>
+    <tfoot><tr><td><strong>Total Sales</strong><small>Florist + outstation</small></td><td><strong>{monthOrders.length + outstationDelivery.length}</strong><small>orders / records</small></td><td><strong className="performanceAmount">{rm(currentMonthCombined)}</strong></td><td><span className="performanceStatus summary">Local delivery not counted as sales</span></td></tr></tfoot>
    </table>
   </div>
  </section>
  <section className="section monthComparisonSection"><div className="sectionHead"><div><span className="eyebrow">MONTH TO DATE</span><h2>This Month vs Same Period Last Month</h2><div className="sub">{samePeriodLabel(monthPrefix)} compared with {samePeriodLabel(previousMonthPrefix)}, so a month in progress is not compared with a full month. {new Date(previousMonthPrefix+'-01T00:00:00').toLocaleDateString('en-MY',{month:'long'})} full month: {rm(previousMonthFullTotal)}.</div></div><div className="monthComparisonOverall"><strong>{rm(currentMonthCombined)}</strong><span>{dashboardMonthGrowth===null?'No previous-month baseline':`${dashboardMonthGrowth>=0?'+':''}${dashboardMonthGrowth.toFixed(1)}% vs ${samePeriodLabel(previousMonthPrefix)}`}</span></div></div><div className="monthComparisonGrid">{dashboardMonthComparison.map(x=><div className="monthComparisonCard" key={x.key}><span>{x.label}</span><strong>{rm(x.current)}</strong><small>{samePeriodLabel(previousMonthPrefix)} · {rm(x.previous)}</small><b className={x.change===null?'neutral':x.change>=0?'positive':'negative'}>{x.change===null?'No baseline':`${x.change>=0?'+':''}${x.change.toFixed(1)}%`}</b></div>)}</div></section>
 <section className="section dashboardOverview">
-  <div className="dashboardSectionHead"><div><span className="eyebrow">RECENT ACTIVITY</span><h2>Monthly Overview</h2><p>Latest six months · florist and outstation sales, without counting local fulfilment twice.</p></div></div>
+  <div className="dashboardSectionHead"><div><span className="eyebrow">RECENT ACTIVITY</span><h2>Monthly Overview</h2><p>Latest six months · florist and outstation sales.</p></div></div>
   <div className="monthlyOverviewGrid">{monthlySales.map(row=><div className={`monthlyOverviewCard ${row.month===monthPrefix?'isCurrentMonth':''}`} key={row.month}><span>{new Date(row.month+'-01T00:00:00').toLocaleDateString('en-MY',{month:'short',year:'numeric'})}</span>{row.month===monthPrefix&&<em className="currentMonthBadge">CURRENT MONTH</em>}<div><small>Florist Sales · {activeOrders.filter(o=>(o.order_date||'').startsWith(row.month)).length} orders</small><strong>{rm(row.orders)}</strong></div><div><small>Outstation Sales · {deliverySales.filter(o=>o.status!=='cancelled'&&o.sales_area==='outstation'&&(o.order_date||'').startsWith(row.month)).length} records</small><strong>{rm(row.delivery)}</strong></div></div>)}{!monthlySales.length&&<div className="emptyState">No monthly sales records yet.</div>}</div>
   <div className="salesTrendCard">
    <div className="dashboardSectionHead"><div><span className="eyebrow">SALES TREND</span><h2>Monthly Sales Trend</h2><p>Monthly florist and outstation sales · the current month shows sales to date.</p></div><div className="chartControls"><select value={chartYear} onChange={e=>setChartYear(e.target.value)}>{Array.from(new Set([...allMonthKeys.map(x=>x.slice(0,4)),thisYear])).sort().reverse().map(y=><option key={y} value={y}>{y}</option>)}</select><button className={chartMode==='year'?'quickActive':'btn'} onClick={()=>setChartMode('year')}>Full Year</button><button className={chartMode==='custom'?'quickActive':'btn'} onClick={()=>setChartMode('custom')}>Custom</button></div></div>

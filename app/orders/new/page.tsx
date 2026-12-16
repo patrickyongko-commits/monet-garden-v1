@@ -61,8 +61,8 @@ function Page(){
  return <Shell active="Orders"><div className="top"><div><div className="title">{editId?'Edit Order':'New Order'}</div><div className="sub">Create a MONET GARDEN flower order</div></div><Link className="btn" href="/orders">← Back</Link></div>{msg&&<div className="msg">{msg}</div>}<div className="card"><div className="form neatForm orderFlow">
  <Field label="Order Date"><input required type="date" value={f.order_date} onChange={e=>update('order_date',e.target.value)}/></Field>
  <Field label="Collection Date"><input required type="date" value={f.collection_date} onChange={e=>update('collection_date',e.target.value)}/></Field>
- <Field label="Time From"><TimeSelect value={f.time_from} onChange={(v)=>update('time_from',v)} /><div className="sub">Optional · 30-minute intervals</div></Field>
- <Field label="Time To"><TimeSelect value={f.time_to} onChange={(v)=>update('time_to',v)} /><div className="sub">Optional · 30-minute intervals</div></Field>
+ <Field label="Time From"><TimeSelect label="Time from" value={f.time_from} onChange={(v)=>update('time_from',v)} /></Field>
+ <Field label="Time To"><TimeSelect label="Time to" value={f.time_to} onChange={(v)=>update('time_to',v)} /></Field>
  <Field label="Florist"><select value={f.florist_name} onChange={e=>update('florist_name',e.target.value)}><option value="">Select florist</option>{florists.map(x=><option key={x.id}>{x.name}</option>)}</select></Field>
  <Field label="Customer Name"><input required value={f.customer_name} onChange={e=>update('customer_name',e.target.value)} placeholder="Enter customer name"/></Field>
  <Field label="Customer Phone No."><input required value={f.customer_phone} onChange={e=>update('customer_phone',e.target.value)} placeholder="Enter phone number"/></Field>
@@ -86,15 +86,20 @@ function Page(){
 }
 export default function NewOrder(){return <Suspense fallback={<div className="main"><div className="card">Loading…</div></div>}><Page/></Suspense>}
 
-function TimeSelect({value,onChange}:{value:string,onChange:(value:string)=>void}){
+function TimeSelect({value,onChange,label}:{value:string,onChange:(value:string)=>void,label:string}){
  const options:string[]=[]
  for(let h=6;h<=21;h++) for(const m of [0,30]){
   if(h===21&&m===30) continue
   options.push(`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`)
  }
- return <div className="timeButtonGrid">
-  {options.map(t=>{const [h,m]=t.split(':').map(Number);const label=`${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`;return <button type="button" key={t} className={'timeButton '+(value===t?'selected':'')} onClick={()=>onChange(t)}>{label}</button>})}
- </div>
+ const current=(value||'').slice(0,5)
+ // Keep an older saved time that isn't on the 30-minute list (e.g. 14:15) selectable.
+ if(current&&!options.includes(current))options.push(current),options.sort()
+ const fmt=(t:string)=>{const [h,m]=t.split(':').map(Number);return `${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`}
+ return <select className="timeSelect" aria-label={label} value={current} onChange={e=>onChange(e.target.value)}>
+  <option value="">Flexible / not set</option>
+  {options.map(t=><option key={t} value={t}>{fmt(t)}</option>)}
+ </select>
 }
 
 function Field({label,children,full=false}:{label:string,children:React.ReactNode,full?:boolean}){return <div className={'field '+(full?'full':'')}><label>{label}</label>{children}</div>}
