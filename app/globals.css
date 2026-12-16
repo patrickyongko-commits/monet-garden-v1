@@ -1770,3 +1770,11 @@ select.timeSelect{width:100%;min-height:44px}
 @media(max-width:900px){.top.dashboardSalesHeader,.top.dashboardSalesHeader>div{display:block!important}}
 /* Greeting stays visible while the film loads, and over the still image on phones */
 .brandVideoFrame:has(.brandVideoBg:not(.isPlaying)) .brandVideoOverlay{opacity:1!important}
+/* Settings: change password */
+.settingsPasswordCard{margin-bottom:18px}
+.settingsPasswordForm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 16px;align-items:start;margin-top:14px}
+.settingsPasswordForm .field small{display:block;margin-top:6px}
+.settingsPasswordForm .settingsShowPw{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:#5f5556}
+.settingsPasswordForm .loginNotice,.settingsPasswordForm .loginError{grid-column:1/-1}
+.settingsPasswordForm button[type=submit]{grid-column:1/-1;justify-self:start;min-height:42px}
+@media(max-width:900px){.settingsPasswordForm{grid-template-columns:1fr}}
