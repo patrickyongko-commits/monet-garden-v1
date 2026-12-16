@@ -1687,7 +1687,7 @@ h1,h2,h3,h4,strong,b{letter-spacing:-0.01em}
 
 /* App shell on phones and small tablets: slim top bar + "Menu" button instead of the full menu on every page */
 .mobileBar{display:none}
-@media(max-width:800px){
+@media(max-width:900px){
   .side{position:sticky!important;top:0;z-index:60;height:auto!important;min-height:0!important;padding:10px 16px!important;
     border-right:0!important;border-bottom:1px solid var(--line)!important;background:rgba(255,255,255,.97)!important;backdrop-filter:blur(14px)}
   .mobileBar{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -1763,6 +1763,8 @@ h1,h2,h3,h4,strong,b{letter-spacing:-0.01em}
   .top.dashboardSalesHeader>div{display:block!important}
 }
 /* Wide tables scroll sideways inside their card on small screens instead of stretching the page */
-@media(max-width:800px){.main table.table{display:block;max-width:100%;min-width:0!important;width:auto!important;overflow-x:auto;-webkit-overflow-scrolling:touch}.main table.table th,.main table.table td{white-space:nowrap}}
+@media(max-width:900px){.main table.table{display:block;max-width:100%;min-width:0!important;width:auto!important;overflow-x:auto;-webkit-overflow-scrolling:touch}.main table.table th,.main table.table td{white-space:nowrap}}
 /* New Order: time pickers are dropdowns */
 select.timeSelect{width:100%;min-height:44px}
+.ordersWorkspace .quickBar button.overdueQuick.quickActive,.quickBar button.overdueQuick.quickActive{background:#b54708!important;background-image:none!important;border-color:#b54708!important;color:#fff!important;opacity:1!important}
+@media(max-width:900px){.top.dashboardSalesHeader,.top.dashboardSalesHeader>div{display:block!important}}
