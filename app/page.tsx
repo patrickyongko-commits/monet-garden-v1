@@ -138,7 +138,7 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
       <td><span className="performanceStatus neutral">Fulfilment for florist orders · sales counted above</span></td>
      </tr>
      <tr>
-      <td><div className="performanceChannel"><span className="performanceChannelMark outstationMark">⌁</span><div><strong>Outstation Delivery</strong><small>Regional & interstate fulfilment</small></div></div></td>
+      <td><div className="performanceChannel"><span className="performanceChannelMark outstationMark" role="img" aria-label="Outstation truck"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M2.75 6.5h11.5v11h-11.5zM14.25 10h4.1l3 3.15v4.35h-7.1z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/><path d="M17 10.2v3h4.05M6.6 17.5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM17.9 17.5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></span><div><strong>Outstation Delivery</strong><small>Regional & interstate fulfilment</small></div></div></td>
       <td><strong>{outstationDelivery.length}</strong><small>records · {outstationBoxes} boxes</small></td>
       <td><strong className="performanceAmount">{rm(monthOutSales)}</strong></td>
       <td><span className="performanceStatus neutral">{outstationBoxes} boxes dispatched</span></td>
