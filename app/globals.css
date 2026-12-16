@@ -1755,3 +1755,12 @@ h1,h2,h3,h4,strong,b{letter-spacing:-0.01em}
   .ordersCompact tr.isOverdue td:first-child{box-shadow:none}
   .ordersCompact tr.isOverdue{box-shadow:inset 4px 0 0 var(--mg-warn)}
 }
+/* The shorter hero already carries the greeting; the placeholder's own brand text would overlap it */
+.dashboardVideoFrame .brandVideoMark,.dashboardVideoFrame .brandVideoCaption{display:none!important}
+@media(max-width:700px){
+  .dashboardVideoClock{display:none!important}
+  .top.dashboardSalesHeader{display:block!important}
+  .top.dashboardSalesHeader>div{display:block!important}
+}
+/* Wide tables scroll sideways inside their card on small screens instead of stretching the page */
+@media(max-width:800px){.main table.table{display:block;max-width:100%;min-width:0!important;width:auto!important;overflow-x:auto;-webkit-overflow-scrolling:touch}.main table.table th,.main table.table td{white-space:nowrap}}
