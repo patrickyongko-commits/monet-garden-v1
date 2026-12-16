@@ -35,36 +35,30 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
  const deliveryMonth=deliverySales.filter(o=>(o.order_date||'').startsWith(monthPrefix)&&o.status!=='cancelled');
  const localDelivery=deliveryMonth.filter(o=>o.sales_area==='local');
  const outstationDelivery=deliveryMonth.filter(o=>o.sales_area==='outstation');
- const monthLocalSales=localDelivery.reduce((s,o)=>s+Number(o.sales_amount||0),0);
- const monthLocalTripAmount=localDelivery.reduce((s,o)=>s+Number(o.delivery_fee||0),0);
  const monthOutSales=outstationDelivery.reduce((s,o)=>s+Number(o.sales_amount||0),0);
- const monthOutTripAmount=outstationDelivery.reduce((s,o)=>s+Number(o.delivery_fee||0),0);
  const confirmedAmount=monthConfirmed.reduce((s,o)=>s+Number(o.amount||0),0);
- const deliverySalesTotal=monthLocalSales+monthOutSales;
- const deliveryFeesTotal=monthLocalTripAmount+monthOutTripAmount;
  const outstationBoxes=outstationDelivery.reduce((n,o)=>n+Number(o.delivery_quantity||1),0);
  const activeOrders=orders.filter(o=>o.status!=='cancelled');
  const previousDate=new Date(now.getFullYear(),now.getMonth()-1,1);
  const previousMonthPrefix=`${previousDate.getFullYear()}-${String(previousDate.getMonth()+1).padStart(2,'0')}`;
  const previousMonthOrders=activeOrders.filter(o=>(o.order_date||'').startsWith(previousMonthPrefix));
  const previousMonthDeliveries=deliverySales.filter(o=>o.status!=='cancelled'&&(o.order_date||'').startsWith(previousMonthPrefix));
- const currentMonthSalesByChannel={florist:floristSales,local:monthLocalSales,outstation:monthOutSales};
- const previousMonthSalesByChannel={florist:previousMonthOrders.reduce((n,o)=>n+Number(o.amount||0),0),local:previousMonthDeliveries.filter(o=>o.sales_area==='local').reduce((n,o)=>n+Number(o.sales_amount||0),0),outstation:previousMonthDeliveries.filter(o=>o.sales_area==='outstation').reduce((n,o)=>n+Number(o.sales_amount||0),0)};
- const currentMonthCombined=currentMonthSalesByChannel.florist+currentMonthSalesByChannel.local+currentMonthSalesByChannel.outstation;
- const previousMonthCombined=previousMonthSalesByChannel.florist+previousMonthSalesByChannel.local+previousMonthSalesByChannel.outstation;
+ const currentMonthSalesByChannel={florist:floristSales,outstation:monthOutSales};
+ const previousMonthSalesByChannel={florist:previousMonthOrders.reduce((n,o)=>n+Number(o.amount||0),0),outstation:previousMonthDeliveries.filter(o=>o.sales_area==='outstation').reduce((n,o)=>n+Number(o.sales_amount||0),0)};
+ const currentMonthCombined=currentMonthSalesByChannel.florist+currentMonthSalesByChannel.outstation;
+ const previousMonthCombined=previousMonthSalesByChannel.florist+previousMonthSalesByChannel.outstation;
  const dashboardMonthComparison=[
   {key:'florist',label:'Florist Orders',current:currentMonthSalesByChannel.florist,previous:previousMonthSalesByChannel.florist},
-  {key:'local',label:'Local Delivery',current:currentMonthSalesByChannel.local,previous:previousMonthSalesByChannel.local},
-  {key:'outstation',label:'Outstation Delivery',current:currentMonthSalesByChannel.outstation,previous:previousMonthSalesByChannel.outstation}
+  {key:'outstation',label:'Outstation Sales',current:currentMonthSalesByChannel.outstation,previous:previousMonthSalesByChannel.outstation}
  ].map(x=>({...x,change:x.previous>0?((x.current-x.previous)/x.previous)*100:null}));
  const dashboardMonthGrowth=previousMonthCombined>0?((currentMonthCombined-previousMonthCombined)/previousMonthCombined)*100:null;
  const upcoming7=activeOrders.filter(o=>{const d=o.collection_date||o.order_date;return d>=shift(0)&&d<=shift(6)});
  const upcomingByDay=Array.from({length:7},(_,i)=>{const date=shift(i);const dayOrders=activeOrders.filter(o=>(o.collection_date||o.order_date)===date);return {date,count:dayOrders.length,qty:dayOrders.reduce((s,o)=>s+Number(o.quantity||1),0),amount:dayOrders.reduce((s,o)=>s+Number(o.amount||0),0)}});
  const allMonthKeys=Array.from(new Set([...activeOrders.map(o=>(o.order_date||'').slice(0,7)),...deliverySales.map(o=>(o.order_date||'').slice(0,7))].filter(Boolean))).sort();
- const monthlySales=allMonthKeys.slice(-6).map(month=>({month,orders:activeOrders.filter(o=>(o.order_date||'').startsWith(month)).reduce((s,o)=>s+Number(o.amount||0),0),delivery:deliverySales.filter(o=>(o.order_date||'').startsWith(month)&&o.status!=='cancelled').reduce((s,o)=>s+Number(o.sales_amount||0),0)}));
+ const monthlySales=allMonthKeys.slice(-6).map(month=>({month,orders:activeOrders.filter(o=>(o.order_date||'').startsWith(month)).reduce((s,o)=>s+Number(o.amount||0),0),delivery:deliverySales.filter(o=>(o.order_date||'').startsWith(month)&&o.status!=='cancelled'&&o.sales_area==='outstation').reduce((s,o)=>s+Number(o.sales_amount||0),0)}));
  const [chartYear,setChartYear]=useState(String(now.getFullYear())),[chartFrom,setChartFrom]=useState(`${now.getFullYear()}-01`),[chartTo,setChartTo]=useState(monthPrefix);
  const [chartMode,setChartMode]=useState<'year'|'custom'>('year');
- const chartRows=Array.from({length:12},(_,i)=>{const month=`${chartYear}-${String(i+1).padStart(2,'0')}`;return {month,florist:activeOrders.filter(o=>(o.order_date||'').startsWith(month)).reduce((s,o)=>s+Number(o.amount||0),0),delivery:deliverySales.filter(o=>o.status!=='cancelled'&&(o.order_date||'').startsWith(month)).reduce((s,o)=>s+Number(o.sales_amount||0),0)}});
+ const chartRows=Array.from({length:12},(_,i)=>{const month=`${chartYear}-${String(i+1).padStart(2,'0')}`;return {month,florist:activeOrders.filter(o=>(o.order_date||'').startsWith(month)).reduce((s,o)=>s+Number(o.amount||0),0),delivery:deliverySales.filter(o=>o.status!=='cancelled'&&o.sales_area==='outstation'&&(o.order_date||'').startsWith(month)).reduce((s,o)=>s+Number(o.sales_amount||0),0)}});
  const visibleChartRows=chartMode==='year'?chartRows:chartRows.filter(x=>x.month>=chartFrom&&x.month<=chartTo);
  const chartMax=Math.max(1,...visibleChartRows.map(x=>Math.max(x.florist,x.delivery)));
  const [chartHover,setChartHover]=useState<{month:string;series:string;amount:number;left:number;top:number}|null>(null);
@@ -74,7 +68,7 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
  const typeRows=Object.entries(monthOrders.reduce((acc:any,o)=>{const key=o.order_type==='Others'&&o.other_item_type?o.other_item_type:(o.order_type||'Others');if(!acc[key])acc[key]={name:key,count:0,amount:0};acc[key].count++;acc[key].amount+=Number(o.amount||0);return acc},{})).map(([name,v]:any)=>({name,...v})).sort((x:any,y:any)=>y.amount-x.amount);
  const thisYear=String(now.getFullYear());
  const annualFlorist=activeOrders.filter(o=>(o.order_date||'').startsWith(thisYear)).reduce((s,o)=>s+Number(o.amount||0),0);
- const annualDelivery=deliverySales.filter(o=>o.status!=='cancelled'&&(o.order_date||'').startsWith(thisYear)).reduce((s,o)=>s+Number(o.sales_amount||0),0);
+ const annualDelivery=deliverySales.filter(o=>o.status!=='cancelled'&&o.sales_area==='outstation'&&(o.order_date||'').startsWith(thisYear)).reduce((s,o)=>s+Number(o.sales_amount||0),0);
  const confirmed=monthConfirmed.length,collected=monthCompleted.length,bouquetUpcoming=upcoming7.filter(o=>o.order_type==='Bouquet').reduce((s,o)=>s+Number(o.quantity||1),0);
  const quickDateValue=quickDate==='today'?shift(0):quickDate==='tomorrow'?shift(1):quickDate==='yesterday'?shift(-1):quickDate==='custom'?collectionDateCustom:''
  const quickRows=useMemo(()=>{if(quickDate==='all')return [...activeOrders].sort(sortByCollection);if(quickDate==='upcoming')return activeOrders.filter(o=>(o.collection_date||o.order_date)>=shift(0)).sort(sortByCollection);return activeOrders.filter(o=>(o.collection_date||o.order_date)===quickDateValue).sort(sortByCollection)},[orders,quickDate,collectionDateCustom])
@@ -85,7 +79,7 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
    <div>
     <span className="eyebrow">MONTHLY PERFORMANCE</span>
     <h2>Sales Overview</h2>
-    <p>Clear breakdown of florist orders, local and outstation delivery performance.</p>
+    <p>Florist sales and outstation sales, with local delivery shown as fulfilment activity.</p>
    </div>
    <div className="performancePeriod">
     <span>REPORTING PERIOD</span>
@@ -96,7 +90,7 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
    <div className="performanceHeroMain">
     <span>TOTAL SALES AMOUNT</span>
     <strong>{rm(currentMonthCombined)}</strong>
-    <small>Florist and delivery sales · delivery fees excluded</small>
+    <small>Florist sales + outstation sales · local delivery is already included in florist sales</small>
    </div>
    <div className="performanceHeroStats">
     <div>
@@ -118,14 +112,9 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
     <span>{monthOrders.length} active orders</span>
    </div>
    <div className="performanceKpi">
-    <div className="performanceKpiTop"><span className="performanceKpiIcon">↗</span><small>DELIVERY SALES</small></div>
-    <strong>{rm(deliverySalesTotal)}</strong>
-    <span>{deliveryMonth.length} delivery records</span>
-   </div>
-   <div className="performanceKpi">
-    <div className="performanceKpiTop"><span className="performanceKpiIcon">▤</span><small>DELIVERY FEES</small></div>
-    <strong>{rm(deliveryFeesTotal)}</strong>
-    <span>Shown separately from sales</span>
+    <div className="performanceKpiTop"><span className="performanceKpiIcon">↗</span><small>OUTSTATION SALES</small></div>
+    <strong>{rm(monthOutSales)}</strong>
+    <span>{outstationDelivery.length} records · {outstationBoxes} boxes</span>
    </div>
   </div>
   <div className="performanceTableHeader">
@@ -134,46 +123,43 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
   </div>
   <div className="performanceTableWrap">
    <table className="performanceTable">
-    <thead><tr><th>Sales Channel</th><th>Activity</th><th>Sales Amount</th><th>Delivery Fees</th><th>Operational Summary</th></tr></thead>
+    <thead><tr><th>Sales Channel</th><th>Activity</th><th>Sales Amount</th><th>Operational Summary</th></tr></thead>
     <tbody>
      <tr>
       <td><div className="performanceChannel"><span className="performanceChannelMark floristMark">✿</span><div><strong>Florist Orders</strong><small>Retail & floral arrangements</small></div></div></td>
       <td><strong>{monthOrders.length}</strong><small>orders</small></td>
       <td><strong className="performanceAmount">{rm(floristSales)}</strong></td>
-      <td><span className="performanceNotApplicable">—</span></td>
       <td><div className="performanceOps"><span className="performanceStatus completed">Completed · {rm(deliveredCollectedAmount)}</span><span className="performanceStatus pending">{pendingOrders} pending · {rm(confirmedAmount)}</span></div></td>
      </tr>
      <tr>
       <td><div className="performanceChannel"><span className="performanceChannelMark localMark">↗</span><div><strong>Local Delivery</strong><small>Kuching local routes</small></div></div></td>
       <td><strong>{localDelivery.length}</strong><small>trips</small></td>
-      <td><strong className="performanceAmount">{rm(monthLocalSales)}</strong></td>
-      <td><strong>{rm(monthLocalTripAmount)}</strong></td>
-      <td><span className="performanceStatus neutral">Local delivery trips</span></td>
+      <td><span className="performanceNotApplicable">—</span></td>
+      <td><span className="performanceStatus neutral">Fulfilment for florist orders · sales counted above</span></td>
      </tr>
      <tr>
       <td><div className="performanceChannel"><span className="performanceChannelMark outstationMark">⌁</span><div><strong>Outstation Delivery</strong><small>Regional & interstate fulfilment</small></div></div></td>
       <td><strong>{outstationDelivery.length}</strong><small>records · {outstationBoxes} boxes</small></td>
       <td><strong className="performanceAmount">{rm(monthOutSales)}</strong></td>
-      <td><strong>{rm(monthOutTripAmount)}</strong></td>
       <td><span className="performanceStatus neutral">{outstationBoxes} boxes dispatched</span></td>
      </tr>
     </tbody>
-    <tfoot><tr><td><strong>Total</strong><small>All active sales channels</small></td><td><strong>{monthOrders.length + deliveryMonth.length}</strong><small>orders / records</small></td><td><strong className="performanceAmount">{rm(currentMonthCombined)}</strong></td><td><strong>{rm(deliveryFeesTotal)}</strong></td><td><span className="performanceStatus summary">Delivery fees excluded from sales total</span></td></tr></tfoot>
+    <tfoot><tr><td><strong>Total Sales</strong><small>Florist + outstation</small></td><td><strong>{monthOrders.length + outstationDelivery.length}</strong><small>orders / records</small></td><td><strong className="performanceAmount">{rm(currentMonthCombined)}</strong></td><td><span className="performanceStatus summary">Local fulfilment not counted twice</span></td></tr></tfoot>
    </table>
   </div>
  </section>
  <section className="section monthComparisonSection"><div className="sectionHead"><div><span className="eyebrow">MONTH-ON-MONTH</span><h2>Current Month vs Previous Month</h2><div className="sub">All active sales channels · {new Date(monthPrefix+'-01T00:00:00').toLocaleDateString('en-MY',{month:'short',year:'numeric'})} compared with {new Date(previousMonthPrefix+'-01T00:00:00').toLocaleDateString('en-MY',{month:'short',year:'numeric'})}.</div></div><div className="monthComparisonOverall"><strong>{rm(currentMonthCombined)}</strong><span>{dashboardMonthGrowth===null?'No previous-month baseline':`${dashboardMonthGrowth>=0?'+':''}${dashboardMonthGrowth.toFixed(1)}% vs previous month`}</span></div></div><div className="monthComparisonGrid">{dashboardMonthComparison.map(x=><div className="monthComparisonCard" key={x.key}><span>{x.label}</span><strong>{rm(x.current)}</strong><small>Previous · {rm(x.previous)}</small><b className={x.change===null?'neutral':x.change>=0?'positive':'negative'}>{x.change===null?'No baseline':`${x.change>=0?'+':''}${x.change.toFixed(1)}%`}</b></div>)}</div></section>
 <section className="section dashboardOverview">
-  <div className="dashboardSectionHead"><div><span className="eyebrow">RECENT ACTIVITY</span><h2>Monthly Overview</h2><p>Latest six months · florist and delivery sales remain separate.</p></div></div>
-  <div className="monthlyOverviewGrid">{monthlySales.map(row=><div className={`monthlyOverviewCard ${row.month===monthPrefix?'isCurrentMonth':''}`} key={row.month}><span>{new Date(row.month+'-01T00:00:00').toLocaleDateString('en-MY',{month:'short',year:'numeric'})}</span>{row.month===monthPrefix&&<em className="currentMonthBadge">CURRENT MONTH</em>}<div><small>Florist Sales · {activeOrders.filter(o=>(o.order_date||'').startsWith(row.month)).length} orders</small><strong>{rm(row.orders)}</strong></div><div><small>Delivery Sales · {deliverySales.filter(o=>o.status!=='cancelled'&&(o.order_date||'').startsWith(row.month)).length} records</small><strong>{rm(row.delivery)}</strong></div></div>)}{!monthlySales.length&&<div className="emptyState">No monthly sales records yet.</div>}</div>
+  <div className="dashboardSectionHead"><div><span className="eyebrow">RECENT ACTIVITY</span><h2>Monthly Overview</h2><p>Latest six months · florist and outstation sales, without counting local fulfilment twice.</p></div></div>
+  <div className="monthlyOverviewGrid">{monthlySales.map(row=><div className={`monthlyOverviewCard ${row.month===monthPrefix?'isCurrentMonth':''}`} key={row.month}><span>{new Date(row.month+'-01T00:00:00').toLocaleDateString('en-MY',{month:'short',year:'numeric'})}</span>{row.month===monthPrefix&&<em className="currentMonthBadge">CURRENT MONTH</em>}<div><small>Florist Sales · {activeOrders.filter(o=>(o.order_date||'').startsWith(row.month)).length} orders</small><strong>{rm(row.orders)}</strong></div><div><small>Outstation Sales · {deliverySales.filter(o=>o.status!=='cancelled'&&o.sales_area==='outstation'&&(o.order_date||'').startsWith(row.month)).length} records</small><strong>{rm(row.delivery)}</strong></div></div>)}{!monthlySales.length&&<div className="emptyState">No monthly sales records yet.</div>}</div>
   <div className="salesTrendCard">
    <div className="dashboardSectionHead"><div><span className="eyebrow">SALES TREND</span><h2>Monthly Sales Trend</h2><p>12-month line graph · switch year or set a custom month range.</p></div><div className="chartControls"><select value={chartYear} onChange={e=>setChartYear(e.target.value)}>{Array.from(new Set([...allMonthKeys.map(x=>x.slice(0,4)),thisYear])).sort().reverse().map(y=><option key={y} value={y}>{y}</option>)}</select><button className={chartMode==='year'?'quickActive':'btn'} onClick={()=>setChartMode('year')}>12 Months</button><button className={chartMode==='custom'?'quickActive':'btn'} onClick={()=>setChartMode('custom')}>Custom</button></div></div>
    {chartMode==='custom'&&<div className="chartRange"><label>From month <input type="month" value={chartFrom} onChange={e=>setChartFrom(e.target.value)}/></label><label>To month <input type="month" value={chartTo} onChange={e=>setChartTo(e.target.value)}/></label></div>}
-   <div className="salesTrendLegend"><span><i className="floristLegend"/> Florist Sales</span><span><i className="deliveryLegend"/> Delivery Sales</span></div>
-   <div className="salesTrendPlot"><div className="salesTrendYAxis"><span>{rm(chartMax)}</span><span>{rm(chartMax*.5)}</span><span>RM 0.00</span></div><svg viewBox="0 0 900 260" role="img" aria-label="Monthly florist and delivery sales line chart" preserveAspectRatio="none"><line x1="0" y1="18" x2="900" y2="18" className="chartGridLine"/><line x1="0" y1="130" x2="900" y2="130" className="chartGridLine"/><line x1="0" y1="242" x2="900" y2="242" className="chartGridLine"/><polyline points={floristPoints} className="trendFlorist"/><polyline points={deliveryPoints} className="trendDelivery"/>{visibleChartRows.map((x,i)=><g key={x.month}><circle cx={visibleChartRows.length<=1?450:(i/(visibleChartRows.length-1))*900} cy={242-(x.florist/chartMax)*224} r="6" className="trendFloristDot" onMouseEnter={()=>setChartHover({month:x.month,series:"Florist Sales",amount:x.florist,left:(visibleChartRows.length<=1?450:(i/(visibleChartRows.length-1))*900)/9,top:(242-(x.florist/chartMax)*224)/2.6})} onMouseLeave={()=>setChartHover(null)}/><circle cx={visibleChartRows.length<=1?450:(i/(visibleChartRows.length-1))*900} cy={242-(x.delivery/chartMax)*224} r="6" className="trendDeliveryDot" onMouseEnter={()=>setChartHover({month:x.month,series:"Delivery Sales",amount:x.delivery,left:(visibleChartRows.length<=1?450:(i/(visibleChartRows.length-1))*900)/9,top:(242-(x.delivery/chartMax)*224)/2.6})} onMouseLeave={()=>setChartHover(null)}/></g>)}</svg>{chartHover&&<div className="chartHoverTooltip" style={{left:`${chartHover.left}%`,top:`${chartHover.top}%`}}><b>{new Date(chartHover.month+"-01T00:00:00").toLocaleDateString("en-MY",{month:"long",year:"numeric"})}</b><span>{chartHover.series}</span><strong>{rm(chartHover.amount)}</strong></div>}</div>
+   <div className="salesTrendLegend"><span><i className="floristLegend"/> Florist Sales</span><span><i className="deliveryLegend"/> Outstation Sales</span></div>
+   <div className="salesTrendPlot"><div className="salesTrendYAxis"><span>{rm(chartMax)}</span><span>{rm(chartMax*.5)}</span><span>RM 0.00</span></div><svg viewBox="0 0 900 260" role="img" aria-label="Monthly florist and outstation sales line chart" preserveAspectRatio="none"><line x1="0" y1="18" x2="900" y2="18" className="chartGridLine"/><line x1="0" y1="130" x2="900" y2="130" className="chartGridLine"/><line x1="0" y1="242" x2="900" y2="242" className="chartGridLine"/><polyline points={floristPoints} className="trendFlorist"/><polyline points={deliveryPoints} className="trendDelivery"/>{visibleChartRows.map((x,i)=><g key={x.month}><circle cx={visibleChartRows.length<=1?450:(i/(visibleChartRows.length-1))*900} cy={242-(x.florist/chartMax)*224} r="6" className="trendFloristDot" onMouseEnter={()=>setChartHover({month:x.month,series:"Florist Sales",amount:x.florist,left:(visibleChartRows.length<=1?450:(i/(visibleChartRows.length-1))*900)/9,top:(242-(x.florist/chartMax)*224)/2.6})} onMouseLeave={()=>setChartHover(null)}/><circle cx={visibleChartRows.length<=1?450:(i/(visibleChartRows.length-1))*900} cy={242-(x.delivery/chartMax)*224} r="6" className="trendDeliveryDot" onMouseEnter={()=>setChartHover({month:x.month,series:"Delivery Sales",amount:x.delivery,left:(visibleChartRows.length<=1?450:(i/(visibleChartRows.length-1))*900)/9,top:(242-(x.delivery/chartMax)*224)/2.6})} onMouseLeave={()=>setChartHover(null)}/></g>)}</svg>{chartHover&&<div className="chartHoverTooltip" style={{left:`${chartHover.left}%`,top:`${chartHover.top}%`}}><b>{new Date(chartHover.month+"-01T00:00:00").toLocaleDateString("en-MY",{month:"long",year:"numeric"})}</b><span>{chartHover.series}</span><strong>{rm(chartHover.amount)}</strong></div>}</div>
    <div className="salesTrendMonths">{visibleChartRows.map(x=><span key={x.month}>{new Date(x.month+'-01T00:00:00').toLocaleDateString('en-MY',{month:'short'})}</span>)}</div>
   </div>
-  <section className="yearlySummary"><div><div className="label">Yearly Sales Report · {thisYear}</div><p>Full-year totals.</p></div><div className="yearlySummaryFigures"><div><small>Florist Orders</small><strong>{rm(annualFlorist)}</strong></div><div><small>Delivery Orders</small><strong>{rm(annualDelivery)}</strong></div><div><small>Yearly Total</small><strong>{rm(annualFlorist+annualDelivery)}</strong></div></div></section>
+  <section className="yearlySummary"><div><div className="label">Yearly Sales Report · {thisYear}</div><p>Full-year totals.</p></div><div className="yearlySummaryFigures"><div><small>Florist Orders</small><strong>{rm(annualFlorist)}</strong></div><div><small>Outstation Sales</small><strong>{rm(annualDelivery)}</strong></div><div><small>Yearly Total</small><strong>{rm(annualFlorist+annualDelivery)}</strong></div></div></section>
  </section>
  </div></Shell>}
 function sortByCollection(a:any,b:any){const ad=a.collection_date||a.order_date||'9999-12-31',bd=b.collection_date||b.order_date||'9999-12-31';if(ad!==bd)return ad.localeCompare(bd);return (a.time_from||'99:99').localeCompare(b.time_from||'99:99')}
