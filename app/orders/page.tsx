@@ -80,7 +80,7 @@ function chooseView(v:'cards'|'list'){setViewMode(v);try{localStorage.setItem('m
         <button type="button" aria-pressed={dateMode==='order'} className={dateMode==='order'?'on':''} onClick={()=>{setDateMode('order');setDateFilter('today');setCustomDate(todayKey)}}>Order date</button>
       </div>
     </div>
-    {overdueRows.length>0&&<div className="overdueBanner" role="status"><span><b>{overdueRows.length} {overdueRows.length===1?'order is':'orders are'} past collection time</b> and still marked Confirmed.</span><button type="button" onClick={()=>{setDateMode('collection');setDateFilter('overdue');setCustomDate('')}}>Show {overdueRows.length===1?'it':'them'}</button></div>}
+    {overdueRows.length>0&&<div className="overdueBanner" role="status"><span><b>{overdueRows.length} {overdueRows.length===1?'order is':'orders are'} past collection time</b> and still marked Confirmed.</span><button type="button" className="btn" onClick={()=>{setDateMode('collection');setDateFilter('overdue');setCustomDate('')}}>Show {overdueRows.length===1?'it':'them'}</button></div>}
     <div className="quickBar">
       <button className={dateFilter==='today'?'quickActive':''} onClick={()=>{setDateFilter('today');setCustomDate(todayKey)}}>Today</button>
       <button className={dateFilter==='tomorrow'?'quickActive':''} onClick={()=>{setDateFilter('tomorrow');setCustomDate('')}}>Tomorrow</button>

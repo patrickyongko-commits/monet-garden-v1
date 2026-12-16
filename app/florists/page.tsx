@@ -84,7 +84,7 @@ export default function Florists(){
   return <Shell active="Florist Portal">
     <div className="top">
       <div><div className="title">Florist Portal</div><div className="sub">Register and manage florist names</div></div>
-      <Link className="btn" href="/">← Back</Link>
+      <Link className="btn" href="/">← Dashboard</Link>
     </div>
     {msg&&<div className="msg">{msg}</div>}
     <div className="card">
@@ -105,8 +105,8 @@ export default function Florists(){
             <td>{x.active?'Active':'Inactive'}</td>
             <td style={{textAlign:'right'}}>
               {editingId===x.id
-                ? <div style={{display:'inline-flex',gap:7}}><button className="primary" onClick={saveEdit}>Save</button><button onClick={cancelEdit}>Cancel</button></div>
-                : <div style={{display:'inline-flex',gap:7}}><button onClick={()=>startEdit(x)}>Edit</button><button onClick={()=>toggle(x.id,x.active)}>{x.active?'Deactivate':'Activate'}</button><button className="danger" onClick={()=>remove(x)}>Delete</button></div>}
+                ? <div className="rowActions"><button className="primary" onClick={saveEdit}>Save</button><button className="btn" onClick={cancelEdit}>Cancel</button></div>
+                : <div className="rowActions"><button className="btn" onClick={()=>startEdit(x)}>Edit</button><button className="btn" onClick={()=>toggle(x.id,x.active)}>{x.active?'Deactivate':'Activate'}</button><button className="danger" onClick={()=>remove(x)}>Delete</button></div>}
             </td>
           </tr>)}
           {!rows.length&&<tr><td colSpan={4} className="sub">No florists registered yet.</td></tr>}

@@ -1778,3 +1778,117 @@ select.timeSelect{width:100%;min-height:44px}
 .settingsPasswordForm .loginNotice,.settingsPasswordForm .loginError{grid-column:1/-1}
 .settingsPasswordForm button[type=submit]{grid-column:1/-1;justify-self:start;min-height:42px}
 @media(max-width:900px){.settingsPasswordForm{grid-template-columns:1fr}}
+
+/* Dashboard · Monthly sales trend (SalesTrendChart) */
+:root{--mg-wine:#761f2d;--mg-gold:#b8864f}
+.trend2{margin-top:6px}
+.trend2Kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:6px 0 18px}
+.trend2Kpis>div{background:#f7f4f1;border:1px solid #efe9e4;border-radius:12px;padding:12px 14px}
+.trend2Kpis span{display:block;font-size:var(--fs-xs);color:#6f6462}
+.trend2Kpis b{display:block;font-size:var(--fs-2xl);font-weight:700;color:#1d1d1f;margin-top:2px;letter-spacing:-.01em}
+.trend2Kpis small{display:block;font-size:var(--fs-xs);color:#6f6462;margin-top:2px}
+.trend2Bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.trend2Legend{display:flex;gap:16px;flex-wrap:wrap;font-size:var(--fs-xs);color:#5f5556}
+.trend2Legend span{display:inline-flex;align-items:center;gap:6px}
+.trend2 .sw{display:inline-block;width:16px;height:0;border-top:3px solid var(--mg-wine);border-radius:2px}
+.trend2 .sw.gold{border-top-color:var(--mg-gold)}
+.trend2 .sw.pace{border-top:2px dotted #8a7f7d}
+.trend2Plot{position:relative}
+.trend2Plot svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.trend2Plot .grid{stroke:#eee9e5;stroke-width:1}
+.trend2Plot .axis{stroke:#cfc6c1;stroke-width:1}
+.trend2Plot .tick{fill:#776d6a;font-size:12px;font-family:var(--font-ui)}
+.trend2Plot .s .line{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.trend2Plot .s .dashed{stroke-dasharray:7 6}
+.trend2Plot .s .dotted{stroke-dasharray:2 5;stroke-width:2}
+.trend2Plot .s.wine .line{stroke:var(--mg-wine)}.trend2Plot .s.wine .area{fill:var(--mg-wine);opacity:.09}.trend2Plot .s.wine .dot{fill:var(--mg-wine)}
+.trend2Plot .s.gold .line{stroke:var(--mg-gold)}.trend2Plot .s.gold .dot{fill:var(--mg-gold)}
+.trend2Plot .s .dot{stroke:#fff;stroke-width:2;transition:r .12s}
+.trend2Plot .s.pace .line{stroke:#8a7f7d}.trend2Plot .s.pace .hollow{fill:#fff;stroke:#8a7f7d;stroke-width:2}
+.trend2Plot .cross{stroke:#cfc6c1;stroke-width:1;stroke-dasharray:3 3}
+.trend2Tip{position:absolute;top:0;transform:translateX(-50%);min-width:190px;background:#1f1a1b;color:#fff;border-radius:10px;padding:10px 12px;
+  font-size:var(--fs-xs);line-height:1.5;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:3}
+.trend2Tip b{display:block;font-size:var(--fs-sm);margin-bottom:4px}
+.trend2Tip span{display:flex;align-items:center;gap:6px}
+.trend2Tip em{font-style:normal;margin-left:auto;font-weight:600;padding-left:12px}
+.trend2Tip .sw{width:10px;border-top-width:3px}
+.trend2Tip .sw.wine{border-top-color:#e58a9a}
+.trend2Tip .tot{border-top:1px solid rgba(255,255,255,.18);margin-top:4px;padding-top:4px}
+.trend2Tip .up{color:#8fdc9a}.trend2Tip .down{color:#f2a3a3}
+.trend2Note{font-size:var(--fs-xs);color:#6f6462;margin:8px 0 0}
+.salesTrendCard .chartControls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:700px){.trend2Kpis{grid-template-columns:1fr 1fr}.trend2Kpis b{font-size:var(--fs-xl)}.trend2Plot .tick{font-size:14px}}
+
+/* ───────────────────────────────────────────────────────────────
+   Design system · Buttons and tabs (Dec 2026)
+   Three button styles, two sizes. Every page uses these:
+     .primary   wine fill — the one main action in a section (Save, Register, + New)
+     .btn       white with border — everything else (Back, Print, Export, Edit)
+     .danger    white with red text — Delete / Remove
+   md 40px for page and section actions · sm 32px inside table rows and order cards
+   Tabs: .segmented (switch between views) and .quickBar chips (date filters)
+   ─────────────────────────────────────────────────────────────── */
+:root{--mg-btn-h:40px;--mg-btn-h-sm:32px;--mg-btn-r:10px;--mg-line:#ddd5d0}
+.main .btn,.main a.btn,.main button.btn,.main button.primary,.main a.primary,.main button.danger,.main button.whatsapp,
+.main .adminUploadButton,.main .loginSubmit{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px;
+  min-height:var(--mg-btn-h)!important;height:auto!important;padding:0 16px!important;border-radius:var(--mg-btn-r)!important;
+  font-family:var(--font-ui)!important;font-size:var(--fs-sm)!important;font-weight:600!important;letter-spacing:0!important;
+  line-height:1.2!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap;box-shadow:none!important;
+  transition:background-color .15s,border-color .15s,color .15s}
+.main .btn,.main a.btn,.main button.btn{background:#fff!important;background-image:none!important;border:1px solid var(--mg-line)!important;color:#1d1d1f!important}
+.main .btn:hover{background:#f7f3f0!important;border-color:#cfc5bf!important}
+.main button.primary,.main a.primary,.main .btn.primary,.main .adminUploadButton{background:#761f2d!important;background-image:none!important;border:1px solid #761f2d!important;color:#fff!important}
+.main button.primary:hover,.main a.primary:hover,.main .btn.primary:hover,.main .adminUploadButton:hover{background:#5e1824!important;border-color:#5e1824!important}
+.main button.danger{background:#fff!important;background-image:none!important;border:1px solid #f1c9c4!important;color:#b42318!important}
+.main button.danger:hover{background:#fff4f2!important;border-color:#e6a39b!important}
+.main button.whatsapp{background:#fff!important;background-image:none!important;border:1px solid #c9e6d1!important;color:#1a7f37!important}
+.main button.whatsapp:hover{background:#f2faf4!important}
+.main button:disabled,.main .btn[aria-disabled=true]{opacity:.45!important;cursor:not-allowed}
+.main .btn:focus-visible,.main button.primary:focus-visible,.main button.danger:focus-visible,.main button.whatsapp:focus-visible,.main .segmented button:focus-visible,.main .quickBar button:focus-visible{outline:2px solid #761f2d!important;outline-offset:2px}
+/* small: actions inside table rows and order cards */
+.main .rowActions,.main .cardActionBar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.main .cardActionBar{justify-content:flex-start}
+.main table .btn,.main table button.primary,.main table button.danger,.main table button.whatsapp,.main table a.btn,
+.main .rowActions .btn,.main .rowActions button,.main .cardActionBar .btn,.main .cardActionBar button{
+  min-height:var(--mg-btn-h-sm)!important;padding:0 12px!important;font-size:var(--fs-xs)!important;border-radius:8px!important}
+.main .miniActions,.main .modalActions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.main .modalActions{justify-content:flex-end}
+/* page header: title left, actions right, aligned */
+.main .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.main .top>div:last-child:not(:first-child){display:flex;gap:8px;flex-wrap:wrap}
+.main .sectionHead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+
+/* Tabs · filter chips (Today / Tomorrow / …) */
+.main .quickBar{gap:6px!important}
+.main .quickBar button{min-height:34px!important;padding:0 14px!important;border-radius:999px!important;font-size:var(--fs-sm)!important;font-weight:500!important;
+  background:#fff!important;background-image:none!important;border:1px solid var(--mg-line)!important;color:#3d3536!important;box-shadow:none!important;flex:0 0 auto!important}
+.main .quickBar button:hover{background:#f7f3f0!important}
+.main .quickBar button.quickActive{background:#761f2d!important;border-color:#761f2d!important;color:#fff!important;font-weight:600!important}
+/* Tabs · segmented switch (Collection date / Order date, Cards / List, By channel / Total) */
+.main .segmented{background:#f2eeeb!important;border:1px solid #e8e1dc!important;border-radius:10px!important;padding:3px!important}
+.main .segmented button{min-height:32px!important;padding:0 14px!important;border-radius:8px!important;font-size:var(--fs-sm)!important;font-weight:500!important;color:#5f5556!important;background:transparent!important;border:0!important}
+.main .segmented button.on{background:#fff!important;color:#761f2d!important;font-weight:600!important;box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.03)!important}
+
+/* Tabs · sidebar menu */
+.side .nav a{min-height:38px;display:flex!important;align-items:center;padding:0 12px!important;border-radius:9px!important;
+  font-size:var(--fs-sm)!important;font-weight:500!important;color:#3d3536!important;text-decoration:none;transition:background-color .15s,color .15s}
+.side .nav a:hover{background:#f5f0ed!important;color:#1d1d1f!important}
+.side .nav a.active{background:#761f2d!important;background-image:none!important;color:#fff!important;font-weight:600!important;box-shadow:none!important}
+.side .nav a:focus-visible{outline:2px solid #761f2d;outline-offset:2px}
+.side .navGroupLabel{margin:14px 12px 4px!important}
+.side .signOutBtn{min-height:38px!important;border-radius:9px!important;font-size:var(--fs-sm)!important;font-weight:500!important}
+@media(max-width:900px){.main .modalActions{justify-content:stretch}.main .modalActions>button{flex:1 1 auto}}
+
+/* Higher-specificity copies for the few buttons whose page styles were stronger */
+.wrap .main .btn.btn,.wrap .main button.primary.primary{min-height:var(--mg-btn-h)!important;font-size:var(--fs-sm)!important;font-weight:600!important;padding:0 16px!important;border-radius:var(--mg-btn-r)!important}
+.wrap .main table .btn.btn,.wrap .main .rowActions .btn.btn,.wrap .main .cardActionBar .btn.btn,.wrap .main table button.primary.primary{min-height:var(--mg-btn-h-sm)!important;font-size:var(--fs-xs)!important;padding:0 12px!important;border-radius:8px!important}
+.wrap .main .quickBar button.btn{min-height:34px!important;border-radius:999px!important;font-weight:500!important;padding:0 14px!important}
+.wrap .main .overdueBanner .btn{min-height:34px!important;color:var(--mg-warn)!important;border-color:var(--mg-warn-line)!important}
+@media(max-width:700px){
+  .trend2Kpis b{font-size:var(--fs-lg)!important}
+  .trend2Kpis>div{padding:10px 12px}
+  .trend2Plot .tick{font-size:11px}
+  .trend2Tip{min-width:0;width:172px;padding:8px 10px}
+  .trend2Tip em{padding-left:8px}
+}
