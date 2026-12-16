@@ -41,9 +41,16 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
  const activeOrders=orders.filter(o=>o.status!=='cancelled');
  const previousDate=new Date(now.getFullYear(),now.getMonth()-1,1);
  const previousMonthPrefix=`${previousDate.getFullYear()}-${String(previousDate.getMonth()+1).padStart(2,'0')}`;
- const previousMonthOrders=activeOrders.filter(o=>(o.order_date||'').startsWith(previousMonthPrefix));
- const previousMonthDeliveries=deliverySales.filter(o=>o.status!=='cancelled'&&(o.order_date||'').startsWith(previousMonthPrefix));
- const currentMonthSalesByChannel={florist:floristSales,outstation:monthOutSales};
+ // Compare like with like: this month so far (day 1 to today) against the same days of last month.
+ const comparisonDay=Math.min(now.getDate(),new Date(previousDate.getFullYear(),previousDate.getMonth()+1,0).getDate());
+ const withinComparisonDays=(d:string)=>Number((d||'').slice(8,10))<=comparisonDay;
+ const samePeriodLabel=(prefix:string)=>`1–${comparisonDay} ${new Date(prefix+'-01T00:00:00').toLocaleDateString('en-MY',{month:'short'})}`;
+ const previousMonthFullOrders=activeOrders.filter(o=>(o.order_date||'').startsWith(previousMonthPrefix));
+ const previousMonthOrders=previousMonthFullOrders.filter(o=>withinComparisonDays(o.order_date));
+ const previousMonthFullDeliveries=deliverySales.filter(o=>o.status!=='cancelled'&&(o.order_date||'').startsWith(previousMonthPrefix));
+ const previousMonthDeliveries=previousMonthFullDeliveries.filter(o=>withinComparisonDays(o.order_date));
+ const previousMonthFullTotal=previousMonthFullOrders.reduce((n,o)=>n+Number(o.amount||0),0)+previousMonthFullDeliveries.filter(o=>o.sales_area==='outstation').reduce((n,o)=>n+Number(o.sales_amount||0),0);
+ const currentMonthSalesByChannel={florist:monthOrders.filter(o=>withinComparisonDays(o.order_date)).reduce((n,o)=>n+Number(o.amount||0),0),outstation:outstationDelivery.filter(o=>withinComparisonDays(o.order_date)).reduce((n,o)=>n+Number(o.sales_amount||0),0)};
  const previousMonthSalesByChannel={florist:previousMonthOrders.reduce((n,o)=>n+Number(o.amount||0),0),outstation:previousMonthDeliveries.filter(o=>o.sales_area==='outstation').reduce((n,o)=>n+Number(o.sales_amount||0),0)};
  const currentMonthCombined=currentMonthSalesByChannel.florist+currentMonthSalesByChannel.outstation;
  const previousMonthCombined=previousMonthSalesByChannel.florist+previousMonthSalesByChannel.outstation;
@@ -59,7 +66,11 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
  const [chartYear,setChartYear]=useState(String(now.getFullYear())),[chartFrom,setChartFrom]=useState(`${now.getFullYear()}-01`),[chartTo,setChartTo]=useState(monthPrefix);
  const [chartMode,setChartMode]=useState<'year'|'custom'>('year');
  const chartRows=Array.from({length:12},(_,i)=>{const month=`${chartYear}-${String(i+1).padStart(2,'0')}`;return {month,florist:activeOrders.filter(o=>(o.order_date||'').startsWith(month)).reduce((s,o)=>s+Number(o.amount||0),0),delivery:deliverySales.filter(o=>o.status!=='cancelled'&&o.sales_area==='outstation'&&(o.order_date||'').startsWith(month)).reduce((s,o)=>s+Number(o.sales_amount||0),0)}});
- const visibleChartRows=chartMode==='year'?chartRows:chartRows.filter(x=>x.month>=chartFrom&&x.month<=chartTo);
+ // Year view starts at the first month that has sales and stops at the current month,
+ // so months before the business used the portal don't flatten the line.
+ const firstDataIndex=chartRows.findIndex(x=>x.florist>0||x.delivery>0);
+ const yearChartRows=chartRows.filter((x,i)=>(firstDataIndex<0||i>=firstDataIndex)&&x.month<=monthPrefix);
+ const visibleChartRows=chartMode==='year'?(yearChartRows.length?yearChartRows:chartRows):chartRows.filter(x=>x.month>=chartFrom&&x.month<=chartTo);
  const chartMax=Math.max(1,...visibleChartRows.map(x=>Math.max(x.florist,x.delivery)));
  const [chartHover,setChartHover]=useState<{month:string;series:string;amount:number;left:number;top:number}|null>(null);
  const chartPoint=(value:number,index:number)=>{const x=visibleChartRows.length<=1?450:(index/(visibleChartRows.length-1))*900;const y=242-(value/chartMax)*224;return `${x},${y}`};
@@ -100,7 +111,7 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
     </div>
     <div>
      <span>AWAITING COMPLETION</span>
-     <strong>{pendingOrders} orders</strong>
+     <strong>{pendingOrders} {pendingOrders===1?'order':'orders'}</strong>
      <small>{rm(confirmedAmount)} in confirmed orders</small>
     </div>
    </div>
@@ -109,7 +120,7 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
    <div className="performanceKpi">
     <div className="performanceKpiTop"><span className="performanceKpiIcon">✿</span><small>FLORIST SALES</small></div>
     <strong>{rm(floristSales)}</strong>
-    <span>{monthOrders.length} active orders</span>
+    <span>{monthOrders.length} {monthOrders.length===1?'order':'orders'} this month</span>
    </div>
    <div className="performanceKpi">
     <div className="performanceKpiTop"><span className="performanceKpiIcon">↗</span><small>OUTSTATION SALES</small></div>
@@ -148,16 +159,16 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
    </table>
   </div>
  </section>
- <section className="section monthComparisonSection"><div className="sectionHead"><div><span className="eyebrow">MONTH-ON-MONTH</span><h2>Current Month vs Previous Month</h2><div className="sub">All active sales channels · {new Date(monthPrefix+'-01T00:00:00').toLocaleDateString('en-MY',{month:'short',year:'numeric'})} compared with {new Date(previousMonthPrefix+'-01T00:00:00').toLocaleDateString('en-MY',{month:'short',year:'numeric'})}.</div></div><div className="monthComparisonOverall"><strong>{rm(currentMonthCombined)}</strong><span>{dashboardMonthGrowth===null?'No previous-month baseline':`${dashboardMonthGrowth>=0?'+':''}${dashboardMonthGrowth.toFixed(1)}% vs previous month`}</span></div></div><div className="monthComparisonGrid">{dashboardMonthComparison.map(x=><div className="monthComparisonCard" key={x.key}><span>{x.label}</span><strong>{rm(x.current)}</strong><small>Previous · {rm(x.previous)}</small><b className={x.change===null?'neutral':x.change>=0?'positive':'negative'}>{x.change===null?'No baseline':`${x.change>=0?'+':''}${x.change.toFixed(1)}%`}</b></div>)}</div></section>
+ <section className="section monthComparisonSection"><div className="sectionHead"><div><span className="eyebrow">MONTH TO DATE</span><h2>This Month vs Same Period Last Month</h2><div className="sub">{samePeriodLabel(monthPrefix)} compared with {samePeriodLabel(previousMonthPrefix)}, so a month in progress is not compared with a full month. {new Date(previousMonthPrefix+'-01T00:00:00').toLocaleDateString('en-MY',{month:'long'})} full month: {rm(previousMonthFullTotal)}.</div></div><div className="monthComparisonOverall"><strong>{rm(currentMonthCombined)}</strong><span>{dashboardMonthGrowth===null?'No previous-month baseline':`${dashboardMonthGrowth>=0?'+':''}${dashboardMonthGrowth.toFixed(1)}% vs ${samePeriodLabel(previousMonthPrefix)}`}</span></div></div><div className="monthComparisonGrid">{dashboardMonthComparison.map(x=><div className="monthComparisonCard" key={x.key}><span>{x.label}</span><strong>{rm(x.current)}</strong><small>{samePeriodLabel(previousMonthPrefix)} · {rm(x.previous)}</small><b className={x.change===null?'neutral':x.change>=0?'positive':'negative'}>{x.change===null?'No baseline':`${x.change>=0?'+':''}${x.change.toFixed(1)}%`}</b></div>)}</div></section>
 <section className="section dashboardOverview">
   <div className="dashboardSectionHead"><div><span className="eyebrow">RECENT ACTIVITY</span><h2>Monthly Overview</h2><p>Latest six months · florist and outstation sales, without counting local fulfilment twice.</p></div></div>
   <div className="monthlyOverviewGrid">{monthlySales.map(row=><div className={`monthlyOverviewCard ${row.month===monthPrefix?'isCurrentMonth':''}`} key={row.month}><span>{new Date(row.month+'-01T00:00:00').toLocaleDateString('en-MY',{month:'short',year:'numeric'})}</span>{row.month===monthPrefix&&<em className="currentMonthBadge">CURRENT MONTH</em>}<div><small>Florist Sales · {activeOrders.filter(o=>(o.order_date||'').startsWith(row.month)).length} orders</small><strong>{rm(row.orders)}</strong></div><div><small>Outstation Sales · {deliverySales.filter(o=>o.status!=='cancelled'&&o.sales_area==='outstation'&&(o.order_date||'').startsWith(row.month)).length} records</small><strong>{rm(row.delivery)}</strong></div></div>)}{!monthlySales.length&&<div className="emptyState">No monthly sales records yet.</div>}</div>
   <div className="salesTrendCard">
-   <div className="dashboardSectionHead"><div><span className="eyebrow">SALES TREND</span><h2>Monthly Sales Trend</h2><p>12-month line graph · switch year or set a custom month range.</p></div><div className="chartControls"><select value={chartYear} onChange={e=>setChartYear(e.target.value)}>{Array.from(new Set([...allMonthKeys.map(x=>x.slice(0,4)),thisYear])).sort().reverse().map(y=><option key={y} value={y}>{y}</option>)}</select><button className={chartMode==='year'?'quickActive':'btn'} onClick={()=>setChartMode('year')}>12 Months</button><button className={chartMode==='custom'?'quickActive':'btn'} onClick={()=>setChartMode('custom')}>Custom</button></div></div>
+   <div className="dashboardSectionHead"><div><span className="eyebrow">SALES TREND</span><h2>Monthly Sales Trend</h2><p>Monthly florist and outstation sales · the current month shows sales to date.</p></div><div className="chartControls"><select value={chartYear} onChange={e=>setChartYear(e.target.value)}>{Array.from(new Set([...allMonthKeys.map(x=>x.slice(0,4)),thisYear])).sort().reverse().map(y=><option key={y} value={y}>{y}</option>)}</select><button className={chartMode==='year'?'quickActive':'btn'} onClick={()=>setChartMode('year')}>Full Year</button><button className={chartMode==='custom'?'quickActive':'btn'} onClick={()=>setChartMode('custom')}>Custom</button></div></div>
    {chartMode==='custom'&&<div className="chartRange"><label>From month <input type="month" value={chartFrom} onChange={e=>setChartFrom(e.target.value)}/></label><label>To month <input type="month" value={chartTo} onChange={e=>setChartTo(e.target.value)}/></label></div>}
    <div className="salesTrendLegend"><span><i className="floristLegend"/> Florist Sales</span><span><i className="deliveryLegend"/> Outstation Sales</span></div>
    <div className="salesTrendPlot"><div className="salesTrendYAxis"><span>{rm(chartMax)}</span><span>{rm(chartMax*.5)}</span><span>RM 0.00</span></div><svg viewBox="0 0 900 260" role="img" aria-label="Monthly florist and outstation sales line chart" preserveAspectRatio="none"><line x1="0" y1="18" x2="900" y2="18" className="chartGridLine"/><line x1="0" y1="130" x2="900" y2="130" className="chartGridLine"/><line x1="0" y1="242" x2="900" y2="242" className="chartGridLine"/><polyline points={floristPoints} className="trendFlorist"/><polyline points={deliveryPoints} className="trendDelivery"/>{visibleChartRows.map((x,i)=><g key={x.month}><circle cx={visibleChartRows.length<=1?450:(i/(visibleChartRows.length-1))*900} cy={242-(x.florist/chartMax)*224} r="6" className="trendFloristDot" onMouseEnter={()=>setChartHover({month:x.month,series:"Florist Sales",amount:x.florist,left:(visibleChartRows.length<=1?450:(i/(visibleChartRows.length-1))*900)/9,top:(242-(x.florist/chartMax)*224)/2.6})} onMouseLeave={()=>setChartHover(null)}/><circle cx={visibleChartRows.length<=1?450:(i/(visibleChartRows.length-1))*900} cy={242-(x.delivery/chartMax)*224} r="6" className="trendDeliveryDot" onMouseEnter={()=>setChartHover({month:x.month,series:"Delivery Sales",amount:x.delivery,left:(visibleChartRows.length<=1?450:(i/(visibleChartRows.length-1))*900)/9,top:(242-(x.delivery/chartMax)*224)/2.6})} onMouseLeave={()=>setChartHover(null)}/></g>)}</svg>{chartHover&&<div className="chartHoverTooltip" style={{left:`${chartHover.left}%`,top:`${chartHover.top}%`}}><b>{new Date(chartHover.month+"-01T00:00:00").toLocaleDateString("en-MY",{month:"long",year:"numeric"})}</b><span>{chartHover.series}</span><strong>{rm(chartHover.amount)}</strong></div>}</div>
-   <div className="salesTrendMonths">{visibleChartRows.map(x=><span key={x.month}>{new Date(x.month+'-01T00:00:00').toLocaleDateString('en-MY',{month:'short'})}</span>)}</div>
+   <div className="salesTrendMonths">{visibleChartRows.map(x=><span key={x.month}>{new Date(x.month+'-01T00:00:00').toLocaleDateString('en-MY',{month:'short'})}{x.month===monthPrefix?' (to date)':''}</span>)}</div>
   </div>
   <section className="yearlySummary"><div><div className="label">Yearly Sales Report · {thisYear}</div><p>Full-year totals.</p></div><div className="yearlySummaryFigures"><div><small>Florist Orders</small><strong>{rm(annualFlorist)}</strong></div><div><small>Outstation Sales</small><strong>{rm(annualDelivery)}</strong></div><div><small>Yearly Total</small><strong>{rm(annualFlorist+annualDelivery)}</strong></div></div></section>
  </section>

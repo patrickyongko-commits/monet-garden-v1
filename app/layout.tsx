@@ -1,9 +1,18 @@
 import './globals.css'
 import type { Metadata, Viewport } from 'next'
+import localFont from 'next/font/local'
 
-// Note: the Manrope / Cormorant Garamond web fonts were removed here. Their CSS variables were never
-// reachable from the styles in globals.css, so the portal has always rendered in the system font —
-// loading them only cost ~100 KB on every first visit without changing how anything looked.
+// One typeface for the whole portal: Inter (SIL Open Font License, see app/fonts/Inter-OFL-LICENSE.txt),
+// self-hosted so it renders the same on Windows, Mac, iPhone and Android.
+// The class goes on <html> so the --font-inter variable is visible to :root, where --font-ui is defined.
+const inter = localFont({
+  src: [
+    { path: './fonts/Inter-Variable.woff2', weight: '100 900', style: 'normal' },
+    { path: './fonts/Inter-Variable-Italic.woff2', weight: '100 900', style: 'italic' },
+  ],
+  variable: '--font-inter',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   title: 'MONET GARDEN · Management Portal',
@@ -21,4 +30,4 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#761f2d' }
 
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en" className={inter.variable}><body>{children}</body></html>}

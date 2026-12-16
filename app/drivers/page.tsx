@@ -1,4 +1,5 @@
 'use client'
+import {amount2,formatRM} from '@/lib/format'
 import Link from 'next/link'
 import {useEffect,useMemo,useState} from 'react'
 import Shell from '@/components/Shell'
@@ -6,7 +7,7 @@ import {supabase} from '@/lib/supabase'
 import * as XLSX from 'xlsx'
 
 const db=supabase
-const money=(n:number)=>`RM ${Number(n||0).toFixed(2)}`
+const money=(n:number)=>`RM ${amount2(Number(n||0))}`
 type Driver={id:string;driver_name:string;phone?:string|null;remarks?:string|null;is_active:boolean}
 type Delivery={id:string;driver_id?:string|null;order_date:string;sales_area:string;location:string;sales_amount:number;commission:number;delivery_quantity:number;status:string;items?:string|null;customer?:{customer_name?:string;phone?:string};driver?:{driver_name?:string}}
 
@@ -105,7 +106,7 @@ export default function DriversPortal(){
   </section>
   <section className="section card"><div className="sectionHead"><div><h2>Commission Settings</h2><div className="sub">Set the default fixed commission for new delivery records. Existing records retain the commission saved when they were created.</div>{commissionSettingsUpdatedAt&&<div className="rateLastUpdated">Last saved · {new Date(commissionSettingsUpdatedAt).toLocaleString('en-MY',{dateStyle:'medium',timeStyle:'short'})}</div>}</div><button className="primary" onClick={saveCommissionSettings} disabled={saving}>{saving?'Saving…':'Save Commission Settings'}</button></div><div className="form"><div className="field"><label>Local Commission / Trip (RM)</label><input type="number" min="0" step="0.01" value={localCommissionDefault} onChange={e=>setLocalCommissionDefault(Number(e.target.value))}/></div><div className="field"><label>Outstation Commission / Box (RM)</label><input type="number" min="0" step="0.01" value={outstationCommissionPerBox} onChange={e=>setOutstationCommissionPerBox(Number(e.target.value))}/></div></div></section>
   <section className="section card driverMonthlyCommission">
-   <div className="sectionHead"><div><span className="eyebrow">COMMISSION TREND</span><h2>Monthly Driver Commission · Last 6 Months</h2><div className="sub">Saved commissions across all delivery records. Cancelled deliveries are excluded.</div></div><strong className="redText">RM {monthlyCommissionHistory.reduce((n,x)=>n+x.commission,0).toFixed(2)}</strong></div>
+   <div className="sectionHead"><div><span className="eyebrow">COMMISSION TREND</span><h2>Monthly Driver Commission · Last 6 Months</h2><div className="sub">Saved commissions across all delivery records. Cancelled deliveries are excluded.</div></div><strong className="redText">RM {amount2(monthlyCommissionHistory.reduce((n,x)=>n+x.commission,0))}</strong></div>
    <div className="driverCommissionTrend">{monthlyCommissionHistory.map(row=><div className="driverCommissionMonth" key={row.month}><strong>RM {row.commission.toFixed(0)}</strong><div className="driverCommissionTrack"><i style={{height:`${row.commission?Math.max(5,(row.commission/maxMonthlyCommission)*100):0}%`}}/></div><span>{monthName(row.month)}</span><small>{row.records} records</small></div>)}</div>
   </section>
   <section className="section card">
