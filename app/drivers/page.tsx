@@ -1,4 +1,5 @@
 'use client'
+import Link from 'next/link'
 import {useEffect,useMemo,useState} from 'react'
 import Shell from '@/components/Shell'
 import {supabase} from '@/lib/supabase'
@@ -91,7 +92,7 @@ export default function DriversPortal(){
   w.document.close();w.focus();setTimeout(()=>w.print(),300)
  }
  return <Shell active="Driver Portal">
-  <header className="top"><div><div className="title">Driver Portal</div><div className="sub">Driver registration and delivery commission management.</div></div><div className="driverTopActions"><a className="btn" href="/delivery">Go to Delivery</a><a className="btn primary" href="/delivery-report">Driver Delivery Report</a></div></header>
+  <header className="top"><div><div className="title">Driver Portal</div><div className="sub">Driver registration and delivery commission management.</div></div><div className="driverTopActions"><Link className="btn primary driverBackButton" href="/">← Back to Dashboard</Link></div></header>
   {message&&<div className="msg">{message}</div>}
   <section className="section card">
    <div className="sectionHead"><div><h2>{editingId?'Edit Driver':'Driver Register'}</h2><div className="sub">Maintain driver contact details. Inactive drivers remain in historical delivery reports.</div></div></div>
