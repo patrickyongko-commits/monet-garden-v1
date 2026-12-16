@@ -1768,3 +1768,5 @@ h1,h2,h3,h4,strong,b{letter-spacing:-0.01em}
 select.timeSelect{width:100%;min-height:44px}
 .ordersWorkspace .quickBar button.overdueQuick.quickActive,.quickBar button.overdueQuick.quickActive{background:#b54708!important;background-image:none!important;border-color:#b54708!important;color:#fff!important;opacity:1!important}
 @media(max-width:900px){.top.dashboardSalesHeader,.top.dashboardSalesHeader>div{display:block!important}}
+/* Greeting stays visible while the film loads, and over the still image on phones */
+.brandVideoFrame:has(.brandVideoBg:not(.isPlaying)) .brandVideoOverlay{opacity:1!important}
