@@ -3,14 +3,15 @@
 export const COMPANY = {
   name: 'MONET GARDEN SDN BHD',
   tagline: 'Wholesale & retail trade of flowers · Kuching, Sarawak',
-  registration: '',   // e.g. SSM / company registration no.
-  address: '',        // e.g. street address
-  phone: '',          // e.g. 082-xxx xxx
+  registration: '202501007755',   // SSM company registration no.
+  address: 'Ground Floor, Lot 7017, Section 64, Jalan Pending, Poh Ming Park, 93450 Kuching, Sarawak',
+  phone: '017-944 1091',
   email: '',
+  instagram: '@monetgardensarawak',
 }
 
 const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' } as Record<string, string>)[c])
-const contactLine = () => [COMPANY.registration && `Co. No. ${COMPANY.registration}`, COMPANY.address, COMPANY.phone && `Tel ${COMPANY.phone}`, COMPANY.email].filter(Boolean).map(esc).join(' · ')
+const contactLine = () => [COMPANY.registration && `SSM ${COMPANY.registration}`, COMPANY.address, COMPANY.phone && `Tel ${COMPANY.phone}`, COMPANY.email, COMPANY.instagram && `IG ${COMPANY.instagram}`].filter(Boolean).map(esc).join(' · ')
 
 // Faint flower watermark (outline), drawn once per page.
 const FLOWER_SVG = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23761f2d' stroke-width='.6' stroke-linecap='round'><circle cx='12' cy='12' r='3'/><path d='M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5'/></svg>`

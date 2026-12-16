@@ -63,8 +63,8 @@ function chooseView(v:'cards'|'list'){setViewMode(v);try{localStorage.setItem('m
  const orderTodayAmount=rows.filter(o=>o.status!=='cancelled'&&(o.order_date||'')===todayKey).reduce((sum,o)=>sum+Number(o.amount||0),0);
  function toggleAll(){setSelected(allFilteredSelected?[]:filtered.map(o=>o.id))}
  return <Shell active="Orders">
-  <div className="top ordersPageTop">
-    <div className="ordersPageIntro"><span className="eyebrow">MONET GARDEN · SALES MANAGEMENT</span><div className="title">Orders</div><div className="sub">Manage collection schedules, order dates and customer details.</div></div>
+  <div className="top ordersPageTop pageBanner">
+    <div className="ordersPageIntro"><span className="eyebrow">MONET GARDEN · ORDERS</span><div className="title">Orders</div><div className="sub">Collections, order dates and customer details in one place.</div></div>
     <div className="ordersTopActions"><Link className="btn primary ordersNewOrderButton" href="/orders/new">+ New Order</Link><Link className="btn" href="/florists">Manage Florists</Link><Link className="btn" href="/orders/deleted">Deleted History</Link></div>
   </div>
   {msg&&<div className="msg">{msg}</div>}

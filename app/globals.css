@@ -1954,3 +1954,21 @@ select.timeSelect{width:100%;min-height:44px}
   .printTicket{display:block!important}
 }
 .brandVideoFrame.dashboardVideoFrame .brandVideoOverlay h1,.brandVideoHero .brandVideoOverlay h1,.loginPage .loginVisualTitle{font-family:var(--font-cormorant),"Cormorant Garamond",Georgia,serif!important;font-weight:600!important}
+
+/* Orders and Delivery: branded page banner (same family as the dashboard banner) */
+.main .top.pageBanner{position:relative;overflow:hidden;align-items:flex-end!important;min-height:172px;padding:28px 32px!important;margin-bottom:20px!important;
+  border-radius:20px;color:#fff;border:0!important;box-shadow:0 10px 30px rgba(60,14,24,.16)!important;
+  background:linear-gradient(100deg,rgba(38,9,15,.94) 0%,rgba(86,20,33,.82) 42%,rgba(118,31,45,.38) 100%),url('/login-poster.webp') center 40%/cover!important}
+.main .top.pageBanner.deliveryBanner{background:linear-gradient(100deg,rgba(38,9,15,.94) 0%,rgba(86,20,33,.82) 42%,rgba(118,31,45,.38) 100%),url('/login-poster.webp') center 75%/cover!important}
+.main .top.pageBanner::after{content:'';position:absolute;right:-40px;top:-50px;width:230px;height:230px;opacity:.13;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='.7' stroke-linecap='round'><circle cx='12' cy='12' r='3'/><path d='M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5'/></svg>") no-repeat center/contain}
+.main .top.pageBanner>*{position:relative;z-index:1}
+.main .top.pageBanner .eyebrow{color:rgba(255,255,255,.78)!important}
+.main .top.pageBanner .title{font-family:var(--font-cormorant),"Cormorant Garamond",Georgia,serif!important;font-weight:600!important;font-size:clamp(40px,4vw,54px)!important;line-height:1!important;color:#fff!important;letter-spacing:0!important;margin:6px 0 6px!important}
+.main .top.pageBanner .sub{color:rgba(255,255,255,.86)!important;font-size:var(--fs-md)!important;max-width:46ch}
+.main .top.pageBanner .btn{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.38)!important;color:#fff!important;backdrop-filter:blur(6px)}
+.main .top.pageBanner .btn:hover{background:rgba(255,255,255,.22)!important}
+.main .top.pageBanner .btn.primary,.main .top.pageBanner button.primary,.main .top.pageBanner a.primary{background:#fff!important;border-color:#fff!important;color:#761f2d!important}
+.main .top.pageBanner .btn.primary:hover,.main .top.pageBanner button.primary:hover{background:#f8eef0!important}
+@media(max-width:700px){.main .top.pageBanner{min-height:0;padding:22px 20px!important;border-radius:16px}.main .top.pageBanner .title{font-size:38px!important}
+  .main .top.pageBanner>div:last-child{width:100%}.main .top.pageBanner>div:last-child>*{flex:1 1 auto}}
