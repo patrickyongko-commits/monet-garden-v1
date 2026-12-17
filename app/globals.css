@@ -2160,3 +2160,51 @@ select.timeSelect{width:100%;min-height:44px}
 .main .ordersWorkspace .scheduleDayCard>small{font-size:var(--fs-sm)!important;color:#5f5254!important}
 @media(max-width:700px){.main .ordersWorkspace .scheduleDayDate{font-size:24px!important}}
 .main .ordersWorkspace .scheduleDayCard:not(.today) .scheduleDayTop>em{background:#f6ecee!important;color:#761f2d!important}
+
+/* ===== Dashboard film: taller, clock without a backing box, Sarawak public holidays ===== */
+.brandVideoHero .brandVideoFrame.dashboardVideoFrame{height:clamp(340px,32vw,460px)!important;min-height:340px!important}
+@media(max-width:700px){.brandVideoHero .brandVideoFrame.dashboardVideoFrame{height:260px!important;min-height:260px!important}}
+.brandVideoHero .dashboardVideoClock{top:28px!important;right:32px!important;min-width:0!important;padding:0!important;gap:4px!important;border:0!important;border-radius:0!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:0 2px 14px rgba(15,3,6,.55),0 1px 2px rgba(15,3,6,.4)}
+.brandVideoHero .dashboardVideoClock span{font-size:var(--fs-md)!important;font-weight:600!important;letter-spacing:.01em!important;color:#fff!important}
+.brandVideoHero .dashboardVideoClock strong{font-size:clamp(44px,4.4vw,64px)!important;line-height:1!important;font-weight:700!important;letter-spacing:.01em!important}
+.brandVideoHero .dashboardVideoClock small{font-size:var(--fs-xs)!important;letter-spacing:.14em!important;color:rgba(255,255,255,.85)!important}
+.dashboardHoliday{display:grid;gap:2px;justify-items:end;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.35)}
+.dashboardHoliday em{font-style:normal;font-size:var(--fs-2xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.dashboardHoliday b{font-size:var(--fs-lg);font-weight:700;color:#fff}
+.dashboardHoliday i{font-style:normal;font-size:var(--fs-sm);color:rgba(255,255,255,.88)}
+.dashboardHoliday.isToday b{font-size:var(--fs-xl)}
+@media(max-width:1000px){.brandVideoHero .dashboardVideoClock strong{font-size:40px!important}}
+
+/* ===== Login panel · style B (editorial, top-aligned) ===== */
+.loginPanel.lpB{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:clamp(32px,6vh,56px)!important;padding:48px clamp(32px,5vw,80px) 36px!important;background:#fff}
+.lpTop{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.lpTop img{width:84px;height:84px;object-fit:contain}
+.lpDate{font-size:var(--fs-sm);font-weight:600;color:#6b5d60}
+.lpBody{display:flex;flex-direction:column;gap:14px;width:100%;max-width:520px}
+.lpEyebrow{font-size:var(--fs-2xs);font-weight:700;letter-spacing:.18em;color:#761f2d}
+.lpTitle{margin:0!important;font-family:var(--font-cormorant),"Cormorant Garamond",Georgia,serif!important;font-weight:600!important;font-size:clamp(46px,4.6vw,66px)!important;line-height:.98!important;letter-spacing:0!important;color:#241a1c!important}
+.lpTitle em{font-weight:500;font-style:italic;color:#761f2d}
+.lpSub{margin:0 0 18px;max-width:40ch;font-size:var(--fs-md);line-height:1.55;color:#6b5d60}
+.lpForm{display:flex;flex-direction:column;gap:26px}
+.lpField{display:flex;flex-direction:column;gap:4px}
+.lpField label{font-size:var(--fs-2xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6b5d60}
+.loginPanel.lpB .lpField input{height:50px!important;width:100%;padding:0!important;border:0!important;border-bottom:1.5px solid #d9cccf!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:var(--fs-lg)!important;color:#241a1c}
+.loginPanel.lpB .lpField input:focus{outline:none;border-bottom-color:#761f2d!important}
+.lpPw{display:flex;align-items:center;border-bottom:1.5px solid #d9cccf}
+.lpPw:focus-within{border-bottom-color:#761f2d}
+.loginPanel.lpB .lpPw input{border-bottom:0!important;flex:1}
+.lpShow{height:44px;padding:0 4px 0 12px;border:0!important;background:transparent!important;font-size:var(--fs-sm);font-weight:600;color:#6b5d60!important;cursor:pointer;box-shadow:none!important}
+.lpActions{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:6px;flex-wrap:wrap}
+.lpLink{padding:12px 0;border:0!important;background:none!important;box-shadow:none!important;font-size:var(--fs-sm);font-weight:600;color:#761f2d!important;cursor:pointer}
+.lpLink:hover{color:#4f1422!important;text-decoration:underline}
+.lpSubmit{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 34px!important;border:0!important;border-radius:999px!important;background:#761f2d!important;color:#fff!important;font-size:var(--fs-md)!important;font-weight:700!important;letter-spacing:.01em!important;cursor:pointer;box-shadow:0 8px 20px rgba(118,31,45,.22)!important;transition:transform .15s ease,background .15s ease}
+.lpSubmit:hover{background:#5f1925!important;transform:translateY(-1px)}
+.lpSubmit:disabled{opacity:.7;cursor:default;transform:none}
+.lpLink:focus-visible,.lpSubmit:focus-visible,.lpShow:focus-visible{outline:2px solid #761f2d;outline-offset:3px}
+.lpFoot{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:20px;border-top:1px solid #ece2e3;font-size:var(--fs-xs);line-height:1.5;color:#7b6d70}
+@media(max-width:700px){.loginPanel.lpB{padding:28px 22px 32px!important;gap:28px!important}.lpTop img{width:64px;height:64px}.lpTitle{font-size:44px!important}.lpActions{flex-direction:column-reverse;align-items:stretch}.lpSubmit{justify-content:center}.lpLink{text-align:center}}
+@media(prefers-reduced-motion:reduce){.lpSubmit{transition:none}}
+.loginPanel.lpB .lpTitle{font-size:clamp(40px,3.6vw,56px)!important}
+.loginPanel.lpB .lpLink{padding:12px 0!important;min-height:0!important;height:auto!important}
+.loginPanel.lpB .lpShow{padding:0 4px 0 12px!important;min-height:44px!important}
+@media(max-width:700px){.loginPanel.lpB .lpTitle{font-size:42px!important}}
