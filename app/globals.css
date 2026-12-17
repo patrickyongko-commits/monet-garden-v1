@@ -2144,3 +2144,10 @@ select.timeSelect{width:100%;min-height:44px}
 .main .ordersWorkspace .scheduleDayCard:hover{box-shadow:0 10px 22px rgba(20,4,8,.28)!important}
 .main .ordersWorkspace .scheduleDayCard.today{background:#fff!important;border:0!important;box-shadow:0 0 0 3px #f3c9a8,0 10px 22px rgba(20,4,8,.3)!important}
 .main .ordersWorkspace .upcomingOrdersPanel .emptyState{color:rgba(255,255,255,.8)!important}
+/* Upcoming 7 Days: total as a large plain figure, not a box */
+.main .ordersWorkspace .upcomingOrdersCount{background:none!important;border:0!important;padding:0 6px 0 0!important;column-gap:12px!important;min-width:0!important}
+.main .ordersWorkspace .upcomingOrdersCount strong{font-size:56px!important;line-height:.9!important;letter-spacing:-.04em!important;color:#fff!important;font-variant-numeric:tabular-nums}
+.main .ordersWorkspace .upcomingOrdersCount span{font-size:var(--fs-xs)!important}
+.main .ordersWorkspace .upcomingOrdersCount small{font-size:var(--fs-xs)!important}
+.main .ordersWorkspace .upcomingOrdersHeadActions{gap:20px!important}
+@media(max-width:700px){.main .ordersWorkspace .upcomingOrdersCount strong{font-size:46px!important}}
