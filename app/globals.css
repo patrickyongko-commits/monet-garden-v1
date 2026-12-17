@@ -2124,3 +2124,23 @@ select.timeSelect{width:100%;min-height:44px}
 @media(max-width:700px){.orderChannelMain{width:100%}.orderChannelMain button{flex:1}.orderChannelSources{width:100%}.sourceChip{flex:1}}
 .main .orderChannelSources .sourceChip{background:#fff!important;border:1px solid #e3d6d8!important;color:#56343a!important;border-radius:999px!important;box-shadow:none!important}
 .main .orderChannelSources .sourceChip.on{background:#761f2d!important;border-color:#761f2d!important;color:#fff!important}
+
+/* ===== Orders · Upcoming 7 Days on a wine gradient ===== */
+.main .ordersWorkspace .upcomingOrdersPanel{position:relative;overflow:hidden;border:0!important;border-radius:18px!important;padding:22px 22px 20px!important;
+  background:radial-gradient(120% 140% at 100% 0%,rgba(176,64,84,.55) 0%,rgba(176,64,84,0) 55%),linear-gradient(125deg,#2a0b12 0%,#4f1422 45%,#761f2d 100%)!important;
+  box-shadow:0 12px 30px rgba(60,14,24,.18)!important;color:#fff}
+.main .ordersWorkspace .upcomingOrdersPanel::after{content:'';position:absolute;right:-40px;top:-60px;width:220px;height:220px;opacity:.07;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-463 -478 926 900'><mask id='h'><rect x='-500' y='-500' width='1000' height='1000' fill='white'/><circle r='139' fill='black'/></mask><g mask='url(%23h)' fill='white'><circle cx='0.0' cy='-300.0' r='177'/><circle cx='285.3' cy='-92.7' r='177'/><circle cx='176.3' cy='242.7' r='177'/><circle cx='-176.3' cy='242.7' r='177'/><circle cx='-285.3' cy='-92.7' r='177'/><circle r='240'/></g></svg>") no-repeat center/contain}
+.main .ordersWorkspace .upcomingOrdersPanel>*{position:relative;z-index:1}
+.main .ordersWorkspace .upcomingOrdersHead .eyebrow{color:rgba(255,255,255,.72)!important}
+.main .ordersWorkspace .upcomingOrdersHead h2{color:#fff!important;font-family:var(--font-cormorant),"Cormorant Garamond",Georgia,serif!important;font-weight:600!important;font-size:34px!important;letter-spacing:0!important;line-height:1.05!important}
+.main .ordersWorkspace .upcomingOrdersHead p{color:rgba(255,255,255,.78)!important}
+.main .ordersWorkspace .upcomingOrdersCount{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.28)!important;color:#fff!important}
+.main .ordersWorkspace .upcomingOrdersCount span{color:rgba(255,255,255,.9)!important}
+.main .ordersWorkspace .upcomingOrdersCount small{color:rgba(255,255,255,.68)!important}
+.main .ordersWorkspace .upcomingOrdersHeadActions>.btn{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.38)!important;color:#fff!important}
+.main .ordersWorkspace .upcomingOrdersHeadActions>.btn:hover{background:rgba(255,255,255,.22)!important}
+.main .ordersWorkspace .scheduleDayCard{border-color:rgba(255,255,255,.0)!important;box-shadow:0 4px 12px rgba(20,4,8,.18)!important}
+.main .ordersWorkspace .scheduleDayCard:hover{box-shadow:0 10px 22px rgba(20,4,8,.28)!important}
+.main .ordersWorkspace .scheduleDayCard.today{background:#fff!important;border:0!important;box-shadow:0 0 0 3px #f3c9a8,0 10px 22px rgba(20,4,8,.3)!important}
+.main .ordersWorkspace .upcomingOrdersPanel .emptyState{color:rgba(255,255,255,.8)!important}
