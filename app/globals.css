@@ -2151,3 +2151,12 @@ select.timeSelect{width:100%;min-height:44px}
 .main .ordersWorkspace .upcomingOrdersCount small{font-size:var(--fs-xs)!important}
 .main .ordersWorkspace .upcomingOrdersHeadActions{gap:20px!important}
 @media(max-width:700px){.main .ordersWorkspace .upcomingOrdersCount strong{font-size:46px!important}}
+/* Upcoming 7 Days day cards: larger date and order count */
+.main .ordersWorkspace .scheduleDayCard{min-height:150px!important;padding:14px 13px 13px!important}
+.main .ordersWorkspace .scheduleDayTop>span{font-size:var(--fs-xs)!important;letter-spacing:.12em!important}
+.main .ordersWorkspace .scheduleDayTop>em{min-width:28px!important;height:28px!important;border-radius:8px!important;font-size:var(--fs-md)!important}
+.main .ordersWorkspace .scheduleDayDate{font-size:26px!important;letter-spacing:-.03em!important}
+.main .ordersWorkspace .scheduleDayAmount{font-size:var(--fs-md)!important}
+.main .ordersWorkspace .scheduleDayCard>small{font-size:var(--fs-sm)!important;color:#5f5254!important}
+@media(max-width:700px){.main .ordersWorkspace .scheduleDayDate{font-size:24px!important}}
+.main .ordersWorkspace .scheduleDayCard:not(.today) .scheduleDayTop>em{background:#f6ecee!important;color:#761f2d!important}
