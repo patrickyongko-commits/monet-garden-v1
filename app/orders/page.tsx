@@ -5,6 +5,7 @@ import {useEffect,useMemo,useState,Suspense} from 'react'
 import {useSearchParams} from 'next/navigation'
 import {supabase} from '@/lib/supabase'
 import Shell from '@/components/Shell'
+import BannerMedia from '@/components/BannerMedia'
 const db=supabase
 const statusOptions=[['confirmed','Confirmed'],['delivered_collected','Delivered / Collected'],['cancelled','Cancelled']]
 const fulfilmentLabel=(v:string)=>v==='delivery'?'Delivery':v==='walk_in'?'Walk In':'Self Pick'
@@ -64,8 +65,9 @@ function chooseView(v:'cards'|'list'){setViewMode(v);try{localStorage.setItem('m
  function toggleAll(){setSelected(allFilteredSelected?[]:filtered.map(o=>o.id))}
  return <Shell active="Orders">
   <div className="top ordersPageTop pageBanner">
+    <BannerMedia focus="center 40%"/>
     <div className="ordersPageIntro"><span className="eyebrow">MONET GARDEN · ORDERS</span><div className="title">Orders</div><div className="sub">Collections, order dates and customer details in one place.</div></div>
-    <div className="ordersTopActions"><Link className="btn primary ordersNewOrderButton" href="/orders/new">+ New Order</Link><Link className="btn" href="/orders/deleted">Deleted History</Link></div>
+    <div className="ordersTopActions bannerActions"><Link className="btn primary ordersNewOrderButton" href="/orders/new">+ New Order</Link><Link className="btn bannerAside" href="/orders/deleted">Deleted History</Link></div>
   </div>
   {msg&&<div className="msg">{msg}</div>}
  <div className="card ordersWorkspace">

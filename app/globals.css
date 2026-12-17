@@ -1972,3 +1972,24 @@ select.timeSelect{width:100%;min-height:44px}
 .main .top.pageBanner .btn.primary:hover,.main .top.pageBanner button.primary:hover{background:#f8eef0!important}
 @media(max-width:700px){.main .top.pageBanner{min-height:0;padding:22px 20px!important;border-radius:16px}.main .top.pageBanner .title{font-size:38px!important}
   .main .top.pageBanner>div:last-child{width:100%}.main .top.pageBanner>div:last-child>*{flex:1 1 auto}}
+
+/* ===== Page banners v2: brand film background, primary actions left, Deleted History right ===== */
+.main .top.pageBanner{flex-direction:column!important;align-items:stretch!important;justify-content:flex-end!important;gap:22px!important;min-height:236px!important;background:#3a0f18!important}
+.main .top.pageBanner.deliveryBanner{background:#3a0f18!important}
+.main .top.pageBanner>.bannerMedia{position:absolute!important;inset:0;z-index:0!important;overflow:hidden;pointer-events:none}
+.bannerMedia img,.bannerMedia video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.bannerMedia img{animation:bannerDrift 24s ease-in-out infinite alternate}
+.bannerMedia video{opacity:0;transition:opacity .9s ease}
+.bannerMedia video.isPlaying{opacity:1}
+.bannerShade{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(34,8,14,.92) 0%,rgba(70,16,28,.72) 38%,rgba(96,24,38,.28) 72%,rgba(96,24,38,.12) 100%),
+  linear-gradient(0deg,rgba(28,6,11,.55) 0%,rgba(28,6,11,0) 55%)}
+@keyframes bannerDrift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-2%,-1.5%,0)}}
+@media(prefers-reduced-motion:reduce){.bannerMedia img{animation:none}}
+.main .top.pageBanner::after{z-index:1}
+.main .top.pageBanner>.bannerActions{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px!important;width:100%!important;justify-content:flex-start!important;grid-template-columns:none!important}
+.main .top.pageBanner>.bannerActions>*{flex:0 0 auto!important}
+.main .top.pageBanner>.bannerActions>.bannerAside{margin-left:auto!important}
+@media(max-width:700px){.main .top.pageBanner{min-height:0!important;gap:18px!important}
+  .main .top.pageBanner>.bannerActions>*{flex:1 1 auto!important}
+  .main .top.pageBanner>.bannerActions>.bannerAside{margin-left:0!important;flex-basis:100%!important}}
