@@ -12,7 +12,7 @@ import { supabase } from '@/lib/supabase'
 
 const db = supabase
 
-const LOCAL_LOCATIONS = ['3rd Miles','7th Miles','Ban Hock','Batu Kawa','Batu Lintang','BDC','Bintawa','Desa Wira Stephen Yong','Green Road','Hui Sing Garden','Jalan Song','Kenyalang','Kuching Waterfront','Matang','Pandungan','Pending','Petra Jaya','Samarahan','Saradise','Sekama','Stampin','Stapok','Stutong','Tabuan Jaya']
+import {LOCAL_LOCATIONS} from '@/lib/delivery'
 const OUTSTATION_AREAS = ['Serian','Sri Aman','Sibu','Bintulu','Sarikei','Mukah','Miri']
 const ITEM_OPTIONS = ['Bouquet','Stands','Wholesale Bundles','Baskets','Table Arrangements']
 

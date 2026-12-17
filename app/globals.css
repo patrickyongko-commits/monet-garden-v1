@@ -2013,3 +2013,25 @@ select.timeSelect{width:100%;min-height:44px}
   .reportRangeHead .segmented{width:100%}.reportRangeHead .segmented button{flex:1;white-space:nowrap;padding:7px 6px!important}
   .reportRangeSummary>div{flex-basis:calc(50% - 6px)}}
 @media print{.reportRangeCard{display:none!important}}
+
+/* ===== Dashboard film greeting: larger, more presence ===== */
+.brandVideoHero .brandVideoFrame.dashboardVideoFrame .brandVideoOverlay h1{font-size:clamp(50px,5.4vw,78px)!important;line-height:.98!important;letter-spacing:-.005em!important;text-shadow:0 2px 24px rgba(20,4,8,.35)}
+.brandVideoHero .brandVideoFrame.dashboardVideoFrame .brandVideoOverlay h1 span{display:inline-block;margin-top:4px}
+.brandVideoHero .brandVideoFrame.dashboardVideoFrame .brandVideoOverlay p{font-size:var(--fs-lg)!important;margin-top:16px!important;max-width:44ch}
+.brandVideoHero .brandVideoFrame.dashboardVideoFrame .brandVideoOverlayKicker{font-size:var(--fs-xs)!important;letter-spacing:.2em!important}
+@media(max-width:700px){.brandVideoHero .brandVideoFrame.dashboardVideoFrame .brandVideoOverlay h1{font-size:42px!important}
+  .brandVideoHero .brandVideoFrame.dashboardVideoFrame .brandVideoOverlay p{font-size:var(--fs-md)!important}}
+
+/* ===== Order form → Local Delivery link ===== */
+.deliveryLinkSummary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #ecdfe1;border-radius:12px;background:#fbf6f6}
+.deliveryLinkSummary>div{display:grid;gap:3px;min-width:0}
+.deliveryLinkSummary strong{font-size:var(--fs-sm);color:#2a1b1e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deliveryLinkSummary span{font-size:var(--fs-xs);color:#7b6f6f}
+.deliveryLinkModal{max-width:560px!important;width:min(560px,calc(100vw - 32px))!important}
+.deliveryLinkFacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 16px;padding:14px;border-radius:12px;background:#faf6f4}
+.deliveryLinkFacts>div{display:grid;gap:3px;min-width:0}
+.deliveryLinkFacts span{font-size:var(--fs-2xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7b6f6f}
+.deliveryLinkFacts b{font-size:var(--fs-sm);color:#2a1b1e;overflow-wrap:anywhere}
+.deliveryLinkModal .modalActions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+@media(max-width:700px){.deliveryLinkSummary{flex-direction:column;align-items:stretch}.deliveryLinkSummary .btn{width:100%}}
+@media print{.deliveryLinkModal,.modalBackdrop{display:none!important}}
