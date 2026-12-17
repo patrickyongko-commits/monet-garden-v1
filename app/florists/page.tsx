@@ -5,6 +5,7 @@ import Link from 'next/link'
 import {useEffect,useMemo,useState} from 'react'
 import {supabase} from '@/lib/supabase'
 import Shell from '@/components/Shell'
+import BannerMedia from '@/components/BannerMedia'
 
 type CommissionTypeSummary={item:string;orders:number;quantity:number;sales:number;commission:number;rate:number}
 
@@ -125,9 +126,9 @@ export default function Florists(){
   }
 
   return <Shell active="Florist Portal">
-    <div className="top">
-      <div><div className="title">Florist Portal</div><div className="sub">Register and manage florist names</div></div>
-      <Link className="btn" href="/">← Dashboard</Link>
+    <div className="top pageBanner"><BannerMedia focus="center 45%"/>
+      <div><span className="eyebrow">MONET GARDEN · TEAM</span><div className="title">Florist Portal</div><div className="sub">Florist register, commission rates and monthly commission.</div></div>
+      <div className="bannerActions"><Link className="btn bannerAside" href="/">← Dashboard</Link></div>
     </div>
     {msg&&<div className="msg">{msg}</div>}
     <div className="card">

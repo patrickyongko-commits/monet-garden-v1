@@ -1,6 +1,7 @@
 'use client'
 import {useEffect,useState} from 'react'
 import Shell from '@/components/Shell'
+import BannerMedia from '@/components/BannerMedia'
 import {supabase} from '@/lib/supabase'
 import {useRouter} from 'next/navigation'
 const db=supabase
@@ -42,7 +43,7 @@ export default function AdminPage(){
  }
  if(checking)return <Shell active="Settings"><div className="card">Checking administrator access…</div></Shell>
  if(!allowed)return null
- return <Shell active="Settings"><div className="top"><div><div className="title">Settings</div><div className="sub">Your account password and the video branding for Dashboard and Login.</div></div></div>
+ return <Shell active="Settings"><div className="top pageBanner"><BannerMedia focus="center 50%"/><div><span className="eyebrow">MONET GARDEN · ADMINISTRATION</span><div className="title">Settings</div><div className="sub">Your account password and the video branding for Dashboard and Login.</div></div></div>
   {message&&<div className="msg">{message}</div>}
   <section className="adminUploadPanel settingsPasswordCard"><div className="settingsVideoHeader"><div><h2>Change Password</h2><p className="sub">For the account you are signed in with. You stay signed in after changing it.</p></div><span className="settingsVideoTag">ACCOUNT</span></div>
    <form className="settingsPasswordForm" onSubmit={changePassword}>
