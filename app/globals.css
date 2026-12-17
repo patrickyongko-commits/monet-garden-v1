@@ -2112,3 +2112,15 @@ select.timeSelect{width:100%;min-height:44px}
 @media(max-width:700px){.mkCard{padding:16px!important}.mkRow,.mkListTight .mkRow{grid-template-columns:1fr;gap:8px}.mkFestivals{grid-template-columns:1fr}.mkFestival header{flex-direction:column}.mkFestivalNums>div{flex:1;text-align:left}
   .mkTabs .segmented{display:grid;grid-template-columns:1fr 1fr;width:100%}.mkKpis b{font-size:var(--fs-xl)}}
 .mkFestival{min-width:0}.mkFestival.isOpen{grid-column:1/-1}.mkFestival header>div:first-child{min-width:0}
+
+/* Order form: how the customer reached us */
+.orderChannelRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.orderChannelMain button{min-width:110px;font-size:var(--fs-sm)!important;padding:9px 18px!important}
+.orderChannelSources{display:flex;gap:8px;flex-wrap:wrap}
+.sourceChip{height:36px;padding:0 16px;border-radius:999px;border:1px solid #e3d6d8;background:#fff;color:#56343a;font-size:var(--fs-sm);font-weight:600;cursor:pointer}
+.sourceChip.on{background:#761f2d;border-color:#761f2d;color:#fff}
+.sourceChip:focus-visible{outline:2px solid #761f2d;outline-offset:2px}
+.orderChannelHint{font-size:var(--fs-xs);color:#7b6f6f}
+@media(max-width:700px){.orderChannelMain{width:100%}.orderChannelMain button{flex:1}.orderChannelSources{width:100%}.sourceChip{flex:1}}
+.main .orderChannelSources .sourceChip{background:#fff!important;border:1px solid #e3d6d8!important;color:#56343a!important;border-radius:999px!important;box-shadow:none!important}
+.main .orderChannelSources .sourceChip.on{background:#761f2d!important;border-color:#761f2d!important;color:#fff!important}

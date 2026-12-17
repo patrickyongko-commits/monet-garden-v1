@@ -59,7 +59,8 @@ export default function Marketing() {
     return () => { alive = false }
   }, [today])
 
-  const live = useMemo(() => orders.filter(o => o.status !== 'cancelled' && (o.customer_name || o.customer_phone)), [orders])
+  // Walk-in CASH SALE orders without a phone are not a real customer to follow up.
+  const live = useMemo(() => orders.filter(o => o.status !== 'cancelled' && (o.customer_name || o.customer_phone) && !(norm(o.customer_name).toUpperCase() === 'CASH SALE' && !o.customer_phone)), [orders])
   const byCustomer = useMemo(() => {
     const m = new Map<string, Order[]>()
     live.forEach(o => { const k = customerKey(o); if (!m.has(k)) m.set(k, []); m.get(k)!.push(o) })
