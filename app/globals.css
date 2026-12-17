@@ -1938,8 +1938,8 @@ select.timeSelect{width:100%;min-height:44px}
   .ticketLetterhead .doc{text-align:right}
   .ticketLetterhead .doc b{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
   .ticketLetterhead .doc span{display:block;font-size:10px;color:#6f6462;margin-top:3px}
-  .printTicket .mg-wm{position:fixed;right:-30mm;bottom:-24mm;width:120mm;height:120mm;opacity:.045;pointer-events:none;
-    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23761f2d' stroke-width='.6' stroke-linecap='round'><circle cx='12' cy='12' r='3'/><path d='M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5'/></svg>") no-repeat center/contain}
+  .printTicket .mg-wm{position:fixed;right:-30mm;bottom:-24mm;width:120mm;height:120mm;opacity:.035;pointer-events:none;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-463 -478 926 900'><mask id='h'><rect x='-500' y='-500' width='1000' height='1000' fill='white'/><circle r='139' fill='black'/></mask><g mask='url(%23h)' fill='%23761f2d'><circle cx='0.0' cy='-300.0' r='177'/><circle cx='285.3' cy='-92.7' r='177'/><circle cx='176.3' cy='242.7' r='177'/><circle cx='-176.3' cy='242.7' r='177'/><circle cx='-285.3' cy='-92.7' r='177'/><circle r='240'/></g></svg>") no-repeat center/contain}
   .ticketFooter{margin-top:22px;padding-top:6px;border-top:.5px solid #d9d0cb;display:flex;justify-content:space-between;font-size:9px;color:#8a7f7d}
   .printTicket .ticketGrid span,.printTicket .ticketBlock span{color:#6f6462!important}
 }
@@ -1960,8 +1960,8 @@ select.timeSelect{width:100%;min-height:44px}
   border-radius:20px;color:#fff;border:0!important;box-shadow:0 10px 30px rgba(60,14,24,.16)!important;
   background:linear-gradient(100deg,rgba(38,9,15,.94) 0%,rgba(86,20,33,.82) 42%,rgba(118,31,45,.38) 100%),url('/login-poster.webp') center 40%/cover!important}
 .main .top.pageBanner.deliveryBanner{background:linear-gradient(100deg,rgba(38,9,15,.94) 0%,rgba(86,20,33,.82) 42%,rgba(118,31,45,.38) 100%),url('/login-poster.webp') center 75%/cover!important}
-.main .top.pageBanner::after{content:'';position:absolute;right:-40px;top:-50px;width:230px;height:230px;opacity:.13;pointer-events:none;
-  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='.7' stroke-linecap='round'><circle cx='12' cy='12' r='3'/><path d='M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5'/></svg>") no-repeat center/contain}
+.main .top.pageBanner::after{content:'';position:absolute;right:-36px;top:-44px;width:220px;height:220px;opacity:.10;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-463 -478 926 900'><mask id='h'><rect x='-500' y='-500' width='1000' height='1000' fill='white'/><circle r='139' fill='black'/></mask><g mask='url(%23h)' fill='white'><circle cx='0.0' cy='-300.0' r='177'/><circle cx='285.3' cy='-92.7' r='177'/><circle cx='176.3' cy='242.7' r='177'/><circle cx='-176.3' cy='242.7' r='177'/><circle cx='-285.3' cy='-92.7' r='177'/><circle r='240'/></g></svg>") no-repeat center/contain}
 .main .top.pageBanner>*{position:relative;z-index:1}
 .main .top.pageBanner .eyebrow{color:rgba(255,255,255,.78)!important}
 .main .top.pageBanner .title{font-family:var(--font-cormorant),"Cormorant Garamond",Georgia,serif!important;font-weight:600!important;font-size:clamp(40px,4vw,54px)!important;line-height:1!important;color:#fff!important;letter-spacing:0!important;margin:6px 0 6px!important}
