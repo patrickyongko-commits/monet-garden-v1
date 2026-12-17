@@ -2302,3 +2302,10 @@ select.timeSelect{width:100%;min-height:44px}
   .recordsSummary span{font-size:10px!important;letter-spacing:.04em}
   .recordsSummary b{font-size:var(--fs-md)!important}
 }
+
+/* ===== Sidebar title: brand serif with ruled subtitle ===== */
+.side .portalBrand{display:grid;justify-items:center;gap:8px;margin:2px 0 30px}
+.side .portalBrand span{font-family:var(--font-display)!important;font-size:31px!important;font-weight:600!important;line-height:1!important;letter-spacing:.01em!important;color:var(--mg-color-brand-wine)!important;text-transform:none!important}
+.side .portalBrand small{display:flex;align-items:center;gap:10px;width:100%;justify-content:center;font-family:var(--font-ui)!important;font-size:10px!important;font-weight:700!important;letter-spacing:.3em!important;text-transform:uppercase;color:#8a7b7e!important}
+.side .portalBrand small::before,.side .portalBrand small::after{content:'';flex:0 0 22px;height:1px;background:#d9c6c9}
+@media(max-width:700px){.dInfo-strip em{font-size:11px!important}}
