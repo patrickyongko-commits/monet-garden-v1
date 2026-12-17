@@ -2246,3 +2246,6 @@ select.timeSelect{width:100%;min-height:44px}
   --mg-gradient-wine:linear-gradient(125deg,#2a0b12 0%,#4f1422 45%,#761f2d 100%);
   --font-display:var(--font-cormorant),"Cormorant Garamond",Georgia,serif;
 }
+/* Film shade: darker at both edges (no box) so the greeting and the clock/holiday/weather read on bright footage */
+.brandVideoHero .brandVideoFrame.dashboardVideoFrame .brandVideoOverlay{background:linear-gradient(90deg,rgba(18,9,12,.5) 0%,rgba(18,9,12,.14) 48%,rgba(18,9,12,.16) 58%,rgba(18,9,12,.58) 100%)!important}
+.brandVideoHero .dashboardVideoClock{text-shadow:0 1px 3px rgba(15,3,6,.7),0 2px 16px rgba(15,3,6,.6)!important}
