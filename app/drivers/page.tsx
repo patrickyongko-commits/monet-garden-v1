@@ -1,12 +1,15 @@
 'use client'
+import {withLetterhead} from '@/lib/letterhead'
+import {amount2,formatRM} from '@/lib/format'
 import Link from 'next/link'
 import {useEffect,useMemo,useState} from 'react'
 import Shell from '@/components/Shell'
+import BannerMedia from '@/components/BannerMedia'
 import {supabase} from '@/lib/supabase'
 import * as XLSX from 'xlsx'
 
 const db=supabase
-const money=(n:number)=>`RM ${Number(n||0).toFixed(2)}`
+const money=(n:number)=>`RM ${amount2(Number(n||0))}`
 type Driver={id:string;driver_name:string;phone?:string|null;remarks?:string|null;is_active:boolean}
 type Delivery={id:string;driver_id?:string|null;order_date:string;sales_area:string;location:string;sales_amount:number;commission:number;delivery_quantity:number;status:string;items?:string|null;customer?:{customer_name?:string;phone?:string};driver?:{driver_name?:string}}
 
@@ -70,7 +73,7 @@ export default function DriversPortal(){
  const filtered=useMemo(()=>deliveries.filter(o=>(!from||o.order_date>=from)&&(!to||o.order_date<=to)&&o.status!=='cancelled'),[deliveries,from,to])
  const commissionRows=useMemo(()=>drivers.map(d=>{
   const own=filtered.filter(o=>(o as any).driver_id===d.id)
-  return {id:d.id,name:d.driver_name,phone:d.phone||'',localTrips:own.filter(o=>o.sales_area==='local').length,outstationOrders:own.filter(o=>o.sales_area==='outstation').length,boxes:own.filter(o=>o.sales_area==='outstation').reduce((n,o)=>n+Number(o.delivery_quantity||0),0),sales:own.reduce((n,o)=>n+Number(o.sales_amount||0),0),commission:own.reduce((n,o)=>n+Number(o.commission||0),0)}
+  return {id:d.id,name:d.driver_name,phone:d.phone||'',localTrips:own.filter(o=>o.sales_area==='local').length,outstationOrders:own.filter(o=>o.sales_area==='outstation').length,boxes:own.filter(o=>o.sales_area==='outstation').reduce((n,o)=>n+Number(o.delivery_quantity||0),0),sales:own.filter(o=>o.sales_area==='outstation').reduce((n,o)=>n+Number(o.sales_amount||0),0),commission:own.reduce((n,o)=>n+Number(o.commission||0),0)}
  }),[drivers,filtered])
  const detailRows=filtered.filter(o=>selectedDriver==='all'||(o as any).driver_id===selectedDriver)
  const totalCommission=filtered.reduce((n,o)=>n+Number(o.commission||0),0)
@@ -81,18 +84,18 @@ export default function DriversPortal(){
  const monthName=(value:string)=>{const [y,m]=value.split('-');return new Date(Number(y),Number(m)-1,1).toLocaleDateString('en-MY',{month:'short',year:'2-digit'})}
  function exportReport(){
   const wb=XLSX.utils.book_new()
-  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(commissionRows.map(x=>({Driver:x.name,Phone:x.phone,'Local Trips':x.localTrips,'Outstation Orders':x.outstationOrders,'Outstation Boxes':x.boxes,'Delivery Sales (RM)':x.sales,'Commission (RM)':x.commission}))), 'Commission Summary')
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(commissionRows.map(x=>({Driver:x.name,Phone:x.phone,'Local Trips':x.localTrips,'Outstation Orders':x.outstationOrders,'Outstation Boxes':x.boxes,'Outstation Sales (RM)':x.sales,'Commission (RM)':x.commission}))), 'Commission Summary')
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(detailRows.map(o=>({Date:o.order_date,Driver:o.driver?.driver_name||'',Customer:o.customer?.customer_name||'',Phone:o.customer?.phone||'',Type:o.sales_area,Area:o.location,Items:o.items||'',Boxes:o.sales_area==='outstation'?o.delivery_quantity:'','Sales (RM)':Number(o.sales_amount||0),'Commission (RM)':Number(o.commission||0),Status:o.status}))), 'Commission Details')
   XLSX.writeFile(wb,'MONET_GARDEN_Driver_Commission.xlsx')
  }
  function printReport(){
   const rows=commissionRows.map(x=>`<tr><td>${x.name}</td><td>${x.localTrips}</td><td>${x.outstationOrders}</td><td>${x.boxes}</td><td>${money(x.sales)}</td><td>${money(x.commission)}</td></tr>`).join('')
   const w=window.open('','_blank','width=1100,height=760');if(!w)return
-  w.document.write(`<!doctype html><html><head><title>MONET GARDEN · Driver Commission Summary</title><style>body{font-family:Arial;padding:24px;color:#222}h1{font-size:20px}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #ccc;padding:8px;text-align:left}th{background:#f3f3f3}.total{margin-top:18px;text-align:right;font-size:17px;font-weight:bold}</style></head><body><h1>MONET GARDEN · DRIVER COMMISSION SUMMARY</h1><p>Period: ${from||'All'} to ${to||'All'} · Cancelled records excluded</p><table><thead><tr><th>Driver</th><th>Local Trips</th><th>Outstation Orders</th><th>Boxes</th><th>Delivery Sales</th><th>Commission</th></tr></thead><tbody>${rows||'<tr><td colspan="6">No records</td></tr>'}</tbody></table><div class="total">TOTAL COMMISSION: ${money(totalCommission)}</div></body></html>`)
+  w.document.write(withLetterhead(`<!doctype html><html><head><title>MONET GARDEN · Driver Commission Summary</title><style>body{font-family:Arial;padding:24px;color:#222}h1{font-size:20px}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #ccc;padding:8px;text-align:left}th{background:#f3f3f3}.total{margin-top:18px;text-align:right;font-size:17px;font-weight:bold}</style></head><body><h1>MONET GARDEN · DRIVER COMMISSION SUMMARY</h1><p>Period: ${from||'All'} to ${to||'All'} · Cancelled records excluded</p><table><thead><tr><th>Driver</th><th>Local Trips</th><th>Outstation Orders</th><th>Boxes</th><th>Outstation Sales</th><th>Commission</th></tr></thead><tbody>${rows||'<tr><td colspan="6">No records</td></tr>'}</tbody></table><div class="total">TOTAL COMMISSION: ${money(totalCommission)}</div></body></html>`,`Driver Commission Summary`))
   w.document.close();w.focus();setTimeout(()=>w.print(),300)
  }
  return <Shell active="Driver Portal">
-  <header className="top"><div><div className="title">Driver Portal</div><div className="sub">Driver registration and delivery commission management.</div></div><div className="driverTopActions"><Link className="btn primary driverBackButton" href="/">← Back to Dashboard</Link></div></header>
+  <header className="top pageBanner"><BannerMedia focus="center 60%"/><div><span className="eyebrow">MONET GARDEN · TEAM</span><div className="title">Driver Portal</div><div className="sub">Driver register, deliveries and commission.</div></div><div className="bannerActions"><Link className="btn bannerAside" href="/">← Dashboard</Link></div></header>
   {message&&<div className="msg">{message}</div>}
   <section className="section card">
    <div className="sectionHead"><div><h2>{editingId?'Edit Driver':'Driver Register'}</h2><div className="sub">Maintain driver contact details. Inactive drivers remain in historical delivery reports.</div></div></div>
@@ -101,18 +104,18 @@ export default function DriversPortal(){
     <div className="field"><label>Phone</label><input value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})} placeholder="Contact number"/></div>
     <div className="field full"><label>Remarks</label><input value={form.remarks} onChange={e=>setForm({...form,remarks:e.target.value})} placeholder="Optional notes"/></div>
    </div><div className="modalActions">{editingId&&<button type="button" className="btn" onClick={reset}>Cancel Edit</button>}<button className="primary" disabled={saving}>{saving?'Saving…':editingId?'Save Driver':'Register Driver'}</button></div></form>
-   <div className="tableWrap"><table className="table"><thead><tr><th>Driver</th><th>Phone</th><th>Remarks</th><th>Status</th><th>Actions</th></tr></thead><tbody>{drivers.map(d=><tr key={d.id}><td><strong>{d.driver_name}</strong></td><td>{d.phone||'—'}</td><td>{d.remarks||'—'}</td><td>{d.is_active?'Active':'Inactive'}</td><td><div className="miniActions"><button className="btn" onClick={()=>editDriver(d)}>Edit</button><button className="btn" onClick={()=>toggleDriver(d)}>{d.is_active?'Deactivate':'Activate'}</button><button className="danger" onClick={()=>deleteDriver(d)} disabled={saving||!d.is_active}>Delete</button></div></td></tr>)}{!drivers.length&&<tr><td colSpan={5}>No drivers registered.</td></tr>}</tbody></table></div>
+   <div className="tableWrap"><table className="table"><thead><tr><th>Driver</th><th>Phone</th><th>Remarks</th><th>Status</th><th>Actions</th></tr></thead><tbody>{drivers.map(d=><tr key={d.id}><td><strong>{d.driver_name}</strong></td><td>{d.phone||'—'}</td><td>{d.remarks||'—'}</td><td>{d.is_active?'Active':'Inactive'}</td><td><div className="rowActions"><button className="btn" onClick={()=>editDriver(d)}>Edit</button><button className="btn" onClick={()=>toggleDriver(d)}>{d.is_active?'Deactivate':'Activate'}</button><button className="danger" onClick={()=>deleteDriver(d)} disabled={saving||!d.is_active}>Delete</button></div></td></tr>)}{!drivers.length&&<tr><td colSpan={5}>No drivers registered.</td></tr>}</tbody></table></div>
   </section>
   <section className="section card"><div className="sectionHead"><div><h2>Commission Settings</h2><div className="sub">Set the default fixed commission for new delivery records. Existing records retain the commission saved when they were created.</div>{commissionSettingsUpdatedAt&&<div className="rateLastUpdated">Last saved · {new Date(commissionSettingsUpdatedAt).toLocaleString('en-MY',{dateStyle:'medium',timeStyle:'short'})}</div>}</div><button className="primary" onClick={saveCommissionSettings} disabled={saving}>{saving?'Saving…':'Save Commission Settings'}</button></div><div className="form"><div className="field"><label>Local Commission / Trip (RM)</label><input type="number" min="0" step="0.01" value={localCommissionDefault} onChange={e=>setLocalCommissionDefault(Number(e.target.value))}/></div><div className="field"><label>Outstation Commission / Box (RM)</label><input type="number" min="0" step="0.01" value={outstationCommissionPerBox} onChange={e=>setOutstationCommissionPerBox(Number(e.target.value))}/></div></div></section>
   <section className="section card driverMonthlyCommission">
-   <div className="sectionHead"><div><span className="eyebrow">COMMISSION TREND</span><h2>Monthly Driver Commission · Last 6 Months</h2><div className="sub">Saved commissions across all delivery records. Cancelled deliveries are excluded.</div></div><strong className="redText">RM {monthlyCommissionHistory.reduce((n,x)=>n+x.commission,0).toFixed(2)}</strong></div>
+   <div className="sectionHead"><div><span className="eyebrow">COMMISSION TREND</span><h2>Monthly Driver Commission · Last 6 Months</h2><div className="sub">Saved commissions across all delivery records. Cancelled deliveries are excluded.</div></div><strong className="redText">RM {amount2(monthlyCommissionHistory.reduce((n,x)=>n+x.commission,0))}</strong></div>
    <div className="driverCommissionTrend">{monthlyCommissionHistory.map(row=><div className="driverCommissionMonth" key={row.month}><strong>RM {row.commission.toFixed(0)}</strong><div className="driverCommissionTrack"><i style={{height:`${row.commission?Math.max(5,(row.commission/maxMonthlyCommission)*100):0}%`}}/></div><span>{monthName(row.month)}</span><small>{row.records} records</small></div>)}</div>
   </section>
   <section className="section card">
    <div className="sectionHead"><div><h2>Driver Commission Summary</h2><div className="sub">Summary is based on saved local and outstation delivery commissions. Cancelled deliveries are excluded.</div></div><div className="miniActions"><button className="btn" onClick={printReport}>Print / PDF</button><button className="primary" onClick={exportReport}>Export Excel</button></div></div>
    <div className="report-filters"><div className="form"><div className="field"><label>From Date</label><input type="date" value={from} onChange={e=>setFrom(e.target.value)}/></div><div className="field"><label>To Date</label><input type="date" value={to} onChange={e=>setTo(e.target.value)}/></div></div></div>
    <div className="reportSummary"><div><span className="sub">Total Drivers</span><b>{drivers.filter(d=>d.is_active).length}</b></div><div><span className="sub">Delivery Records</span><b>{filtered.length}</b></div><div><span className="sub">Total Commission</span><b className="redText">{money(totalCommission)}</b></div></div>
-   <div className="tableWrap"><table className="table"><thead><tr><th>Driver</th><th>Local Trips</th><th>Outstation Orders</th><th>Boxes</th><th>Delivery Sales</th><th>Commission</th></tr></thead><tbody>{commissionRows.map(x=><tr key={x.id}><td><button className="linkButton" onClick={()=>setSelectedDriver(x.id)}>{x.name}</button></td><td>{x.localTrips}</td><td>{x.outstationOrders}</td><td>{x.boxes}</td><td>{money(x.sales)}</td><td><strong>{money(x.commission)}</strong></td></tr>)}</tbody></table></div>
+   <div className="tableWrap"><table className="table"><thead><tr><th>Driver</th><th>Local Trips</th><th>Outstation Orders</th><th>Boxes</th><th>Outstation Sales</th><th>Commission</th></tr></thead><tbody>{commissionRows.map(x=><tr key={x.id}><td><button className="linkButton" onClick={()=>setSelectedDriver(x.id)}>{x.name}</button></td><td>{x.localTrips}</td><td>{x.outstationOrders}</td><td>{x.boxes}</td><td>{money(x.sales)}</td><td><strong>{money(x.commission)}</strong></td></tr>)}</tbody></table></div>
   </section>
   <section className="section card unassignedDriverRecords">
    <div className="sectionHead"><div><span className="eyebrow">RECONCILIATION</span><h2>Unassigned Delivery Records</h2><div className="sub">Delivery records without a selected driver. These commissions are included in the total but cannot be attributed to an individual driver.</div></div><div className="unassignedKpis"><strong>{unassignedDeliveries.length} records</strong><b>{money(unassignedCommission)}</b></div></div>
