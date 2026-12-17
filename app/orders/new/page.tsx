@@ -2,7 +2,7 @@
 import {COMPANY} from '@/lib/letterhead'
 import Image from 'next/image'
 import Link from 'next/link'
-import {Suspense,useEffect,useRef,useState} from 'react'
+import { Suspense, useEffect, useRef, useState, useId, isValidElement, cloneElement } from 'react'
 import {useRouter,useSearchParams} from 'next/navigation'
 import {supabase} from '@/lib/supabase'
 import Shell from '@/components/Shell'
@@ -137,4 +137,4 @@ function TimeSelect({value,onChange,label}:{value:string,onChange:(value:string)
  </select>
 }
 
-function Field({label,children,full=false}:{label:string,children:React.ReactNode,full?:boolean}){return <div className={'field '+(full?'full':'')}><label>{label}</label>{children}</div>}
+function Field({label,children,full=false}:{label:string,children:React.ReactNode,full?:boolean}){const id=useId();const child=isValidElement(children)&&!(children.props as any).id?cloneElement(children as React.ReactElement<any>,{id}):children;return <div className={'field '+(full?'full':'')}><label htmlFor={isValidElement(child)?((child.props as any).id||id):undefined}>{label}</label>{child}</div>}

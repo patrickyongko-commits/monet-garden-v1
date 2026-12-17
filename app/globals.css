@@ -2357,3 +2357,62 @@ body,.app,.main{background-color:var(--mg-ivory)!important}
 .lpEyebrow::before{content:'';width:22px;height:1px;background:var(--mg-gold)}
 .lpFoot{border-top-color:var(--mg-gold-soft)!important}
 @media print{.main .top.pageBanner::before,.performanceHero::before{display:none}}
+
+/* ===== Review fixes: contrast, touch targets, consistency ===== */
+.side .navGroupLabel{color:#7a6e70!important}
+.side .portalBrand small{font-size:11px!important;color:#6f6466!important}
+.main .table thead th,.main table thead th{color:#6b5f61!important}
+.main .ordersWorkspace .scheduleDayTop>span{color:#6b5f61!important}
+.ordersListGrid .noReference,.noReference{color:#7a6e70!important}
+.analyticsTrack i,.analyticsTrack span,.analyticsTrack>div{background:var(--mg-color-brand-wine)!important}
+@media(max-width:700px){
+  .main .segmented button,.main .quickBar button,.main .mkTabs .segmented button,.main .sourceChip,.main .rowActions .btn,.main .actions .btn,.main td .btn{min-height:44px!important}
+  .main td .btn.danger,.main td button.danger,.main .rowActions .danger{margin-left:10px!important}
+  .main .quickBar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .main .quickBar::-webkit-scrollbar{display:none}
+  .main .quickBar button{flex:0 0 auto}
+}
+
+/* ===== Motion: gentle and short; off when the system asks for reduced motion ===== */
+@keyframes mgRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes mgFade{from{opacity:0}to{opacity:1}}
+@keyframes mgLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.main.mgEnter>*{animation:mgRise .55s cubic-bezier(.2,.7,.2,1) both}
+.main.mgEnter>*:nth-child(2){animation-delay:.06s}.main.mgEnter>*:nth-child(3){animation-delay:.12s}.main.mgEnter>*:nth-child(4){animation-delay:.18s}.main.mgEnter>*:nth-child(n+5){animation-delay:.22s}
+.main .top.pageBanner .eyebrow,.main .top.pageBanner .title,.main .top.pageBanner .sub{animation:mgRise .7s cubic-bezier(.2,.7,.2,1) both}
+.main .top.pageBanner .title{animation-delay:.08s}.main .top.pageBanner .sub{animation-delay:.16s}
+.main .top.pageBanner .eyebrow::before{transform-origin:left;animation:mgLine .8s .2s cubic-bezier(.2,.7,.2,1) both}
+.brandVideoOverlay h1,.brandVideoOverlay p,.brandVideoOverlayKicker{animation:mgRise .8s cubic-bezier(.2,.7,.2,1) both}
+.brandVideoOverlay h1{animation-delay:.1s}.brandVideoOverlay p{animation-delay:.22s}
+/* Sidebar: items slide a touch on hover, gold marker eases in, title fades in */
+.side .portalBrand span{animation:mgFade .9s ease both}
+.side .portalBrand small::before,.side .portalBrand small::after{animation:mgLine .9s .15s cubic-bezier(.2,.7,.2,1) both}
+.side .nav a{transition:background-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease!important}
+.side .nav a:not(.active):hover{transform:translateX(3px)}
+.side .nav a.active::after{animation:mgFade .4s .1s ease both}
+.main .card{transition:box-shadow .25s ease,transform .25s ease}
+.main button.primary,.main .btn{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease!important}
+.main button.primary:hover,.main .btn:hover{transform:translateY(-1px)}
+.main button.primary:active,.main .btn:active{transform:none}
+@media(prefers-reduced-motion:reduce){
+  .main.mgEnter>*,.main .top.pageBanner .eyebrow,.main .top.pageBanner .title,.main .top.pageBanner .sub,.main .top.pageBanner .eyebrow::before,.brandVideoOverlay h1,.brandVideoOverlay p,.brandVideoOverlayKicker,.side .portalBrand span,.side .portalBrand small::before,.side .portalBrand small::after,.side .nav a.active::after{animation:none!important}
+  .side .nav a:not(.active):hover,.main button.primary:hover,.main .btn:hover{transform:none}
+}
+@media print{.main.mgEnter>*{animation:none!important}}
+.performancePeriod span,.performanceKpiTop,.performanceKpiTop span,.performanceKpi small,.performanceKpi p,.performanceTable td small,.performanceTable td span:not([class]),.performanceNotApplicable,.monthSelectWrap label,.monthSelectWrap span,.floristApplyStats span,.applyRatesStats span{color:#6b5f61!important}
+.main .grand span,.main .grand small{color:#5f5456!important}
+@media(max-width:700px){.main td button,.main td .btn,.main td a.btn,.main .orderCardActions button,.main .orderCardActions a,.main [class*="Actions"] button{min-height:44px!important}}
+@media(max-width:700px){
+  .main .rowActions .btn,.main .rowActions button,.main .cardActionBar .btn,.main .cardActionBar button,.main .cardActionBar a,.main td .btn,.main td button,.main .quickBar button,.main .segmented button{height:44px!important;min-height:44px!important}
+  .main .rowActions{gap:8px!important}
+  .mkToggle{min-height:44px}.mkToggle input{width:20px;height:20px}
+}
+.floristMonthCommissionKpis small,.payoutSummary span,.recordsSummary span,.reportRangeSummary span,.mkKpis span,.mkKpis small,.performanceKpi small,.performanceKpi p{color:#6b5f61!important}
+.floristMonthCommissionKpis .primary small,.floristMonthCommissionKpis .primary span{color:rgba(255,255,255,.86)!important}
+.performanceKpi em,.performanceKpi i,.performanceKpi>span:not(.performanceKpiTop){color:#6b5f61!important}
+@media(max-width:700px){
+  .main .rowActions{flex-wrap:nowrap!important}
+  .main .orderCardTop{flex-wrap:wrap!important;row-gap:8px}
+  .main .orderCardStatus{flex:1 1 100%;min-width:0}
+  .main .orderCardStatus select{width:100%!important;max-width:100%!important}
+}
