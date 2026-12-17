@@ -2249,3 +2249,43 @@ select.timeSelect{width:100%;min-height:44px}
 /* Film shade: darker at both edges (no box) so the greeting and the clock/holiday/weather read on bright footage */
 .brandVideoHero .brandVideoFrame.dashboardVideoFrame .brandVideoOverlay{background:linear-gradient(90deg,rgba(18,9,12,.5) 0%,rgba(18,9,12,.14) 48%,rgba(18,9,12,.16) 58%,rgba(18,9,12,.58) 100%)!important}
 .brandVideoHero .dashboardVideoClock{text-shadow:0 1px 3px rgba(15,3,6,.7),0 2px 16px rgba(15,3,6,.6)!important}
+
+/* ===== Period picker (month dropdown or custom dates) ===== */
+.periodPicker{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.periodPicker .field{display:grid;gap:5px;margin:0!important}
+.periodPicker .field>span{font-size:var(--fs-2xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7b6f6f}
+.periodPicker select,.periodPicker input{height:40px;min-width:170px}
+.periodPicker input{min-width:150px}
+/* ===== Delivery records popup ===== */
+.modal.deliveryRecordsModal{max-width:1180px!important;width:min(1180px,calc(100vw - 32px))!important;max-height:calc(100vh - 48px);overflow:auto}
+.recordsToolbar{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:6px 0 14px}
+.recordsToolbar>.segmented{align-self:end}
+.recordsActions{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.recordsSummary{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.recordsSummary>div{flex:1 1 160px;display:grid;gap:3px;padding:12px 14px;border-radius:12px;background:#faf6f4}
+.recordsSummary span{font-size:var(--fs-2xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7b6f6f}
+.recordsSummary b{font-size:var(--fs-xl);font-variant-numeric:tabular-nums;color:#2a1b1e}
+@media(max-width:700px){.recordsActions{margin-left:0;width:100%}.recordsActions>*{flex:1}.periodPicker{width:100%}.periodPicker .field{flex:1 1 140px}.periodPicker select,.periodPicker input{min-width:0;width:100%}}
+.commissionDetailFilters{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.commissionDetailFilters .driverPick{display:grid;gap:5px;margin:0!important}
+.commissionDetailFilters .driverPick>span{font-size:var(--fs-2xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7b6f6f}
+.commissionDetailFilters .driverPick select{height:40px;min-width:170px}
+
+/* Florist payout: filters, summary */
+.payoutFilters{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.payoutFilters .field{display:grid;gap:5px;margin:0!important}
+.payoutFilters .field>span{font-size:var(--fs-2xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7b6f6f}
+.payoutFilters select{height:40px;min-width:170px}
+.payoutSummary{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 16px}
+.payoutSummary>div{flex:1 1 150px;display:grid;gap:3px;padding:12px 14px;border-radius:12px;background:#faf6f4}
+.payoutSummary span{font-size:var(--fs-2xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7b6f6f}
+.payoutSummary b{font-size:var(--fs-xl);font-variant-numeric:tabular-nums;color:#2a1b1e}
+.payoutSummary .isTotal{background:#761f2d}.payoutSummary .isTotal span{color:rgba(255,255,255,.82)}.payoutSummary .isTotal b{color:#fff}
+
+/* Report period card: actions row */
+.reportRangeActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line,#eee4e4)}
+.reportRangeActions>.primary{margin-left:auto}
+.reportRangeScope{font-size:var(--fs-sm);font-weight:600;color:#5f5254}
+.reportRangeNote{font-size:var(--fs-xs);color:#7b6f6f}
+.reportRangeFields{grid-template-columns:repeat(4,minmax(0,200px))!important}
+@media(max-width:900px){.reportRangeFields{grid-template-columns:1fr 1fr!important}.reportRangeFields .field:nth-child(3){grid-column:auto!important}.reportRangeActions>.primary{margin-left:0}.reportRangeActions>*{flex:1 1 auto}.reportRangeScope{flex-basis:100%}}

@@ -4,6 +4,7 @@ import {amount2,formatRM} from '@/lib/format'
 import Link from 'next/link'
 import {useEffect,useMemo,useState} from 'react'
 import Shell from '@/components/Shell'
+import PeriodPicker,{defaultPeriod,periodLabel} from '@/components/PeriodPicker'
 import BannerMedia from '@/components/BannerMedia'
 import {supabase} from '@/lib/supabase'
 import * as XLSX from 'xlsx'
@@ -19,8 +20,8 @@ export default function DriversPortal(){
  const [loading,setLoading]=useState(true)
  const [saving,setSaving]=useState(false)
  const [message,setMessage]=useState('')
- const [from,setFrom]=useState('')
- const [to,setTo]=useState('')
+ const [from,setFrom]=useState(()=>defaultPeriod()[0])
+ const [to,setTo]=useState(()=>defaultPeriod()[1])
  const [editingId,setEditingId]=useState<string|null>(null)
  const [form,setForm]=useState({driver_name:'',phone:'',remarks:''})
  const [selectedDriver,setSelectedDriver]=useState<string>('all')
@@ -113,7 +114,7 @@ export default function DriversPortal(){
   </section>
   <section className="section card">
    <div className="sectionHead"><div><h2>Driver Commission Summary</h2><div className="sub">Summary is based on saved local and outstation delivery commissions. Cancelled deliveries are excluded.</div></div><div className="miniActions"><button className="btn" onClick={printReport}>Print / PDF</button><button className="primary" onClick={exportReport}>Export Excel</button></div></div>
-   <div className="report-filters"><div className="form"><div className="field"><label>From Date</label><input type="date" value={from} onChange={e=>setFrom(e.target.value)}/></div><div className="field"><label>To Date</label><input type="date" value={to} onChange={e=>setTo(e.target.value)}/></div></div></div>
+   <div className="report-filters"><PeriodPicker dates={deliveries.map(d=>d.order_date)} from={from} to={to} onChange={(a,b)=>{setFrom(a);setTo(b)}} allowAll label="Period" id="driver-period"/></div>
    <div className="reportSummary"><div><span className="sub">Total Drivers</span><b>{drivers.filter(d=>d.is_active).length}</b></div><div><span className="sub">Delivery Records</span><b>{filtered.length}</b></div><div><span className="sub">Total Commission</span><b className="redText">{money(totalCommission)}</b></div></div>
    <div className="tableWrap"><table className="table"><thead><tr><th>Driver</th><th>Local Trips</th><th>Outstation Orders</th><th>Boxes</th><th>Outstation Sales</th><th>Commission</th></tr></thead><tbody>{commissionRows.map(x=><tr key={x.id}><td><button className="linkButton" onClick={()=>setSelectedDriver(x.id)}>{x.name}</button></td><td>{x.localTrips}</td><td>{x.outstationOrders}</td><td>{x.boxes}</td><td>{money(x.sales)}</td><td><strong>{money(x.commission)}</strong></td></tr>)}</tbody></table></div>
   </section>
@@ -121,7 +122,7 @@ export default function DriversPortal(){
    <div className="sectionHead"><div><span className="eyebrow">RECONCILIATION</span><h2>Unassigned Delivery Records</h2><div className="sub">Delivery records without a selected driver. These commissions are included in the total but cannot be attributed to an individual driver.</div></div><div className="unassignedKpis"><strong>{unassignedDeliveries.length} records</strong><b>{money(unassignedCommission)}</b></div></div>
    <div className="tableWrap"><table className="table"><thead><tr><th>Date</th><th>Customer</th><th>Type</th><th>Area</th><th>Sales</th><th>Commission</th></tr></thead><tbody>{unassignedDeliveries.map(o=><tr key={o.id}><td>{o.order_date}</td><td>{o.customer?.customer_name||'—'}</td><td>{o.sales_area==='local'?'Local':'Outstation'}</td><td>{o.location}</td><td>{money(o.sales_amount)}</td><td><strong>{money(o.commission)}</strong></td></tr>)}{!unassignedDeliveries.length&&<tr><td colSpan={6}>No unassigned delivery records for this period.</td></tr>}</tbody></table></div>
   </section>
-  <section className="section card"><div className="sectionHead"><div><h2>Commission Details</h2><div className="sub">Filter by driver to review the underlying delivery records.</div></div><select value={selectedDriver} onChange={e=>setSelectedDriver(e.target.value)}><option value="all">All Drivers</option>{drivers.map(d=><option key={d.id} value={d.id}>{d.driver_name}</option>)}</select></div>
+  <section className="section card"><div className="sectionHead"><div><h2>Commission Details</h2><div className="sub">{periodLabel(from,to)} · {detailRows.length} {detailRows.length===1?'record':'records'} · {money(detailRows.reduce((n,o)=>n+Number(o.commission||0),0))} commission</div></div><div className="commissionDetailFilters"><PeriodPicker dates={deliveries.map(d=>d.order_date)} from={from} to={to} onChange={(a,b)=>{setFrom(a);setTo(b)}} allowAll label="Period" id="driver-detail-period"/><label className="field driverPick"><span>Driver</span><select value={selectedDriver} onChange={e=>setSelectedDriver(e.target.value)}><option value="all">All Drivers</option>{drivers.map(d=><option key={d.id} value={d.id}>{d.driver_name}</option>)}</select></label></div></div>
    <div className="tableWrap"><table className="table"><thead><tr><th>Date</th><th>Driver</th><th>Customer</th><th>Type</th><th>Area</th><th>Boxes</th><th>Sales</th><th>Commission</th><th>Status</th></tr></thead><tbody>{detailRows.map(o=><tr key={o.id}><td>{o.order_date}</td><td>{o.driver?.driver_name||'—'}</td><td>{o.customer?.customer_name||'—'}</td><td>{o.sales_area}</td><td>{o.location}</td><td>{o.sales_area==='outstation'?o.delivery_quantity:'—'}</td><td>{money(o.sales_amount)}</td><td><strong>{money(o.commission)}</strong></td><td>{o.status}</td></tr>)}{!detailRows.length&&<tr><td colSpan={9}>No delivery commission records.</td></tr>}</tbody></table></div>
   </section>
  </Shell>

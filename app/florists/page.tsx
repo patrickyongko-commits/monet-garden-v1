@@ -5,6 +5,7 @@ import Link from 'next/link'
 import {useEffect,useMemo,useState} from 'react'
 import {supabase} from '@/lib/supabase'
 import Shell from '@/components/Shell'
+import {withLetterhead} from '@/lib/letterhead'
 import BannerMedia from '@/components/BannerMedia'
 
 type CommissionTypeSummary={item:string;orders:number;quantity:number;sales:number;commission:number;rate:number}
@@ -97,6 +98,19 @@ export default function Florists(){
     return Array.from(map.values()).map(f=>{const items=Array.from(f.items.entries()).map(([item,x])=>({item,...x})).sort((a,b)=>b.commission-a.commission);return {florist:f.florist,items,orders:items.reduce((n,x)=>n+x.orders,0),sales:items.reduce((n,x)=>n+x.sales,0),commission:items.reduce((n,x)=>n+x.commission,0)}}).sort((a,b)=>b.commission-a.commission)
   },[commissionRows,commissionMonth,rates])
 
+  const [payoutFlorist,setPayoutFlorist]=useState('all')
+  const payoutFloristNames=useMemo(()=>Array.from(new Set([...rows.map((r:any)=>r.name).filter(Boolean),...floristBreakdown.map(f=>f.florist)])).sort(),[rows,floristBreakdown])
+  const payoutShown=floristBreakdown.filter(f=>payoutFlorist==='all'||f.florist===payoutFlorist)
+  function printPayout(){
+    const esc=(v:any)=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c] as string))
+    const total=payoutShown.reduce((n,f)=>n+f.commission,0)
+    const blocks=payoutShown.map(f=>`<h2>${esc(f.florist)} <span>${f.orders} orders · Sales RM ${amount2(f.sales)} · Commission RM ${amount2(f.commission)}</span></h2><table><thead><tr><th>Product</th><th>Orders</th><th>Qty</th><th>Sales (RM)</th><th>Rate</th><th>Commission (RM)</th></tr></thead><tbody>${f.items.map(x=>`<tr><td>${esc(x.item)}</td><td>${x.orders}</td><td>${x.quantity}</td><td>${amount2(x.sales)}</td><td>${x.sales>0?(x.commission/x.sales*100).toFixed(1):'0.0'}%</td><td>${amount2(x.commission)}</td></tr>`).join('')}</tbody></table>`).join('')
+    const title=`Florist Commission · ${payoutFlorist==='all'?'All Florists':payoutFlorist} · ${commissionMonthLabel}`
+    const w=window.open('','_blank','width=1000,height=760');if(!w)return
+    w.document.write(withLetterhead(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Arial,sans-serif;color:#222;padding:24px}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 8px}h2 span{font-weight:normal;color:#666;font-size:12px;margin-left:8px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:7px 9px;text-align:left;font-size:12px}th{background:#f6f0f1}.total{margin-top:20px;text-align:right;font-size:16px;font-weight:bold}.sign{display:flex;gap:40px;margin-top:48px}.sign div{flex:1;border-top:1px solid #999;padding-top:6px;font-size:12px;color:#555}</style></head><body><h1>${esc(title)}</h1><p style="color:#666;font-size:12px;margin:0">Commission from each order's saved rate. Cancelled orders excluded.</p>${blocks}<div class="total">Total Commission Payable: RM ${amount2(total)}</div><div class="sign"><div>Prepared by</div><div>Received by (Florist)</div></div></body></html>`,title))
+    w.document.close();w.focus();setTimeout(()=>w.print(),400)
+  }
+
   async function add(){
     setMsg('')
     const value=name.trim()
@@ -167,12 +181,14 @@ export default function Florists(){
       <div className="tableWrap"><table className="table"><thead><tr><th>Product / Order Type</th><th>Orders</th><th>Quantity</th><th>Sales (RM)</th><th>Effective Rate</th><th>Commission (RM)</th></tr></thead><tbody>{commissionByType.map(x=><tr key={x.item}><td><strong>{x.item}</strong></td><td>{x.orders}</td><td>{x.quantity}</td><td>{amount2(x.sales)}</td><td>{x.rate.toFixed(2)}%</td><td><strong className="redText">RM {amount2(x.commission)}</strong></td></tr>)}{!commissionByType.length&&<tr><td colSpan={6}><div className="emptyState">No commission-eligible florist orders for {commissionMonthLabel}.</div></td></tr>}</tbody></table></div>
     </section>
     <section className="card section floristCommissionByFlorist">
-      <div className="sectionHead"><div><span className="eyebrow">PAYOUT BY FLORIST</span><h2>Commission per Florist · {commissionMonthLabel}</h2><div className="sub">Each florist's orders for the month, split by product, using each order's saved commission. Change the month in the section above.</div></div></div>
-      {floristBreakdown.map(f=><div className="floristPayout" key={f.florist}>
+      <div className="sectionHead"><div><span className="eyebrow">PAYOUT BY FLORIST</span><h2>Commission per Florist · {commissionMonthLabel}</h2><div className="sub">Orders for the month split by product, using each order's saved commission.</div></div>
+        <div className="payoutFilters"><label className="field"><span>Month</span><select value={commissionMonth} onChange={e=>setCommissionMonth(e.target.value)}>{commissionMonthOptions.map(m=><option key={m} value={m}>{new Date(m+'-01T00:00:00').toLocaleDateString('en-MY',{month:'long',year:'numeric'})}</option>)}</select></label><label className="field"><span>Florist</span><select value={payoutFlorist} onChange={e=>setPayoutFlorist(e.target.value)}><option value="all">All Florists</option>{payoutFloristNames.map(n=><option key={n} value={n}>{n}</option>)}</select></label><button className="btn" onClick={printPayout} disabled={!payoutShown.length}>Print / PDF</button></div></div>
+      <div className="payoutSummary"><div><span>{payoutFlorist==='all'?'Florists':'Florist'}</span><b>{payoutFlorist==='all'?payoutShown.length:payoutFlorist}</b></div><div><span>Orders</span><b>{payoutShown.reduce((n,f)=>n+f.orders,0)}</b></div><div><span>Sales</span><b>RM {amount2(payoutShown.reduce((n,f)=>n+f.sales,0))}</b></div><div className="isTotal"><span>Commission Payable</span><b>RM {amount2(payoutShown.reduce((n,f)=>n+f.commission,0))}</b></div></div>
+      {payoutShown.map(f=><div className="floristPayout" key={f.florist}>
         <div className="floristPayoutHead"><strong>{f.florist}</strong><span>{f.orders} {f.orders===1?'order':'orders'} · Sales RM {amount2(f.sales)}</span><b>RM {amount2(f.commission)}</b></div>
         <div className="tableWrap"><table className="table"><thead><tr><th>Product</th><th>Orders</th><th>Quantity</th><th>Sales (RM)</th><th>Rate</th><th>Commission (RM)</th></tr></thead><tbody>{f.items.map(x=><tr key={x.item}><td>{x.item}</td><td>{x.orders}</td><td>{x.quantity}</td><td>{amount2(x.sales)}</td><td>{x.sales>0?(x.commission/x.sales*100).toFixed(1):'0.0'}%</td><td><strong>RM {amount2(x.commission)}</strong></td></tr>)}</tbody></table></div>
       </div>)}
-      {!floristBreakdown.length&&<div className="emptyState">No florist orders for {commissionMonthLabel}.</div>}
+      {!payoutShown.length&&<div className="emptyState">No orders for {payoutFlorist==='all'?'any florist':payoutFlorist} in {commissionMonthLabel}.</div>}
     </section>
     {isAdmin&&<section className="card section applyRatesCard">
       <div className="sectionHead"><div><span className="eyebrow">RECALCULATE</span><h2>Apply Current Rates to Orders</h2><div className="sub">Use this after setting the rates above, so orders already entered from a chosen date get commission by product type. Orders before the date are not touched.</div></div></div>
