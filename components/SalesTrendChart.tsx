@@ -105,14 +105,14 @@ export default function SalesTrendChart({ rows, currentMonth, dayOfMonth, daysIn
     <div className="trend2Kpis">
       <div><span>Sales in View</span><b>{kpiRM(ytd)}</b><small>Florist + outstation</small></div>
       <div><span>Best Month</span><b>{best ? kpiRM(best.total) : '—'}</b><small>{best ? monthName(best.month, 'long') : 'No sales yet'}</small></div>
-      {lastIsCurrent && <div><span>{monthName(currentMonth, 'long').split(' ')[0]} so far</span><b>{kpiRM(data[data.length - 1].total)}</b><small>1–{dayOfMonth} {monthName(currentMonth)}</small></div>}
-      {pace !== null && <div><span>Month-end pace</span><b>≈ {kpiRM(Math.round(pace / 100) * 100)}</b><small>Estimate if the daily rate holds</small></div>}
+      {lastIsCurrent && <div><span>{monthName(currentMonth, 'long').split(' ')[0]} So Far</span><b>{kpiRM(data[data.length - 1].total)}</b><small>1–{dayOfMonth} {monthName(currentMonth)}</small></div>}
+      {pace !== null && <div><span>Month-End Pace</span><b>≈ {kpiRM(Math.round(pace / 100) * 100)}</b><small>Estimate if the daily rate holds</small></div>}
     </div>
 
     <div className="trend2Bar">
       <div className="trend2Legend">
         {series.map(s => <span key={s.key}><i className={`sw ${s.cls}`} />{s.label}</span>)}
-        {view === 'total' && pace !== null && <span><i className="sw pace" />Month-end pace (estimate)</span>}
+        {view === 'total' && pace !== null && <span><i className="sw pace" />Month-End Pace (Estimate)</span>}
       </div>
       <div className="segmented" role="group" aria-label="Chart view">
         <button type="button" className={view === 'channel' ? 'on' : ''} aria-pressed={view === 'channel'} onClick={() => setView('channel')}>By Channel</button>

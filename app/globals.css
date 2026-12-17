@@ -2057,3 +2057,7 @@ select.timeSelect{width:100%;min-height:44px}
 .upcomingInfo .upcomingAddress{color:#2a1b1e;font-size:var(--fs-sm)}
 .upcomingActions{display:flex;gap:8px}
 @media(max-width:760px){.upcomingDelivery{grid-template-columns:1fr;gap:10px}.upcomingWhen{grid-auto-flow:column;justify-content:start;gap:10px;align-items:baseline}.upcomingActions>*{flex:1}}
+
+/* Dashboard hero: stack before the two stat figures get too narrow (small laptops, tablets in landscape) */
+@media(max-width:1180px){.performanceHero{grid-template-columns:1fr!important}.performanceHeroStats{padding:0 20px 18px}.performanceHeroStats>div:first-child{border-left:0}}
+.performanceHeroStats strong{white-space:nowrap}
