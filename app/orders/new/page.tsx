@@ -71,7 +71,7 @@ function Page(){
   if(!customer){const {data,error}=await db.from('wholesale_customers').insert({customer_name:f.customer_name.trim(),phone:f.customer_phone.trim()||null,sales_area:'local'}).select('*').single();if(error)return fail(error.message);customer=data}
   const {data:existing}=await db.from('wholesale_orders').select('id').eq('customer_id',customer.id).eq('order_date',f.collection_date).eq('sales_area','local').is('deleted_at',null).limit(1)
   if(existing&&existing.length)return ''
-  const {error}=await db.from('wholesale_orders').insert({order_date:f.collection_date,customer_id:customer.id,driver_id:dl.driver_id||null,location,sales_area:'local',delivery_type:'local',delivery_quantity:1,delivery_fee:Math.max(0,Number(dl.fee===''?localFee:dl.fee)||0),items:deliveryItemFor(f.order_type,f.other_item_type),sales_amount:0,commission:localCommission,status:'delivered'})
+  const {error}=await db.from('wholesale_orders').insert({order_date:f.collection_date,customer_id:customer.id,driver_id:dl.driver_id||null,location,sales_area:'local',delivery_type:'local',delivery_quantity:1,delivery_fee:Math.max(0,Number(dl.fee===''?localFee:dl.fee)||0),items:deliveryItemFor(f.order_type,f.other_item_type),sales_amount:0,commission:localCommission,status:'scheduled'})
   return error?fail(error.message):''
  }
  function chooseFulfilment(v:string){update('fulfilment',v);if(v==='delivery'&&origFulfilment!=='delivery')setShowDeliveryModal(true)}

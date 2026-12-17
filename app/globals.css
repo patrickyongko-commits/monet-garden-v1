@@ -2035,3 +2035,25 @@ select.timeSelect{width:100%;min-height:44px}
 .deliveryLinkModal .modalActions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
 @media(max-width:700px){.deliveryLinkSummary{flex-direction:column;align-items:stretch}.deliveryLinkSummary .btn{width:100%}}
 @media print{.deliveryLinkModal,.modalBackdrop{display:none!important}}
+
+/* ===== Scheduled deliveries ===== */
+.deliveryStatus{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:var(--fs-2xs);font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.deliveryStatus.is-scheduled{background:#fff4e0;color:#8a5a00}
+.deliveryStatus.is-delivered{background:#e8f4ec;color:#2f6b45}
+.deliveryStatus.is-cancelled{background:#f2eeee;color:#7b6f6f}
+.rowActions{display:flex;gap:6px;flex-wrap:nowrap}
+.upcomingDeliveries{margin-bottom:18px}
+.upcomingDeliveryList{display:grid;gap:10px}
+.upcomingDelivery{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 16px;border:1px solid #eee2e3;border-radius:14px;background:#fff}
+.upcomingDelivery.is-today{border-color:#d9b3ba;background:#fcf5f6}
+.upcomingDelivery.is-overdue{border-color:#f0c9a8;background:#fff8f1}
+.upcomingWhen{display:grid;gap:3px}
+.upcomingWhen b{font-size:var(--fs-md);color:#761f2d}
+.upcomingWhen span{font-size:var(--fs-xs);color:#7b6f6f}
+.upcomingDelivery.is-overdue .upcomingWhen span{color:#a3520c;font-weight:700}
+.upcomingInfo{display:grid;gap:3px;min-width:0}
+.upcomingInfo strong{font-size:var(--fs-md);color:#2a1b1e}
+.upcomingInfo span{font-size:var(--fs-xs);color:#6f6464;overflow-wrap:anywhere}
+.upcomingInfo .upcomingAddress{color:#2a1b1e;font-size:var(--fs-sm)}
+.upcomingActions{display:flex;gap:8px}
+@media(max-width:760px){.upcomingDelivery{grid-template-columns:1fr;gap:10px}.upcomingWhen{grid-auto-flow:column;justify-content:start;gap:10px;align-items:baseline}.upcomingActions>*{flex:1}}
