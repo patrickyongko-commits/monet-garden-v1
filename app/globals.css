@@ -1993,3 +1993,23 @@ select.timeSelect{width:100%;min-height:44px}
 @media(max-width:700px){.main .top.pageBanner{min-height:0!important;gap:18px!important}
   .main .top.pageBanner>.bannerActions>*{flex:1 1 auto!important}
   .main .top.pageBanner>.bannerActions>.bannerAside{margin-left:0!important;flex-basis:100%!important}}
+
+/* ===== Report pages: shared reporting-period card ===== */
+.reportRangeCard{display:grid;gap:16px;margin-bottom:18px!important;padding:20px 22px!important}
+.reportRangeHead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reportRangeHead h2{margin:0 0 4px!important;font-size:var(--fs-lg)!important}
+.reportRangeHead .segmented button[disabled]{opacity:.45;cursor:default}
+.reportRangeHead .segmented button.on[disabled]{opacity:1}
+.reportRangeFields{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:12px;align-items:end}
+.reportRangeFields .field{display:grid;gap:6px;margin:0!important}
+.reportRangeFields .field>span{font-size:var(--fs-2xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mg-color-text-secondary,#7b6f6f)}
+.reportRangeFields input,.reportRangeFields select{width:100%;height:40px}
+.reportRangeSummary{display:flex;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line,#eee4e4);padding-top:16px}
+.reportRangeSummary>div{flex:1 1 160px;display:grid;gap:4px;padding:12px 14px;border-radius:12px;background:#faf6f4}
+.reportRangeSummary span{font-size:var(--fs-2xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7b6f6f}
+.reportRangeSummary b{font-size:var(--fs-xl);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#2a1b1e}
+.reportRangeSummary b.redText{color:#761f2d}
+@media(max-width:700px){.reportRangeFields{grid-template-columns:1fr 1fr}.reportRangeFields .field:nth-child(3){grid-column:1/-1}
+  .reportRangeHead .segmented{width:100%}.reportRangeHead .segmented button{flex:1;white-space:nowrap;padding:7px 6px!important}
+  .reportRangeSummary>div{flex-basis:calc(50% - 6px)}}
+@media print{.reportRangeCard{display:none!important}}
