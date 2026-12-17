@@ -2233,3 +2233,6 @@ select.timeSelect{width:100%;min-height:44px}
   .dInfo-strip .dInfoHoliday,.dInfo-strip .dInfoWeatherText{gap:3px}
   .dInfo-strip .dInfoWeather{gap:12px}
 }
+/* Weather icon on its own row above "Kuching Weather" */
+.dInfoWeather{display:block!important}
+.dInfoWeatherText .dInfoIcon{display:block;line-height:0;margin:0 0 6px!important}

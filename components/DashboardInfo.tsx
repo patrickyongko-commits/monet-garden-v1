@@ -68,8 +68,7 @@ export default function DashboardInfo({ variant }: { variant: 'overlay' | 'strip
     ? <div className="dInfoHoliday isToday"><em>Public Holiday Today</em><b>{h.today}</b></div>
     : h.next ? <div className="dInfoHoliday"><em>Next Public Holiday · Sarawak</em><b>{h.next.name}</b><i>{h.next.date} · {h.next.days === 1 ? 'tomorrow' : `in ${h.next.days} days`}</i></div> : null
   const weatherBlock = weather && <div className="dInfoWeather">
-    <span className="dInfoIcon"><Icon kind={kind} size={variant === 'overlay' ? 30 : 26} /></span>
-    <div className="dInfoWeatherText"><em>Kuching Weather</em><b>{weather.temp}° · {label}</b><i>Today {weather.min}–{weather.max}° · Rain {weather.rain}%</i><i>Tomorrow {tLabel} · Rain {weather.tomorrow.rain}%</i></div>
+    <div className="dInfoWeatherText"><span className="dInfoIcon"><Icon kind={kind} size={variant === 'overlay' ? 34 : 30} /></span><em>Kuching Weather</em><b>{weather.temp}° · {label}</b><i>Today {weather.min}–{weather.max}° · Rain {weather.rain}%</i><i>Tomorrow {tLabel} · Rain {weather.tomorrow.rain}%</i></div>
   </div>
 
   return <div className={`dInfo dInfo-${variant}`}>{holiday}{weatherBlock}</div>
