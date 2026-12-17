@@ -52,34 +52,34 @@ export default function ResetPassword() {
           <Image src="/logo.png" alt="MONET GARDEN logo" width={54} height={54} priority/>
           <div className="loginLogoText"><strong>MONET GARDEN SDN BHD</strong><span>WHOLESALE &amp; RETAIL TRADE OF FLOWERS</span></div>
         </div>
-        <div className="loginEyebrow">Password help</div>
+        <div className="loginEyebrow">Password Help</div>
         {done ? <>
           <h2 className="loginTitle">Password<br/>updated.</h2>
           <p className="loginSubtitle">You can now use your new password to sign in.</p>
-          <a className="loginSubmit loginSubmitLink" href="/">Go to dashboard</a>
+          <a className="loginSubmit loginSubmitLink" href="/">Go to Dashboard</a>
         </> : checking ? <>
           <h2 className="loginTitle">Checking your<br/>reset link…</h2>
         </> : !ready ? <>
           <h2 className="loginTitle">This link has<br/>expired.</h2>
           <p className="loginSubtitle">Reset links can only be used once and expire after a short time. Request a new one from the sign-in page.</p>
-          <a className="loginSubmit loginSubmitLink" href="/">Back to sign in</a>
+          <a className="loginSubmit loginSubmitLink" href="/">Back to Sign In</a>
         </> : <>
           <h2 className="loginTitle">Choose a new<br/>password.</h2>
           <p className="loginSubtitle">Use at least 8 characters. You will stay signed in after saving.</p>
           {msg && <div className="loginError" role="alert">{msg}</div>}
           <form className="loginForm" onSubmit={save}>
             <div className="loginField">
-              <label htmlFor="new-password">New password</label>
+              <label htmlFor="new-password">New Password</label>
               <div className="passwordInputWrap">
                 <input id="new-password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} required minLength={8}/>
-                <button type="button" className="showPasswordButton" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? 'Hide' : 'Show'}</button>
+                <button type="button" className="showPasswordButton" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? 'Hide Password' : 'Show Password'}>{showPassword ? 'Hide' : 'Show'}</button>
               </div>
             </div>
             <div className="loginField">
-              <label htmlFor="confirm-password">Confirm new password</label>
+              <label htmlFor="confirm-password">Confirm New Password</label>
               <input id="confirm-password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" value={confirm} onChange={e => setConfirm(e.target.value)} required minLength={8}/>
             </div>
-            <button type="submit" className="loginSubmit" disabled={busy}>{busy ? 'Saving…' : 'Save new password'}</button>
+            <button type="submit" className="loginSubmit" disabled={busy}>{busy ? 'Saving…' : 'Save New Password'}</button>
           </form>
         </>}
       </div>

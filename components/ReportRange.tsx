@@ -10,7 +10,7 @@ const bounds = (offset: number) => {
 // One reporting-period control for every report page:
 // quick periods as a segmented control, then From / To and any extra filters.
 export default function ReportRange({
-  from, to, setFrom, setTo, allowAll = false, title = 'Reporting period', sub, children, summary,
+  from, to, setFrom, setTo, allowAll = false, title = 'Reporting Period', sub, children, summary,
 }: {
   from: string; to: string; setFrom: (v: string) => void; setTo: (v: string) => void
   allowAll?: boolean; title?: string; sub?: string; children?: ReactNode; summary?: ReactNode
@@ -24,10 +24,10 @@ export default function ReportRange({
       : !from && !to ? 'all'
       : 'custom'
   const options: [string, string, () => void][] = [
-    ['this', 'This month', () => { setFrom(thisFirst); setTo(today) }],
-    ['last', 'Last month', () => { setFrom(lastFirst); setTo(lastLast) }],
+    ['this', 'This Month', () => { setFrom(thisFirst); setTo(today) }],
+    ['last', 'Last Month', () => { setFrom(lastFirst); setTo(lastLast) }],
   ]
-  if (allowAll) options.push(['all', 'All dates', () => { setFrom(''); setTo('') }])
+  if (allowAll) options.push(['all', 'All Dates', () => { setFrom(''); setTo('') }])
 
   return (
     <section className="card reportRangeCard">

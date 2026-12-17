@@ -70,8 +70,8 @@ export default function SalesTrendChart({ rows, currentMonth, dayOfMonth, daysIn
   const base = y(0)
 
   const series = view === 'channel'
-    ? [{ key: 'florist' as const, label: 'Florist sales', cls: 'wine', area: true }, { key: 'delivery' as const, label: 'Outstation sales', cls: 'gold', area: false }]
-    : [{ key: 'total' as const, label: 'Total sales', cls: 'wine', area: true }]
+    ? [{ key: 'florist' as const, label: 'Florist Sales', cls: 'wine', area: true }, { key: 'delivery' as const, label: 'Outstation Sales', cls: 'gold', area: false }]
+    : [{ key: 'total' as const, label: 'Total Sales', cls: 'wine', area: true }]
 
   function pathsFor(key: 'florist' | 'delivery' | 'total') {
     const pts = data.map((d, i) => [x(i), y(d[key])] as [number, number])
@@ -103,8 +103,8 @@ export default function SalesTrendChart({ rows, currentMonth, dayOfMonth, daysIn
 
   return <div className="trend2">
     <div className="trend2Kpis">
-      <div><span>Sales in view</span><b>{kpiRM(ytd)}</b><small>Florist + outstation</small></div>
-      <div><span>Best month</span><b>{best ? kpiRM(best.total) : '—'}</b><small>{best ? monthName(best.month, 'long') : 'No sales yet'}</small></div>
+      <div><span>Sales in View</span><b>{kpiRM(ytd)}</b><small>Florist + outstation</small></div>
+      <div><span>Best Month</span><b>{best ? kpiRM(best.total) : '—'}</b><small>{best ? monthName(best.month, 'long') : 'No sales yet'}</small></div>
       {lastIsCurrent && <div><span>{monthName(currentMonth, 'long').split(' ')[0]} so far</span><b>{kpiRM(data[data.length - 1].total)}</b><small>1–{dayOfMonth} {monthName(currentMonth)}</small></div>}
       {pace !== null && <div><span>Month-end pace</span><b>≈ {kpiRM(Math.round(pace / 100) * 100)}</b><small>Estimate if the daily rate holds</small></div>}
     </div>
@@ -115,7 +115,7 @@ export default function SalesTrendChart({ rows, currentMonth, dayOfMonth, daysIn
         {view === 'total' && pace !== null && <span><i className="sw pace" />Month-end pace (estimate)</span>}
       </div>
       <div className="segmented" role="group" aria-label="Chart view">
-        <button type="button" className={view === 'channel' ? 'on' : ''} aria-pressed={view === 'channel'} onClick={() => setView('channel')}>By channel</button>
+        <button type="button" className={view === 'channel' ? 'on' : ''} aria-pressed={view === 'channel'} onClick={() => setView('channel')}>By Channel</button>
         <button type="button" className={view === 'total' ? 'on' : ''} aria-pressed={view === 'total'} onClick={() => setView('total')}>Total</button>
       </div>
     </div>

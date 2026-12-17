@@ -46,12 +46,12 @@ export default function AdminPage(){
   {message&&<div className="msg">{message}</div>}
   <section className="adminUploadPanel settingsPasswordCard"><div className="settingsVideoHeader"><div><h2>Change Password</h2><p className="sub">For the account you are signed in with. You stay signed in after changing it.</p></div><span className="settingsVideoTag">ACCOUNT</span></div>
    <form className="settingsPasswordForm" onSubmit={changePassword}>
-    <div className="field"><label htmlFor="pw-current">Current password</label><input id="pw-current" type={showPw?'text':'password'} autoComplete="current-password" value={pw.current} onChange={e=>setPw({...pw,current:e.target.value})} required/></div>
-    <div className="field"><label htmlFor="pw-new">New password</label><input id="pw-new" type={showPw?'text':'password'} autoComplete="new-password" minLength={8} value={pw.next} onChange={e=>setPw({...pw,next:e.target.value})} required/><small className="sub">At least 8 characters. Avoid using your email or the company name.</small></div>
-    <div className="field"><label htmlFor="pw-confirm">Confirm new password</label><input id="pw-confirm" type={showPw?'text':'password'} autoComplete="new-password" minLength={8} value={pw.confirm} onChange={e=>setPw({...pw,confirm:e.target.value})} required/></div>
+    <div className="field"><label htmlFor="pw-current">Current Password</label><input id="pw-current" type={showPw?'text':'password'} autoComplete="current-password" value={pw.current} onChange={e=>setPw({...pw,current:e.target.value})} required/></div>
+    <div className="field"><label htmlFor="pw-new">New Password</label><input id="pw-new" type={showPw?'text':'password'} autoComplete="new-password" minLength={8} value={pw.next} onChange={e=>setPw({...pw,next:e.target.value})} required/><small className="sub">At least 8 characters. Avoid using your email or the company name.</small></div>
+    <div className="field"><label htmlFor="pw-confirm">Confirm New Password</label><input id="pw-confirm" type={showPw?'text':'password'} autoComplete="new-password" minLength={8} value={pw.confirm} onChange={e=>setPw({...pw,confirm:e.target.value})} required/></div>
     <label className="settingsShowPw"><input type="checkbox" checked={showPw} onChange={e=>setShowPw(e.target.checked)}/> Show passwords</label>
     {pwMsg&&<div className={pwMsg.ok?'loginNotice':'loginError'} role={pwMsg.ok?'status':'alert'}>{pwMsg.text}</div>}
-    <button type="submit" className="primary" disabled={pwBusy}>{pwBusy?'Saving…':'Change password'}</button>
+    <button type="submit" className="primary" disabled={pwBusy}>{pwBusy?'Saving…':'Change Password'}</button>
    </form>
   </section>
   <div className="settingsVideoGrid">

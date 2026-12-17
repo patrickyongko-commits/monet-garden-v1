@@ -27,7 +27,7 @@ export default function Shell({children,active}:{children:ReactNode,active:strin
    <Image src="/logo.png" alt="MONET GARDEN" width={110} height={110} className="logo"/>
    <div className="portalBrand"><span>MONET GARDEN</span><small>SALES MANAGEMENT</small></div>
    <nav className="nav" id="portal-nav">{navGroups.filter(group=>group.label!=='Administration'||isAdmin).map(group=><section className="navGroup" key={group.label}><div className="navGroupLabel">{group.label}</div>{group.items.map(item=><Link key={item.href} className={active===item.name?'active':''} aria-current={active===item.name?'page':undefined} href={item.href} onClick={()=>setMenuOpen(false)}>{item.name}</Link>)}</section>)}</nav>
-   <button className="signOutBtn" onClick={()=>supabase.auth.signOut()}>Sign out</button>
+   <button className="signOutBtn" onClick={()=>supabase.auth.signOut()}>Sign Out</button>
   </aside>
   <main className="main">{children}</main>
  </div>
