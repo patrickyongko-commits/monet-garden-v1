@@ -2377,21 +2377,21 @@ body,.app,.main{background-color:var(--mg-ivory)!important}
 @keyframes mgRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes mgFade{from{opacity:0}to{opacity:1}}
 @keyframes mgLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.main.mgEnter>*{animation:mgRise .55s cubic-bezier(.2,.7,.2,1) both}
-.main.mgEnter>*:nth-child(2){animation-delay:.06s}.main.mgEnter>*:nth-child(3){animation-delay:.12s}.main.mgEnter>*:nth-child(4){animation-delay:.18s}.main.mgEnter>*:nth-child(n+5){animation-delay:.22s}
-.main .top.pageBanner .eyebrow,.main .top.pageBanner .title,.main .top.pageBanner .sub{animation:mgRise .7s cubic-bezier(.2,.7,.2,1) both}
-.main .top.pageBanner .title{animation-delay:.08s}.main .top.pageBanner .sub{animation-delay:.16s}
-.main .top.pageBanner .eyebrow::before{transform-origin:left;animation:mgLine .8s .2s cubic-bezier(.2,.7,.2,1) both}
-.brandVideoOverlay h1,.brandVideoOverlay p,.brandVideoOverlayKicker{animation:mgRise .8s cubic-bezier(.2,.7,.2,1) both}
-.brandVideoOverlay h1{animation-delay:.1s}.brandVideoOverlay p{animation-delay:.22s}
+.main.mgEnter>*{animation:mgRise .3s cubic-bezier(.16,1,.3,1) both}
+.main.mgEnter>*:nth-child(2){animation-delay:.05s}.main.mgEnter>*:nth-child(3){animation-delay:.1s}.main.mgEnter>*:nth-child(n+4){animation-delay:.15s}
+.main .top.pageBanner .eyebrow,.main .top.pageBanner .title,.main .top.pageBanner .sub{animation:mgRise .3s cubic-bezier(.16,1,.3,1) both}
+.main .top.pageBanner .title{animation-delay:.05s}.main .top.pageBanner .sub{animation-delay:.1s}
+.main .top.pageBanner .eyebrow::before{transform-origin:left;animation:mgLine .3s .1s cubic-bezier(.16,1,.3,1) both}
+.brandVideoOverlay h1,.brandVideoOverlay p,.brandVideoOverlayKicker{animation:mgRise .3s cubic-bezier(.16,1,.3,1) both}
+.brandVideoOverlay h1{animation-delay:.05s}.brandVideoOverlay p{animation-delay:.1s}
 /* Sidebar: items slide a touch on hover, gold marker eases in, title fades in */
-.side .portalBrand span{animation:mgFade .9s ease both}
-.side .portalBrand small::before,.side .portalBrand small::after{animation:mgLine .9s .15s cubic-bezier(.2,.7,.2,1) both}
-.side .nav a{transition:background-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease!important}
+.side .portalBrand span{animation:mgFade .3s cubic-bezier(.16,1,.3,1) both}
+.side .portalBrand small::before,.side .portalBrand small::after{animation:mgLine .3s .1s cubic-bezier(.16,1,.3,1) both}
+.side .nav a{transition:background-color .15s ease,color .15s ease,transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s ease!important}
 .side .nav a:not(.active):hover{transform:translateX(3px)}
-.side .nav a.active::after{animation:mgFade .4s .1s ease both}
-.main .card{transition:box-shadow .25s ease,transform .25s ease}
-.main button.primary,.main .btn{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease!important}
+.side .nav a.active::after{animation:mgFade .2s .1s cubic-bezier(.16,1,.3,1) both}
+.main .card{transition:box-shadow .2s ease,transform .2s cubic-bezier(.16,1,.3,1)}
+.main button.primary,.main .btn{transition:transform .15s cubic-bezier(.16,1,.3,1),box-shadow .15s ease,background-color .15s ease!important}
 .main button.primary:hover,.main .btn:hover{transform:translateY(-1px)}
 .main button.primary:active,.main .btn:active{transform:none}
 @media(prefers-reduced-motion:reduce){
@@ -2416,3 +2416,10 @@ body,.app,.main{background-color:var(--mg-ivory)!important}
   .main .orderCardStatus{flex:1 1 100%;min-width:0}
   .main .orderCardStatus select{width:100%!important;max-width:100%!important}
 }
+
+/* Count-up figures: final text reserves the width, live text sits on top (no layout shift) */
+.countUp{position:relative;display:inline-grid;font-variant-numeric:tabular-nums}
+.countUp>span{grid-area:1/1}
+.countUpGhost{visibility:hidden}
+.main .countUp,.main .countUp>span{font:inherit!important;letter-spacing:inherit!important;text-transform:none!important;color:inherit!important;margin:0!important;padding:0!important;opacity:1!important;line-height:inherit!important}
+.main .countUp>.countUpGhost{visibility:hidden!important}

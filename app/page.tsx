@@ -4,6 +4,7 @@ import React from 'react'
 import Link from 'next/link'
 import Shell from '@/components/Shell'
 import DashboardInfo from '@/components/DashboardInfo'
+import CountUp from '@/components/CountUp'
 import SalesTrendChart from '@/components/SalesTrendChart'
 import {FlowerIcon,PinIcon,TruckIcon,SumIcon} from '@/components/Icons'
 import {useEffect,useMemo,useRef,useState} from 'react'
@@ -109,18 +110,18 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
   <div className="performanceHero">
    <div className="performanceHeroMain">
     <span>TOTAL SALES AMOUNT</span>
-    <strong>{rm(currentMonthCombined)}</strong>
+    <strong><CountUp value={currentMonthCombined} format={rm}/></strong>
     <small>Florist sales + outstation sales · local delivery is not counted as sales</small>
    </div>
    <div className="performanceHeroStats">
     <div>
      <span>DELIVERED / COLLECTED</span>
-     <strong>{rm(deliveredCollectedAmount)}</strong>
+     <strong><CountUp value={deliveredCollectedAmount} format={rm}/></strong>
      <small>Florist Orders Completed</small>
     </div>
     <div>
      <span>AWAITING COMPLETION</span>
-     <strong>{pendingOrders} {pendingOrders===1?'order':'orders'}</strong>
+     <strong><CountUp value={pendingOrders} format={v=>`${Math.round(v)} ${pendingOrders===1?'order':'orders'}`}/></strong>
      <small>{rm(confirmedAmount)} in confirmed orders</small>
     </div>
    </div>
@@ -128,12 +129,12 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
   <div className="performanceKpiGrid">
    <div className="performanceKpi">
     <div className="performanceKpiTop"><span className="performanceKpiIcon florist"><FlowerIcon/></span><small>FLORIST SALES</small></div>
-    <strong>{rm(floristSales)}</strong>
+    <strong><CountUp value={floristSales} format={rm}/></strong>
     <span>{monthOrders.length} {monthOrders.length===1?'order':'orders'} this month</span>
    </div>
    <div className="performanceKpi">
     <div className="performanceKpiTop"><span className="performanceKpiIcon outstation"><TruckIcon/></span><small>OUTSTATION SALES</small></div>
-    <strong>{rm(monthOutSales)}</strong>
+    <strong><CountUp value={monthOutSales} format={rm}/></strong>
     <span>{outstationDelivery.length} records · {outstationBoxes} boxes</span>
    </div>
   </div>
