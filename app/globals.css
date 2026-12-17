@@ -2168,11 +2168,6 @@ select.timeSelect{width:100%;min-height:44px}
 .brandVideoHero .dashboardVideoClock span{font-size:var(--fs-md)!important;font-weight:600!important;letter-spacing:.01em!important;color:#fff!important}
 .brandVideoHero .dashboardVideoClock strong{font-size:clamp(44px,4.4vw,64px)!important;line-height:1!important;font-weight:700!important;letter-spacing:.01em!important}
 .brandVideoHero .dashboardVideoClock small{font-size:var(--fs-xs)!important;letter-spacing:.14em!important;color:rgba(255,255,255,.85)!important}
-.dashboardHoliday{display:grid;gap:2px;justify-items:end;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.35)}
-.dashboardHoliday em{font-style:normal;font-size:var(--fs-2xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82)}
-.dashboardHoliday b{font-size:var(--fs-lg);font-weight:700;color:#fff}
-.dashboardHoliday i{font-style:normal;font-size:var(--fs-sm);color:rgba(255,255,255,.88)}
-.dashboardHoliday.isToday b{font-size:var(--fs-xl)}
 @media(max-width:1000px){.brandVideoHero .dashboardVideoClock strong{font-size:40px!important}}
 
 /* ===== Login panel · style B (editorial, top-aligned) ===== */
@@ -2208,3 +2203,33 @@ select.timeSelect{width:100%;min-height:44px}
 .loginPanel.lpB .lpLink{padding:12px 0!important;min-height:0!important;height:auto!important}
 .loginPanel.lpB .lpShow{padding:0 4px 0 12px!important;min-height:44px!important}
 @media(max-width:700px){.loginPanel.lpB .lpTitle{font-size:42px!important}}
+
+/* ===== Dashboard info: Sarawak holiday + Kuching weather ===== */
+.dInfo-overlay{display:grid;gap:12px;justify-items:end;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.35)}
+.dInfo em{font-style:normal;font-size:var(--fs-2xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.dInfo i{font-style:normal;font-size:var(--fs-sm)}
+.dInfoHoliday,.dInfoWeatherText{display:grid;gap:2px}
+.dInfo-overlay .dInfoHoliday,.dInfo-overlay .dInfoWeatherText{justify-items:end}
+.dInfo-overlay em{color:rgba(255,255,255,.82)}.dInfo-overlay b{font-size:var(--fs-lg);font-weight:700;color:#fff}.dInfo-overlay i{color:rgba(255,255,255,.88)}
+.dInfo-overlay .dInfoHoliday.isToday b{font-size:var(--fs-xl)}
+.dInfoWeather{display:flex;align-items:center;gap:10px}
+.dInfo-overlay .dInfoWeather{flex-direction:row-reverse}
+.dInfo-overlay .dInfoIcon{color:#fff}
+.dInfo-strip{display:none}
+@media(max-width:700px){
+  .dInfo-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+  .dInfo-strip>div{padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #eee2e3}
+  .dInfo-strip em{font-size:10px!important;color:#7b6d70;letter-spacing:.1em}
+  .dInfo-strip b{font-size:var(--fs-md);font-weight:700;color:#241a1c}
+  .dInfo-strip i{font-size:var(--fs-xs);color:#6b5d60}
+  .dInfo-strip .dInfoHoliday.isToday{background:#fcf3f4;border-color:#d9b3ba}
+  .dInfo-strip .dInfoWeather{align-items:flex-start}
+  .dInfo-strip .dInfoIcon{color:#761f2d;margin-top:2px}
+  .dInfo-strip>div:only-child{grid-column:1/-1}
+}
+@media(max-width:380px){.dInfo-strip{grid-template-columns:1fr}}
+@media(max-width:700px){
+  .dInfo-strip{grid-template-columns:1fr!important;gap:8px}
+  .dInfo-strip .dInfoHoliday,.dInfo-strip .dInfoWeatherText{gap:3px}
+  .dInfo-strip .dInfoWeather{gap:12px}
+}
