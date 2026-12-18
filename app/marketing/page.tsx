@@ -194,8 +194,8 @@ export default function Marketing() {
   const Who = ({ o }: { o: Order }) => <div className="mkWho"><strong>{o.customer_name || 'No name'}</strong><span>{o.customer_phone || 'No phone'}{o.customer_source ? ` · ${o.customer_source}` : ''}</span></div>
 
   return <Shell active="Marketing">
-    <div className="top pageBanner"><BannerMedia focus="center 45%" />
-      <div><span className="eyebrow">MONET GARDEN · GROWTH</span><div className="title">Marketing</div><div className="sub">Who to contact this week, and why. Everything comes from your orders.</div></div>
+    <div className="top pageBanner"><BannerMedia focus="center 45%" page="marketing"/>
+      <div><div className="title">Marketing</div><div className="sub">Who to contact this week, and why. Everything comes from your orders.</div></div>
       <div className="bannerActions"><Link className="btn bannerAside" href="/">← Dashboard</Link></div>
     </div>
     {msg && <div className="msg">{msg}</div>}
@@ -254,7 +254,7 @@ export default function Marketing() {
       {tab === 'festivals' && <>
         <div className="mkIntro"><h2>Festival Planner</h2><p className="sub">Festivals in the next 4 months, with last year's orders around the same date and the customers to invite. Pre-orders already booked this year are counted from Collection Date.</p></div>
         {festivals.length ? <div className="mkFestivals">{festivals.map(({ f, last, days, lastCount, lastSales, topItems, bookedCount, bookedSales, invite }) => <article key={f.key + f.date} className={`mkFestival ${openFestival === f.key ? 'isOpen' : ''}`}>
-          <header><div><span className="eyebrow">{days === 0 ? 'TODAY' : `IN ${days} DAYS`}</span><h3>{f.name}</h3><small>{pretty(f.date, true)}</small></div><div className="mkFestivalNums"><div><span>Booked This Year</span><b>{bookedCount}</b><small>{formatRM(bookedSales)}</small></div><div><span>Last Year</span><b>{lastCount}</b><small>{last ? formatRM(lastSales) : '—'}</small></div></div></header>
+          <header><div><span className="eyebrow">{days === 0 ? 'Today' : `In ${days} days`}</span><h3>{f.name}</h3><small>{pretty(f.date, true)}</small></div><div className="mkFestivalNums"><div><span>Booked This Year</span><b>{bookedCount}</b><small>{formatRM(bookedSales)}</small></div><div><span>Last Year</span><b>{lastCount}</b><small>{last ? formatRM(lastSales) : '—'}</small></div></div></header>
           <p className="mkTip">{f.tip}</p>
           {topItems.length > 0 && <p className="mkTop">Best sellers last year: {topItems.map(([n, q]) => `${n} (${q})`).join(', ')}</p>}
           {invite.length ? <><button className="btn" onClick={() => setOpenFestival(openFestival === f.key ? null : f.key)}>{openFestival === f.key ? 'Hide' : 'Show'} Customers to Invite ({invite.length})</button>

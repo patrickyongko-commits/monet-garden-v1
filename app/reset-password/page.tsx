@@ -50,7 +50,7 @@ export default function ResetPassword() {
       <div className="loginPanelInner">
         <div className="loginLogoWrap">
           <Image src="/logo.png" alt="MONET GARDEN logo" width={54} height={54} priority/>
-          <div className="loginLogoText"><strong>MONET GARDEN SDN BHD</strong><span>WHOLESALE &amp; RETAIL TRADE OF FLOWERS</span></div>
+          <div className="loginLogoText"><strong>Monet Garden Sdn Bhd</strong><span>WHOLESALE &amp; RETAIL TRADE OF FLOWERS</span></div>
         </div>
         <div className="loginEyebrow">Password Help</div>
         {done ? <>

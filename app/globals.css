@@ -2309,3 +2309,290 @@ select.timeSelect{width:100%;min-height:44px}
 .side .portalBrand small{display:flex;align-items:center;gap:10px;width:100%;justify-content:center;font-family:var(--font-ui)!important;font-size:10px!important;font-weight:700!important;letter-spacing:.3em!important;text-transform:uppercase;color:#8a7b7e!important}
 .side .portalBrand small::before,.side .portalBrand small::after{content:'';flex:0 0 22px;height:1px;background:#d9c6c9}
 @media(max-width:700px){.dInfo-strip em{font-size:11px!important}}
+
+/* =====================================================================
+   Premium details: champagne-gold hairlines, warm ivory canvas,
+   framed banners, refined buttons and cards. Subtle on purpose.
+   ===================================================================== */
+:root{--mg-gold:#B8955A;--mg-gold-soft:#E4D1AE;--mg-gold-line:rgba(201,166,107,.55);--mg-ivory:#F8F5F0;--mg-card-line:#ECE3DA}
+body,.app,.main{background-color:var(--mg-ivory)!important}
+
+/* Sidebar: gold rules under the title, gold marker on the active item */
+.side .portalBrand small::before,.side .portalBrand small::after{background:var(--mg-gold-line)!important}
+.side .portalBrand span{text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.side .nav a.active{position:relative;background:linear-gradient(180deg,#83283a 0%,#6c1a29 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 14px rgba(118,31,45,.18)!important}
+.side .nav a.active::after{content:"";position:absolute;right:14px;top:50%;width:5px;height:5px;margin-top:-2.5px;transform:rotate(45deg);background:var(--mg-gold-soft)}
+
+/* Page banners: a thin inset frame, gold rule before the eyebrow */
+.main .top.pageBanner::before{content:'';position:absolute;inset:10px;border:1px solid rgba(228,209,174,.28);border-radius:14px;pointer-events:none;z-index:1}
+.main .top.pageBanner .eyebrow{display:inline-flex!important;align-items:center;gap:10px;letter-spacing:.2em!important}
+.main .top.pageBanner .eyebrow::before{content:'';width:22px;height:1px;background:var(--mg-gold-soft)}
+.main .top.pageBanner .title{letter-spacing:.005em!important}
+
+/* Dashboard film: same inset frame */
+.brandVideoHero .brandVideoFrame.dashboardVideoFrame::after{content:'';position:absolute;inset:12px;border:1px solid rgba(228,209,174,.3);border-radius:16px;pointer-events:none;z-index:3}
+.brandVideoHero .dashboardVideoClock small{color:var(--mg-gold-soft)!important}
+
+/* Cards: warm hairline border and a softer, deeper shadow */
+.main .card,.main section.card{border-color:var(--mg-card-line)!important;box-shadow:0 1px 2px rgba(60,20,28,.04),0 10px 28px rgba(60,20,28,.05)!important}
+/* Section eyebrows inside cards get a small gold diamond */
+.main .card .sectionHead .eyebrow::before,.main .card>.eyebrow::before,.mkIntro .eyebrow::before{content:'';display:inline-block;width:5px;height:5px;margin:0 8px 1px 0;transform:rotate(45deg);background:var(--mg-gold);vertical-align:middle}
+
+/* Primary buttons: a slight sheen and lift */
+.main button.primary,.main a.primary,.main .btn.primary,.lpSubmit{background-image:linear-gradient(180deg,#86293b 0%,#6d1a2a 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 16px rgba(118,31,45,.2)!important;letter-spacing:.01em}
+.main button.primary:hover,.main a.primary:hover,.main .btn.primary:hover{background-image:linear-gradient(180deg,#7a2333 0%,#5c1623 100%)!important}
+
+/* Tables: ivory header row with a gold underline */
+.main .table thead th{background:#FAF6F0!important;border-bottom:1px solid var(--mg-gold-line)!important}
+
+/* Dashboard sales hero and payout totals: gold hairline along the top */
+.performanceHero{position:relative}
+.performanceHero::before{content:'';position:absolute;left:28px;right:28px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--mg-gold-soft),transparent);opacity:.8}
+.payoutSummary .isTotal{background-image:linear-gradient(135deg,#86293b,#5c1623)!important;box-shadow:inset 0 0 0 1px rgba(228,209,174,.35)}
+.payoutSummary .isTotal span{color:var(--mg-gold-soft)!important}
+
+/* Upcoming 7 Days and login: gold touches */
+.main .ordersWorkspace .upcomingOrdersPanel{box-shadow:inset 0 0 0 1px rgba(228,209,174,.22),0 12px 30px rgba(60,14,24,.18)!important}
+.lpEyebrow{display:inline-flex;align-items:center;gap:10px}
+.lpEyebrow::before{content:'';width:22px;height:1px;background:var(--mg-gold)}
+.lpFoot{border-top-color:var(--mg-gold-soft)!important}
+@media print{.main .top.pageBanner::before,.performanceHero::before{display:none}}
+
+/* ===== Review fixes: contrast, touch targets, consistency ===== */
+.side .navGroupLabel{color:#7a6e70!important}
+.side .portalBrand small{font-size:11px!important;color:#6f6466!important}
+.main .table thead th,.main table thead th{color:#6b5f61!important}
+.main .ordersWorkspace .scheduleDayTop>span{color:#6b5f61!important}
+.ordersListGrid .noReference,.noReference{color:#7a6e70!important}
+.analyticsTrack i,.analyticsTrack span,.analyticsTrack>div{background:var(--mg-color-brand-wine)!important}
+@media(max-width:700px){
+  .main .segmented button,.main .quickBar button,.main .mkTabs .segmented button,.main .sourceChip,.main .rowActions .btn,.main .actions .btn,.main td .btn{min-height:44px!important}
+  .main td .btn.danger,.main td button.danger,.main .rowActions .danger{margin-left:10px!important}
+  .main .quickBar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .main .quickBar::-webkit-scrollbar{display:none}
+  .main .quickBar button{flex:0 0 auto}
+}
+
+/* ===== Motion: gentle and short; off when the system asks for reduced motion ===== */
+@keyframes mgRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes mgFade{from{opacity:0}to{opacity:1}}
+@keyframes mgLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.main.mgEnter>*{animation:mgRise .3s cubic-bezier(.16,1,.3,1) both}
+.main.mgEnter>*:nth-child(2){animation-delay:.05s}.main.mgEnter>*:nth-child(3){animation-delay:.1s}.main.mgEnter>*:nth-child(n+4){animation-delay:.15s}
+.main .top.pageBanner .eyebrow,.main .top.pageBanner .title,.main .top.pageBanner .sub{animation:mgRise .3s cubic-bezier(.16,1,.3,1) both}
+.main .top.pageBanner .title{animation-delay:.05s}.main .top.pageBanner .sub{animation-delay:.1s}
+.main .top.pageBanner .eyebrow::before{transform-origin:left;animation:mgLine .3s .1s cubic-bezier(.16,1,.3,1) both}
+.brandVideoOverlay h1,.brandVideoOverlay p,.brandVideoOverlayKicker{animation:mgRise .3s cubic-bezier(.16,1,.3,1) both}
+.brandVideoOverlay h1{animation-delay:.05s}.brandVideoOverlay p{animation-delay:.1s}
+/* Sidebar: items slide a touch on hover, gold marker eases in, title fades in */
+.side .portalBrand span{animation:mgFade .3s cubic-bezier(.16,1,.3,1) both}
+.side .portalBrand small::before,.side .portalBrand small::after{animation:mgLine .3s .1s cubic-bezier(.16,1,.3,1) both}
+.side .nav a{transition:background-color .15s ease,color .15s ease,transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s ease!important}
+.side .nav a:not(.active):hover{transform:translateX(3px)}
+.side .nav a.active::after{animation:mgFade .2s .1s cubic-bezier(.16,1,.3,1) both}
+.main .card{transition:box-shadow .2s ease,transform .2s cubic-bezier(.16,1,.3,1)}
+.main button.primary,.main .btn{transition:transform .15s cubic-bezier(.16,1,.3,1),box-shadow .15s ease,background-color .15s ease!important}
+.main button.primary:hover,.main .btn:hover{transform:translateY(-1px)}
+.main button.primary:active,.main .btn:active{transform:none}
+@media(prefers-reduced-motion:reduce){
+  .main.mgEnter>*,.main .top.pageBanner .eyebrow,.main .top.pageBanner .title,.main .top.pageBanner .sub,.main .top.pageBanner .eyebrow::before,.brandVideoOverlay h1,.brandVideoOverlay p,.brandVideoOverlayKicker,.side .portalBrand span,.side .portalBrand small::before,.side .portalBrand small::after,.side .nav a.active::after{animation:none!important}
+  .side .nav a:not(.active):hover,.main button.primary:hover,.main .btn:hover{transform:none}
+}
+@media print{.main.mgEnter>*{animation:none!important}}
+.performancePeriod span,.performanceKpiTop,.performanceKpiTop span,.performanceKpi small,.performanceKpi p,.performanceTable td small,.performanceTable td span:not([class]),.performanceNotApplicable,.monthSelectWrap label,.monthSelectWrap span,.floristApplyStats span,.applyRatesStats span{color:#6b5f61!important}
+.main .grand span,.main .grand small{color:#5f5456!important}
+@media(max-width:700px){.main td button,.main td .btn,.main td a.btn,.main .orderCardActions button,.main .orderCardActions a,.main [class*="Actions"] button{min-height:44px!important}}
+@media(max-width:700px){
+  .main .rowActions .btn,.main .rowActions button,.main .cardActionBar .btn,.main .cardActionBar button,.main .cardActionBar a,.main td .btn,.main td button,.main .quickBar button,.main .segmented button{height:44px!important;min-height:44px!important}
+  .main .rowActions{gap:8px!important}
+  .mkToggle{min-height:44px}.mkToggle input{width:20px;height:20px}
+}
+.floristMonthCommissionKpis small,.payoutSummary span,.recordsSummary span,.reportRangeSummary span,.mkKpis span,.mkKpis small,.performanceKpi small,.performanceKpi p{color:#6b5f61!important}
+.floristMonthCommissionKpis .primary small,.floristMonthCommissionKpis .primary span{color:rgba(255,255,255,.86)!important}
+.performanceKpi em,.performanceKpi i,.performanceKpi>span:not(.performanceKpiTop){color:#6b5f61!important}
+@media(max-width:700px){
+  .main .rowActions{flex-wrap:nowrap!important}
+  .main .orderCardTop{flex-wrap:wrap!important;row-gap:8px}
+  .main .orderCardStatus{flex:1 1 100%;min-width:0}
+  .main .orderCardStatus select{width:100%!important;max-width:100%!important}
+}
+
+/* Count-up figures: final text reserves the width, live text sits on top (no layout shift) */
+.countUp{position:relative;display:inline-grid;font-variant-numeric:tabular-nums}
+.countUp>span{grid-area:1/1}
+.countUpGhost{visibility:hidden}
+.main .countUp,.main .countUp>span{font:inherit!important;letter-spacing:inherit!important;text-transform:none!important;color:inherit!important;margin:0!important;padding:0!important;opacity:1!important;line-height:inherit!important}
+.main .countUp>.countUpGhost{visibility:hidden!important}
+
+/* Wholesale: delivery kind switch and old-record review */
+.kindSeg{width:fit-content;height:40px}.kindSeg button{padding:0 16px!important}
+.wholesaleReview .reviewHint{display:block;font-size:var(--fs-xs);color:#8a5a00}
+.wholesaleReview .reviewBundles{width:84px;height:36px}
+.wholesaleReview .reviewNote{margin-top:10px}
+@media(max-width:700px){.kindSeg{width:100%}.kindSeg button{flex:1}}
+.section.wholesaleReview{margin-bottom:16px}
+.kindSeg{height:auto;min-height:44px}.kindSeg button{white-space:nowrap}
+@media(max-width:700px){.kindSeg button{padding:0 8px!important;font-size:var(--fs-sm)}}
+.wholesaleReview .reviewBundles{border:1px solid var(--line,#e6dcd6);border-radius:10px;padding:0 10px;font:inherit;background:#fff;color:inherit}
+.wholesaleReview .reviewBundles:focus-visible{outline:2px solid var(--wine,#761f2d);outline-offset:2px}
+
+/* Sidebar logo badge: one wine seal in place of the loose logo and title */
+.side .brandBadge{position:relative;display:grid;justify-items:center;gap:0;margin:0 0 26px;padding:22px 14px 18px;border-radius:18px;
+  background:radial-gradient(120% 80% at 50% 0%,#8a2a39 0%,#761F2D 45%,#4e1420 100%);color:#F6EDE4;text-decoration:none;text-align:center;
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 10px 24px -14px rgba(78,20,32,.7);isolation:isolate}
+.side .brandBadge::before{content:'';position:absolute;inset:5px;border:1px solid rgba(228,209,174,.38);border-radius:14px;pointer-events:none}
+.side .brandSeal{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#FBF8F3;
+  box-shadow:0 0 0 3px rgba(228,209,174,.55),0 0 0 4px rgba(78,20,32,.6),0 8px 18px -8px rgba(0,0,0,.55);margin-bottom:12px}
+.side .brandSeal img{width:64px;height:auto}
+.side .brandName{font-family:var(--font-display)!important;font-size:27px;font-weight:600;line-height:1;letter-spacing:.01em;color:#FBF3EA}
+.side .brandRole{display:block;margin-top:9px;padding-top:9px;border-top:1px solid rgba(228,209,174,.45);max-width:170px;
+  font-family:var(--font-ui);font-size:11.5px;font-weight:600;line-height:1.35;letter-spacing:.03em;color:#E4D1AE}
+.side .brandBadge:hover .brandSeal{box-shadow:0 0 0 3px rgba(228,209,174,.85),0 0 0 4px rgba(78,20,32,.6),0 8px 18px -8px rgba(0,0,0,.55)}
+.side .brandBadge:focus-visible{outline:2px solid #761F2D;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.side .brandSeal{transition:box-shadow .2s cubic-bezier(.16,1,.3,1)}}
+@media(max-width:800px){.side .brandBadge{display:none!important}}
+/* Settings: page banner videos */
+.pageVideoPanel{margin-top:18px}
+.pageVideoList{list-style:none;margin:14px 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.pageVideoList li{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:12px;padding:10px;border:1px solid var(--mg-card-line);border-radius:12px;background:#fff}
+.pageVideoList li.hasVideo{border-color:rgba(184,149,90,.55)}
+.pageVideoThumb{width:96px;height:56px;border-radius:8px;overflow:hidden;background:#F3ECE6;display:grid;place-items:center}
+.pageVideoThumb video{width:100%;height:100%;object-fit:cover}
+.pageVideoThumb span{font-size:11px;color:#7a6f71;text-align:center;padding:0 6px;line-height:1.25}
+.pageVideoInfo{display:grid;gap:2px;min-width:0}.pageVideoInfo strong{font-size:var(--fs-sm)}.pageVideoInfo small{font-size:var(--fs-xs);color:#6f6466}
+.pageVideoActions{display:flex;gap:6px}
+.pageVideoUpload{position:relative;overflow:hidden;cursor:pointer;min-height:40px;display:inline-flex;align-items:center}
+.pageVideoUpload input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pageVideoUpload:focus-within{outline:2px solid #761F2D;outline-offset:2px}
+.pageVideoUpload.isBusy{opacity:.6}
+.quietDanger{color:#9b1c2c!important}
+@media(max-width:700px){.pageVideoList{grid-template-columns:1fr}.pageVideoList li{grid-template-columns:72px 1fr;}.pageVideoThumb{width:72px;height:44px}.pageVideoActions{grid-column:1/-1}.pageVideoActions>*{flex:1;justify-content:center}}
+.side .brandSeal img{width:72px}
+
+/* ================================================================
+   Quiet layer (Dec 2026): less decoration, more restraint.
+   Colour only means something (red = action or current place,
+   green/amber = status). No gradients, glows or nested boxed cards.
+   ================================================================ */
+:root{--q-bg:#F4F3F1;--q-surface:#FFFFFF;--q-ink:#1E1A1B;--q-muted:#6B6466;--q-line:#E6E1DD;--q-red:#BC1E2D;--q-wine:#5E1822;--q-wine-2:#4A141C}
+body{background:var(--q-bg)!important;color:var(--q-ink)}
+.main{background:transparent!important}
+
+/* Labels: no shouting. Title case text, normal tracking. */
+.main :is(span,small,label,th,b,strong,p,div,a,button,h2,h3,h4,dt,dd,li){text-transform:none!important}
+.main :is(small,label,th,.eyebrow,[class*="Label"],[class*="label"],[class*="Tag"],[class*="Kicker"],[class*="kicker"]){letter-spacing:0!important}
+.main .eyebrow{font-size:12px!important;font-weight:600!important;color:var(--q-muted)!important;display:block}
+.main .eyebrow::before,.main .eyebrow::after{display:none!important}
+.main th{font-size:12px!important;font-weight:600!important;color:var(--q-muted)!important;background:transparent!important;border-bottom:1px solid var(--q-line)!important}
+
+/* Surfaces: one level of card, hairline, no shadow */
+.main :is(.card,.section,section,.analyticsCard,.adminUploadPanel,.tableWrap,.chartCard){box-shadow:none!important}
+.main :is(.card,.section,.analyticsCard,.adminUploadPanel){background:var(--q-surface)!important;border:1px solid var(--q-line)!important;border-radius:14px!important;background-image:none!important}
+.main .adminUploadPanel{border-style:solid!important}
+.main :is(.card,.section,.analyticsCard) :is(.card,.section,[class*="Kpi"] > div,[class*="kpi"] > div,[class*="Stat"] > div,[class*="stats"] > div,[class*="Summary"] > div){box-shadow:none!important;background-image:none!important}
+.main *{box-shadow:none}
+.main :is(button,.btn,a.btn,.primary){box-shadow:none!important;text-shadow:none!important}
+
+/* Primary actions: flat brand red */
+.main :is(button.primary,.btn.primary,a.primary,.primary){background:var(--q-red)!important;background-image:none!important;border-color:var(--q-red)!important;color:#fff!important}
+.main :is(button.primary,.btn.primary,a.primary,.primary):hover{background:#A31926!important}
+.main :is(button,.btn):not(.primary):not(.danger){background-image:none!important}
+
+/* Dark highlight panels: one flat deep wine, no gradient washes */
+.main .performanceTable tr.total td,.main tr[class*="total"] td{background:#FAF8F6!important}
+
+/* Sidebar: white, quiet nav, a thin red mark for the current page */
+.side{background:#FFFFFF!important;border-right:1px solid var(--q-line)!important;backdrop-filter:none!important}
+.side .nav a{background:transparent!important;background-image:none!important;box-shadow:none!important;color:#3A3335!important;border-radius:8px!important;position:relative}
+.side .nav a:hover{background:#F6F3F1!important;color:var(--q-ink)!important}
+.side .nav a.active{background:#F8EEEE!important;color:var(--q-wine)!important;font-weight:600!important}
+.side .nav a.active::before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:2px;background:var(--q-red)}
+.side .nav a.active::after{display:none!important}
+.side .navGroupLabel{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:600!important;color:#9A9194!important}
+.side .signOutBtn{background:transparent!important;border-color:var(--q-line)!important}
+
+/* Logo badge: the seal itself, nothing around it */
+.side .brandBadge{background:none!important;box-shadow:none!important;padding:8px 0 20px!important;margin:0 0 18px!important;border-radius:0!important;border-bottom:1px solid var(--q-line)}
+.side .brandBadge::before{display:none!important}
+.side .brandSeal{width:132px!important;height:132px!important;border-radius:0!important;background:none!important;box-shadow:none!important;margin:0 0 10px!important}
+.side .brandRole{border-top:0!important;margin-top:0!important;padding-top:0!important;max-width:none!important;font-size:12.5px!important;font-weight:500!important;letter-spacing:0!important;color:var(--q-muted)!important}
+.side .brandBadge:hover .brandSeal{box-shadow:none!important}
+@media(prefers-reduced-motion:no-preference){.side .brandSeal{transition:transform .3s cubic-bezier(.16,1,.3,1)}.side .brandBadge:hover .brandSeal{transform:rotate(-8deg)}}
+
+/* Status pills: text colour carries the meaning; tint kept very light */
+.main [class*="pill"],.main [class*="Pill"],.main [class*="badge"],.main [class*="Badge"]{box-shadow:none!important;background-image:none!important}
+
+/* Section heads: heading does the work, no ornaments */
+.main .sectionHead h2,.main h2{font-family:var(--font-ui)!important;font-size:18px!important;font-weight:600!important;letter-spacing:-.01em!important}
+.main .sectionHead .sub,.main .sub{color:var(--q-muted)!important}
+/* Quiet layer, pass 2 */
+.main span:not(.title),.main em,.main i{letter-spacing:0!important}
+.main em,.main i{text-transform:none!important}
+.main .performanceHero{background:var(--q-wine)!important;background-image:none!important;border:0!important}
+.main .performanceHero::before,.main .performanceHero::after{display:none!important}
+.main .performanceHeroMain>span,.main .performanceHeroStats>div>span{font-size:13px!important;font-weight:500!important;color:rgba(255,255,255,.74)!important}
+.main .isCurrentMonth{background:#fff!important;background-image:none!important;border-color:var(--q-red)!important}
+.main .currentMonthBadge{background:transparent!important;color:var(--q-red)!important;padding:0!important;font-style:normal;font-weight:600}
+.main [class*="Icon"],.main [class*="icon"]:not(svg){box-shadow:none!important;background-image:none!important}
+.dInfoHoliday em,.dInfo em{text-transform:none!important;letter-spacing:0!important}
+.side .nav a.active{box-shadow:none!important;filter:none!important}
+
+html body .main :is(section,.card,.section,.analyticsCard,.adminUploadPanel){box-shadow:none!important}
+/* Flat deep wine for the few dark panels */
+.main :is(.deliveryMonthlyHighlight,.deliveryYearlyReport,.yearlySummary,.top3CustomerFeature.rank-1,.performanceHero){background:var(--q-wine)!important;background-image:none!important;border-color:var(--q-wine)!important}
+.main .top3CustomerFeature:not(.rank-1){background:#fff!important;background-image:none!important}
+.main :is(.deliveryMonthlyHighlight,.deliveryYearlyReport,.yearlySummary,.performanceHero,.top3CustomerFeature.rank-1) :is(h2,h3,strong,b){color:#fff!important}
+.main :is(.deliveryMonthlyHighlight,.deliveryYearlyReport,.yearlySummary) :is(span,small,p,.sub,.eyebrow){color:rgba(255,255,255,.74)!important}
+.main :is(.deliveryYearlyReport,.yearlySummary) [class*="Figures"]>div,.main .deliveryYearlyReport [class*="Totals"]>div{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.14)!important}
+/* No double frames or glows on the film banners and dark tiles */
+.top.pageBanner::before,.brandVideoFrame.dashboardVideoFrame::after{display:none!important}
+.main .top.pageBanner,.main .brandVideoFrame,.main [class*="Highlight"],.main [class*="highlight"],.main .performanceHero{box-shadow:none!important}
+.main .brandVideoOverlay *,.main .dInfo *{letter-spacing:0!important}
+.main .brandVideoOverlay h1{letter-spacing:-.01em!important}
+
+/* Weather: morning / noon / afternoon */
+.dInfoParts{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.dInfoParts li{display:grid;justify-items:center;gap:2px;padding:8px 6px;border-radius:10px;text-align:center;min-width:76px}
+.dInfoParts li.isNow{background:rgba(255,255,255,.12)}
+.dInfoParts li.isPast{opacity:.5}
+.dInfoPartName{font-size:12px;font-weight:600;white-space:nowrap}
+.dInfoPartName small{font-weight:500;opacity:.8}
+.dInfoPartIcon{line-height:0;margin:2px 0}
+.dInfoParts b{font-size:16px;font-weight:600;line-height:1.1}
+.dInfoParts i{font-style:normal;font-size:11.5px;opacity:.82;white-space:nowrap}
+.dInfoTomorrow{display:block;margin-top:8px;font-style:normal;font-size:12px;opacity:.82}
+.dInfo-overlay .dInfoTomorrow{text-align:right}
+.dInfo-strip .dInfoParts li.isNow{background:#F6EEEE}
+.dInfo-strip .dInfoParts{max-width:420px}
+@media(max-width:700px){.dInfo-strip .dInfoWeather{grid-column:1/-1;order:-1}.dInfo-strip .dInfoParts{max-width:none}.dInfoParts li{min-width:0}}
+.dInfoPartName small{font-size:11px}
+/* On the film: keep the forecast compact so it fits under the clock */
+.dInfo-overlay .dInfoWeatherText .dInfoIcon{display:none!important}
+.dInfo-overlay .dInfoParts{margin-top:8px;gap:2px}
+.dInfo-overlay .dInfoParts li{grid-template-columns:auto auto;column-gap:6px;row-gap:0;padding:6px 8px;justify-items:start;align-items:center;text-align:left}
+.dInfo-overlay .dInfoPartName{grid-column:1/-1}
+.dInfo-overlay .dInfoParts li>i:first-of-type{display:none}
+.dInfo-overlay .dInfoParts li>i:last-of-type{grid-column:1/-1}
+.dInfo-overlay .dInfoTomorrow{margin-top:6px}
+/* Tablet: forecast moves out of the film into the strip, like phones */
+@media(min-width:701px) and (max-width:1100px){
+  .dInfo-overlay{display:none!important}
+  .dInfo-strip{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 4px}
+  .dInfo-strip>div{padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--q-line)}
+  .dInfo-strip em{font-size:12px!important;font-style:normal;color:#6B6466}
+  .dInfo-strip b{font-size:var(--fs-md);font-weight:700;color:#241a1c}
+  .dInfo-strip i{font-size:var(--fs-xs);color:#6b5d60}
+  .dInfo-strip .dInfoIcon{color:#761f2d}
+  .dInfo-strip .dInfoParts{max-width:520px}
+  .dInfo-strip .dInfoParts li.isNow{background:#F6EEEE}
+}
+.dInfo-strip em{letter-spacing:0!important;font-style:normal}
+/* Final check: contrast fixes (all text ≥ 4.5:1) */
+.side .navGroupLabel{color:#736A6D!important}
+.main .dashboardPerformancePanel p,.main .performanceTableNote{color:#5F585A!important}
+.main .deliveryMonthlyTotals small,.main .reportRangeNote{color:#5F585A!important}
+.main .top3CustomerFeature:not(.rank-1) :is(span,small,.top3CustomerFeatureRank){color:#6E4A50!important}
+.main .top3CustomerFeature.rank-1 :is(span,small){color:#F1DDE0!important}
+.main .settingsVideoEmpty,.pageVideoThumb span{color:#5F585A!important}
+.mobileBarBrand{min-height:44px;display:flex;align-items:center}
+@media(max-width:700px){.overdueBanner .btn{min-height:44px}}

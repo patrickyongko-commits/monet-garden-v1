@@ -70,7 +70,7 @@ export default function SalesTrendChart({ rows, currentMonth, dayOfMonth, daysIn
   const base = y(0)
 
   const series = view === 'channel'
-    ? [{ key: 'florist' as const, label: 'Florist Sales', cls: 'wine', area: true }, { key: 'delivery' as const, label: 'Outstation Sales', cls: 'gold', area: false }]
+    ? [{ key: 'florist' as const, label: 'Florist Sales', cls: 'wine', area: true }, { key: 'delivery' as const, label: 'Wholesale Sales', cls: 'gold', area: false }]
     : [{ key: 'total' as const, label: 'Total Sales', cls: 'wine', area: true }]
 
   function pathsFor(key: 'florist' | 'delivery' | 'total') {
@@ -103,7 +103,7 @@ export default function SalesTrendChart({ rows, currentMonth, dayOfMonth, daysIn
 
   return <div className="trend2">
     <div className="trend2Kpis">
-      <div><span>Sales in View</span><b>{kpiRM(ytd)}</b><small>Florist + outstation</small></div>
+      <div><span>Sales in View</span><b>{kpiRM(ytd)}</b><small>Florist + wholesale</small></div>
       <div><span>Best Month</span><b>{best ? kpiRM(best.total) : '—'}</b><small>{best ? monthName(best.month, 'long') : 'No sales yet'}</small></div>
       {lastIsCurrent && <div><span>{monthName(currentMonth, 'long').split(' ')[0]} So Far</span><b>{kpiRM(data[data.length - 1].total)}</b><small>1–{dayOfMonth} {monthName(currentMonth)}</small></div>}
       {pace !== null && <div><span>Month-End Pace</span><b>≈ {kpiRM(Math.round(pace / 100) * 100)}</b><small>Estimate if the daily rate holds</small></div>}
@@ -141,7 +141,7 @@ export default function SalesTrendChart({ rows, currentMonth, dayOfMonth, daysIn
       {h && hover !== null && <div className="trend2Tip" style={{ left: `${Math.min(W - (W < 560 ? 88 : 104), Math.max(W < 560 ? 88 : 104, x(hover)))}px` }}>
         <b>{monthName(h.month, 'long')}{lastIsCurrent && hover === data.length - 1 ? ` · 1–${dayOfMonth}` : ''}</b>
         <span><i className="sw wine" />Florist <em>{formatRM(h.florist)}</em></span>
-        <span><i className="sw gold" />Outstation <em>{formatRM(h.delivery)}</em></span>
+        <span><i className="sw gold" />Wholesale <em>{formatRM(h.delivery)}</em></span>
         <span className="tot">Total <em>{formatRM(h.total)}</em></span>
         {change !== null && <span className={change >= 0 ? 'up' : 'down'}>{change >= 0 ? '+' : ''}{change.toFixed(1)}% vs {monthName(prev!.month)}</span>}
       </div>}

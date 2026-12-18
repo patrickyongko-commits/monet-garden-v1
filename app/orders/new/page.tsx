@@ -2,7 +2,7 @@
 import {COMPANY} from '@/lib/letterhead'
 import Image from 'next/image'
 import Link from 'next/link'
-import {Suspense,useEffect,useRef,useState} from 'react'
+import { Suspense, useEffect, useRef, useState, useId, isValidElement, cloneElement } from 'react'
 import {useRouter,useSearchParams} from 'next/navigation'
 import {supabase} from '@/lib/supabase'
 import Shell from '@/components/Shell'
@@ -82,7 +82,7 @@ function Page(){
  async function softDelete(){if(!editId){setMsg('Save the order first before deleting it.');return}if(!window.confirm('Move this order to Deleted History?'))return;const {error}=await db.from('orders').update({deleted_at:new Date().toISOString()}).eq('id',editId);if(error)setMsg(error.message);else r.push('/orders/deleted')}
  function duplicate(){if(editId)r.push(`/orders/new?duplicate=${editId}`);else setMsg('Save the order first before duplicating it.')}
  function printTicket(){window.print()}
- return <Shell active="Orders"><div className="top pageBanner"><BannerMedia focus="center 45%"/><div><span className="eyebrow">MONET GARDEN · ORDERS</span><div className="title">{editId?'Edit Order':'New Order'}</div><div className="sub">{editId?'Update the details, then save.':'Customer, item and collection details for a new flower order.'}</div></div><div className="bannerActions"><Link className="btn bannerAside" href="/orders">← Orders</Link></div></div>{msg&&<div className="msg">{msg}</div>}<div className="card"><div className="form neatForm orderFlow">
+ return <Shell active="Orders"><div className="top pageBanner"><BannerMedia focus="center 45%" page="new-order"/><div><div className="title">{editId?'Edit Order':'New Order'}</div><div className="sub">{editId?'Update the details, then save.':'Customer, item and collection details for a new flower order.'}</div></div><div className="bannerActions"><Link className="btn bannerAside" href="/orders">← Orders</Link></div></div>{msg&&<div className="msg">{msg}</div>}<div className="card"><div className="form neatForm orderFlow">
  <div className="field full orderChannel"><label>Customer Came From</label>
   <div className="orderChannelRow"><div className="segmented orderChannelMain" role="radiogroup" aria-label="Customer came from"><button type="button" role="radio" aria-checked={f.customer_source!=='Walk In'&&!!f.customer_source} className={f.customer_source&&f.customer_source!=='Walk In'?'on':''} onClick={()=>chooseChannel('online')}>Online</button><button type="button" role="radio" aria-checked={f.customer_source==='Walk In'} className={f.customer_source==='Walk In'?'on':''} onClick={()=>chooseChannel('walk_in')}>Walk In</button></div>
   {f.customer_source&&f.customer_source!=='Walk In'&&<div className="orderChannelSources" role="radiogroup" aria-label="Online source">{onlineSources.map(src=><button type="button" key={src} role="radio" aria-checked={f.customer_source===src} className={`sourceChip ${f.customer_source===src?'on':''}`} onClick={()=>update('customer_source',src)}>{src}</button>)}</div>}
@@ -137,4 +137,4 @@ function TimeSelect({value,onChange,label}:{value:string,onChange:(value:string)
  </select>
 }
 
-function Field({label,children,full=false}:{label:string,children:React.ReactNode,full?:boolean}){return <div className={'field '+(full?'full':'')}><label>{label}</label>{children}</div>}
+function Field({label,children,full=false}:{label:string,children:React.ReactNode,full?:boolean}){const id=useId();const child=isValidElement(children)&&!(children.props as any).id?cloneElement(children as React.ReactElement<any>,{id}):children;return <div className={'field '+(full?'full':'')}><label htmlFor={isValidElement(child)?((child.props as any).id||id):undefined}>{label}</label>{child}</div>}

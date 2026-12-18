@@ -5,8 +5,13 @@ import { holidayStatus } from '@/lib/holidays'
 // Kuching weather from Open-Meteo (free, no key), refreshed every 30 minutes,
 // plus the next Sarawak public holiday. Shown on the dashboard film (desktop)
 // or as a strip under it (phones).
-type Weather = { temp: number; code: number; max: number; min: number; rain: number; tomorrow: { code: number; max: number; min: number; rain: number } }
-const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=1.5535&longitude=110.3593&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKuching&forecast_days=2'
+type Part = { name: string; from: number; to: number; temp: number; code: number; rain: number }
+type Weather = { temp: number; code: number; max: number; min: number; rain: number; parts: Part[]; tomorrow: { code: number; max: number; min: number; rain: number } }
+// Parts of today, by local hour [from, to). Each shows its average temperature,
+// its highest chance of rain and its most severe weather.
+const PARTS: [string, number, number][] = [['Morning', 7, 11], ['Noon', 11, 14], ['Afternoon', 14, 18]]
+const severity = (c: number) => c >= 95 ? 6 : (c >= 51 && c <= 82) ? 5 : (c === 45 || c === 48) ? 4 : c === 3 ? 3 : c === 2 ? 2 : 1
+const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=1.5535&longitude=110.3593&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKuching&forecast_days=2'
 let cache: { at: number; data: Weather } | null = null
 
 async function loadWeather(): Promise<Weather | null> {
@@ -16,7 +21,14 @@ async function loadWeather(): Promise<Weather | null> {
     if (!r.ok) return cache?.data ?? null
     const j = await r.json()
     const d = j.daily
-    const data: Weather = {
+    const hr = j.hourly
+    const today = String(hr.time[0]).slice(0, 10)
+    const parts: Part[] = PARTS.map(([name, from, to]) => {
+      const idx = hr.time.map((t: string, i: number) => [t, i] as const).filter(([t]: readonly [string, number]) => t.slice(0, 10) === today && +t.slice(11, 13) >= from && +t.slice(11, 13) < to).map(([, i]: readonly [string, number]) => i)
+      const temps = idx.map((i: number) => hr.temperature_2m[i]), codes = idx.map((i: number) => hr.weather_code[i]), rains = idx.map((i: number) => hr.precipitation_probability[i] ?? 0)
+      return { name, from, to, temp: Math.round(temps.reduce((a: number, b: number) => a + b, 0) / Math.max(1, temps.length)), code: codes.reduce((a: number, b: number) => severity(b) > severity(a) ? b : a, codes[0] ?? 0), rain: Math.max(0, ...rains) }
+    })
+    const data: Weather = { parts,
       temp: Math.round(j.current.temperature_2m), code: j.current.weather_code,
       max: Math.round(d.temperature_2m_max[0]), min: Math.round(d.temperature_2m_min[0]), rain: d.precipitation_probability_max[0] ?? 0,
       tomorrow: { code: d.weather_code[1], max: Math.round(d.temperature_2m_max[1]), min: Math.round(d.temperature_2m_min[1]), rain: d.precipitation_probability_max[1] ?? 0 },
@@ -61,6 +73,7 @@ export default function DashboardInfo({ variant }: { variant: 'overlay' | 'strip
     return () => { alive = false; clearInterval(t) }
   }, [])
   const h = holidayStatus()
+  const hourNow = +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Kuching' }).format(new Date())
   const [label, kind] = weather ? describe(weather.code) : ['', 'cloud' as Kind]
   const [tLabel] = weather ? describe(weather.tomorrow.code) : ['']
 
@@ -68,7 +81,9 @@ export default function DashboardInfo({ variant }: { variant: 'overlay' | 'strip
     ? <div className="dInfoHoliday isToday"><em>Public Holiday Today</em><b>{h.today}</b></div>
     : h.next ? <div className="dInfoHoliday"><em>Next Public Holiday · Sarawak</em><b>{h.next.name}</b><i>{h.next.date} · {h.next.days === 1 ? 'tomorrow' : `in ${h.next.days} days`}</i></div> : null
   const weatherBlock = weather && <div className="dInfoWeather">
-    <div className="dInfoWeatherText"><span className="dInfoIcon"><Icon kind={kind} size={variant === 'overlay' ? 34 : 30} /></span><em>Kuching Weather</em><b>{weather.temp}° · {label}</b><i>Today {weather.min}–{weather.max}° · Rain {weather.rain}%</i><i>Tomorrow {tLabel} · Rain {weather.tomorrow.rain}%</i></div>
+    <div className="dInfoWeatherText"><span className="dInfoIcon"><Icon kind={kind} size={variant === 'overlay' ? 34 : 30} /></span><em>Kuching Weather</em><b>{weather.temp}° · {label}</b><i>Today {weather.min}–{weather.max}° · Rain {weather.rain}%</i></div>
+    <ol className="dInfoParts" aria-label="Today's forecast">{weather.parts.map(pt => { const [pl, pk] = describe(pt.code); const state = hourNow >= pt.to ? 'isPast' : hourNow >= pt.from ? 'isNow' : ''; return <li key={pt.name} className={state}><span className="dInfoPartName">{pt.name}{state === 'isNow' && <small> · now</small>}</span><span className="dInfoPartIcon" title={pl}><Icon kind={pk} size={20} /></span><b>{pt.temp}°</b><i>{pl}</i><i>Rain {pt.rain}%</i></li> })}</ol>
+    <i className="dInfoTomorrow">Tomorrow {tLabel} · {weather.tomorrow.min}–{weather.tomorrow.max}° · Rain {weather.tomorrow.rain}%</i>
   </div>
 
   return <div className={`dInfo dInfo-${variant}`}>{holiday}{weatherBlock}</div>
