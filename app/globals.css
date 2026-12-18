@@ -2661,3 +2661,34 @@ input[type="date"]::-webkit-datetime-edit,input[type="month"]::-webkit-datetime-
   .brandVideoFrame.dashboardVideoFrame:before,.brandVideoFrame.dashboardVideoFrame:has(.brandVideoBg:not(.isPlaying)){animation:none!important}
   .brandVideoFrame.dashboardVideoFrame .brandVideoOverlay>*,.brandVideoFrame.dashboardVideoFrame .dashboardVideoClock{animation:none!important}
 }
+/* Films: fade in once, never blink. The greeting text never disappears while the film loads or stalls. */
+.brandVideoFrame.dashboardVideoFrame:has(video.brandVideoBg:not(.isPlaying)) .brandVideoOverlay,
+.brandVideoFrame.dashboardVideoFrame .brandVideoOverlay{opacity:1!important;pointer-events:auto!important}
+.brandVideoFrame.dashboardVideoFrame video.brandVideoBg,.loginVisualVideo{background:transparent!important;transition:opacity 1.1s ease!important}
+.brandVideoFrame.dashboardVideoFrame video.brandVideoBg:not(.isPlaying){opacity:0!important}
+.brandVideoFrame.dashboardVideoFrame video.brandVideoBg.isPlaying{opacity:1!important}
+.loginVisualPoster{animation:mgFade .7s ease both}
+.bannerMedia video{transition:opacity .9s ease}
+@media(prefers-reduced-motion:reduce){.loginVisualPoster{animation:none}}
+.bannerMedia:has(video) img{animation:none}
+/* Marketing: review message, selection and send queue */
+.mkMsgBox{border:1px solid #eee2e3;border-radius:14px;background:#fff;padding:14px 16px;margin-bottom:14px;display:grid;gap:12px}
+.mkMsgHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mkMsgHead strong{display:block;font-size:var(--fs-md)}.mkMsgHead small{color:#6f6466;font-size:var(--fs-xs)}
+.mkMsgTools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mkMsgTools .segmented button[disabled]{opacity:.45;cursor:default}
+.mkMsgEdit{display:grid;gap:8px}.mkMsgEdit textarea{width:100%;min-height:210px;padding:11px;border:1px solid #dfe1e5;border-radius:10px;font:inherit;line-height:1.5;resize:vertical}
+.mkMsgEdit small{color:#6f6466}.mkMsgBtns{display:flex;gap:8px;flex-wrap:wrap}
+.mkMsgPreview{background:#f2f7f1;border:1px solid #dbe8d8;border-radius:12px;padding:12px 14px}
+.mkMsgPreview span{display:block;font-size:var(--fs-2xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4d6b4a;margin-bottom:6px}
+.mkMsgPreview p{margin:0;white-space:pre-wrap;font-size:var(--fs-sm);line-height:1.55;color:#22301f}
+.mkPickBar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 14px;margin-bottom:10px;border:1px solid #eee2e3;border-radius:12px;background:#fcf8f8}
+.mkPickBar>span{color:#6f6466;font-size:var(--fs-sm)}.mkPickBar .whatsapp{margin-left:auto}
+.mkPickAll,.mkPick{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}
+.mkPick input,.mkPickAll input{width:18px;height:18px;accent-color:#761f2d}
+.mkQueue{width:min(520px,100%)}
+.mkQProgress{height:6px;border-radius:99px;background:#eee2e3;overflow:hidden;margin:0 0 14px}.mkQProgress i{display:block;height:100%;background:#25a244;transition:width .3s ease}
+.mkQWho{display:grid;gap:2px;margin-bottom:10px}.mkQWho strong{font-size:var(--fs-lg)}.mkQWho span{color:#6f6466}
+.mkQText{margin:0;white-space:pre-wrap;background:#f2f7f1;border:1px solid #dbe8d8;border-radius:12px;padding:12px 14px;font-size:var(--fs-sm);line-height:1.55;max-height:38vh;overflow:auto}
+.mkQNext{margin-top:10px}
+@media(max-width:700px){.mkPickBar .whatsapp{margin-left:0;flex:1}.mkMsgTools{width:100%}.mkMsgTools .segmented{flex:1}.mkMsgTools .segmented button{flex:1}}

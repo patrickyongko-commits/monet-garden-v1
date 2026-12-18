@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase'
 import { formatRM } from '@/lib/format'
 import Shell from '@/components/Shell'
 import BannerMedia from '@/components/BannerMedia'
-import { RECURRING, addDays, customerKey, daysBetween, festivalsFor, norm, pretty, templates, waLink, waNumber, ymd, type Festival } from '@/lib/marketing'
+import { RECURRING, buildReview, defaultReviewTemplate, type ReviewLang, addDays, customerKey, daysBetween, festivalsFor, norm, pretty, templates, waLink, waNumber, ymd, type Festival } from '@/lib/marketing'
 
 const db = supabase
 type Order = { id: string; order_date: string; collection_date: string | null; customer_name: string | null; customer_phone: string | null; occasion: string | null; order_type: string | null; other_item_type: string | null; amount: number | null; quantity?: number | null; status: string; customer_source: string | null }
@@ -17,6 +17,7 @@ const dateOf = (o: Order) => (o.collection_date || o.order_date || '').slice(0, 
 const firstName = (n?: string | null) => norm(n).replace(/^(mr|mrs|ms|miss|dr)\.?\s+/i, '') || 'there'
 const statusText: Record<string, string> = { contacted: 'Contacted', booked: 'Booked', skipped: 'Skipped' }
 const REVIEW_KEY = 'setting:review_url'
+const REVIEW_TPL_KEY = 'setting:review_template'
 
 export default function Marketing() {
   const today = ymd(new Date())
@@ -31,6 +32,14 @@ export default function Marketing() {
   const [openFestival, setOpenFestival] = useState<string | null>(null)
   const [reviewUrl, setReviewUrl] = useState('')
   const [reviewDraft, setReviewDraft] = useState('')
+  const [reviewLang, setReviewLang] = useState<ReviewLang>('en')
+  const [tplSaved, setTplSaved] = useState('')
+  const [tplDraft, setTplDraft] = useState('')
+  const [showTpl, setShowTpl] = useState(false)
+  const [picked, setPicked] = useState<Set<string>>(new Set())
+  const [queue, setQueue] = useState<{ key: string; phone: string | null; name: string | null; text: string }[] | null>(null)
+  const [qi, setQi] = useState(0)
+  useEffect(() => { const l = localStorage.getItem('mg:reviewLang'); if (l === 'en' || l === 'zh' || l === 'both') setReviewLang(l) }, [])
 
   useEffect(() => {
     let alive = true
@@ -53,6 +62,8 @@ export default function Marketing() {
         setFollows(map)
         const url = (f || []).find((x: any) => x.follow_key === REVIEW_KEY)?.note || ''
         setReviewUrl(url); setReviewDraft(url)
+        const tpl = (f || []).find((x: any) => x.follow_key === REVIEW_TPL_KEY)?.note || ''
+        setTplSaved(tpl); setTplDraft(tpl)
       }
       setLoading(false)
     })()
@@ -86,6 +97,33 @@ export default function Marketing() {
     if (!tableReady) { setMsg('Run the setup SQL first, then the review link can be saved.'); return }
     const { error } = await db.from('marketing_followups').upsert({ follow_key: REVIEW_KEY, kind: 'setting', status: 'booked', note: url, updated_at: new Date().toISOString() })
     if (error) setMsg(error.message); else { setReviewUrl(url); setMsg('Google review link saved.') }
+  }
+  function pickLang(l: ReviewLang) { setReviewLang(l); localStorage.setItem('mg:reviewLang', l) }
+  const activeTemplate = tplSaved || defaultReviewTemplate(reviewLang)
+  const reviewText = (o: Order) => buildReview(activeTemplate, firstName(o.customer_name), itemOf(o), reviewUrl)
+  async function saveTemplate(text: string) {
+    if (!tableReady) { setMsg('Run the setup SQL first, then the message can be saved.'); return }
+    const t = text.trim()
+    if (!t) {
+      const { error } = await db.from('marketing_followups').delete().eq('follow_key', REVIEW_TPL_KEY)
+      if (error) setMsg(error.message); else { setTplSaved(''); setTplDraft(''); setMsg('Back to the standard message.') }
+      return
+    }
+    const { error } = await db.from('marketing_followups').upsert({ follow_key: REVIEW_TPL_KEY, kind: 'setting', status: 'booked', note: t, updated_at: new Date().toISOString() })
+    if (error) setMsg(error.message); else { setTplSaved(t); setMsg('Your message is saved.') }
+  }
+  function startQueue() {
+    const list = reviewsShown.filter(x => picked.has(x.key) && waNumber(x.order.customer_phone)).map(x => ({ key: x.key, phone: x.order.customer_phone, name: x.order.customer_name, text: reviewText(x.order) }))
+    if (!list.length) { setMsg('Tick at least one customer who has a phone number.'); return }
+    setQueue(list); setQi(0)
+  }
+  function sendQueued() {
+    if (!queue) return
+    const cur = queue[qi]
+    window.open(waLink(cur.phone || '', cur.text), 'mg_whatsapp')
+    if (!follows[cur.key]) void setStatus(cur.key, 'contacted', { kind: 'review', name: cur.name, phone: cur.phone })
+    setPicked(p => { const n = new Set(p); n.delete(cur.key); return n })
+    setQi(qi + 1)
   }
   function sendWhatsApp(key: string, phone: string | null, text: string, meta: { kind: string; name?: string | null }) {
     if (!waNumber(phone)) { setMsg('This customer has no phone number.'); return }
@@ -230,12 +268,24 @@ export default function Marketing() {
       {tab === 'reviews' && <>
         <div className="mkIntro"><h2>Thank-You & Review Requests</h2><p className="sub">Customers whose order was collected or delivered in the last 7 days. A thank-you within a few days, with your Google review link, brings in more reviews.</p></div>
         <div className="mkReviewUrl"><label className="field"><span>Google Review Link</span><input value={reviewDraft} onChange={e => setReviewDraft(e.target.value)} placeholder="Paste your Google Business review link" /></label><button className="btn" onClick={saveReviewUrl} disabled={reviewDraft.trim() === reviewUrl}>Save Link</button></div>
+        <div className="mkMsgBox">
+          <div className="mkMsgHead"><div><strong>Message</strong><small>{tplSaved ? 'Your own wording' : 'Standard wording'} · each customer sees their own name and item</small></div>
+            <div className="mkMsgTools">
+              <div className="segmented" role="radiogroup" aria-label="Message language">{([['en', 'English'], ['zh', '中文'], ['both', 'EN + 中文']] as [ReviewLang, string][]).map(([k, label]) => <button key={k} type="button" role="radio" aria-checked={reviewLang === k} className={reviewLang === k && !tplSaved ? 'on' : ''} disabled={!!tplSaved} onClick={() => pickLang(k)}>{label}</button>)}</div>
+              <button className="btn" type="button" onClick={() => { setTplDraft(tplSaved || defaultReviewTemplate(reviewLang)); setShowTpl(v => !v) }}>{showTpl ? 'Close' : 'Edit message'}</button>
+            </div></div>
+          {showTpl && <div className="mkMsgEdit"><label className="field"><span>Your message</span><textarea rows={11} value={tplDraft} onChange={e => setTplDraft(e.target.value)} /></label>
+            <small>Type <b>{'{name}'}</b> for the customer’s name, <b>{'{item}'}</b> for what they ordered and <b>{'{link}'}</b> for your Google review link.</small>
+            <div className="mkMsgBtns"><button className="primary" type="button" onClick={() => { void saveTemplate(tplDraft); setShowTpl(false) }}>Save Message</button><button className="btn" type="button" onClick={() => { void saveTemplate(''); setShowTpl(false) }}>Use Standard Message</button></div></div>}
+          <div className="mkMsgPreview"><span>Preview{reviewsShown[0] ? ` · ${firstName(reviewsShown[0].order.customer_name)}` : ''}</span><p>{buildReview(showTpl ? tplDraft || activeTemplate : activeTemplate, reviewsShown[0] ? firstName(reviewsShown[0].order.customer_name) : 'Mei', reviewsShown[0] ? itemOf(reviewsShown[0].order) : 'bouquet', reviewUrl)}</p></div>
+        </div>
+        {reviewsShown.length > 0 && <div className="mkPickBar"><label className="mkPickAll"><input type="checkbox" checked={reviewsShown.filter(x => waNumber(x.order.customer_phone)).length > 0 && reviewsShown.filter(x => waNumber(x.order.customer_phone)).every(x => picked.has(x.key))} onChange={e => setPicked(e.target.checked ? new Set(reviewsShown.filter(x => waNumber(x.order.customer_phone)).map(x => x.key)) : new Set())} /> Select all</label><span>{picked.size} selected</span><button className="whatsapp" type="button" disabled={!picked.size} onClick={startQueue}>Send to {picked.size || ''} selected</button></div>}
         {reviewsShown.length ? <div className="mkList">{reviewsShown.map(x => <article key={x.key} className="mkRow">
-          <div className="mkWhen"><b>{pretty(dateOf(x.order))}</b><span>{daysBetween(dateOf(x.order), today) === 0 ? 'Today' : `${daysBetween(dateOf(x.order), today)}d ago`}</span></div>
+          <div className="mkWhen"><label className="mkPick"><input type="checkbox" aria-label={`Select ${x.order.customer_name || 'customer'}`} disabled={!waNumber(x.order.customer_phone)} checked={picked.has(x.key)} onChange={e => setPicked(p => { const n = new Set(p); if (e.target.checked) n.add(x.key); else n.delete(x.key); return n })} /><b>{pretty(dateOf(x.order))}</b></label><span>{daysBetween(dateOf(x.order), today) === 0 ? 'Today' : `${daysBetween(dateOf(x.order), today)}d ago`}</span></div>
           <Who o={x.order} />
           <div className="mkWhat"><span className="mkTag">{itemOf(x.order)}</span><small>{formatRM(Number(x.order.amount || 0))}{x.order.occasion ? ` · ${x.order.occasion}` : ''}</small></div>
           <StatusPill k={x.key} />
-          <Actions k={x.key} phone={x.order.customer_phone} name={x.order.customer_name} kind="review" text={templates.review(firstName(x.order.customer_name), itemOf(x.order), reviewUrl)} />
+          <Actions k={x.key} phone={x.order.customer_phone} name={x.order.customer_name} kind="review" text={reviewText(x.order)} />
         </article>)}</div> : <div className="emptyState">No completed orders waiting for a thank-you.</div>}
       </>}
 
@@ -280,5 +330,15 @@ export default function Marketing() {
       </>}
       </>}
     </section>
+    {queue && <div className="modalBackdrop" onMouseDown={e => { if (e.currentTarget === e.target) setQueue(null) }}><div className="modal card smallModal mkQueue" role="dialog" aria-modal="true" aria-labelledby="mkQTitle">
+      <div className="modalHead"><div><h2 id="mkQTitle">{qi < queue.length ? `Customer ${qi + 1} of ${queue.length}` : 'All done'}</h2><div className="sub">{qi < queue.length ? 'Tap the green button. WhatsApp opens with the message ready. Press Send there, come back and tap again.' : `${queue.length} ${queue.length === 1 ? 'customer was' : 'customers were'} opened in WhatsApp and marked as contacted.`}</div></div><button type="button" aria-label="Close" onClick={() => setQueue(null)}>✕</button></div>
+      <div className="mkQProgress" aria-hidden="true"><i style={{ width: `${Math.min(100, (qi / queue.length) * 100)}%` }} /></div>
+      {qi < queue.length ? <>
+        <div className="mkQWho"><strong>{queue[qi].name || 'No name'}</strong><span>{queue[qi].phone}</span></div>
+        <p className="mkQText">{queue[qi].text}</p>
+        <div className="modalActions"><button type="button" className="btn" onClick={() => setQi(qi + 1)}>Skip</button><button type="button" className="whatsapp" autoFocus onClick={sendQueued}>{qi === queue.length - 1 ? 'Open WhatsApp (last one)' : 'Open WhatsApp and continue'}</button></div>
+        {queue[qi + 1] && <div className="sub mkQNext">Next: {queue[qi + 1].name || queue[qi + 1].phone}</div>}
+      </> : <div className="modalActions"><button type="button" className="primary" autoFocus onClick={() => setQueue(null)}>Finish</button></div>}
+    </div></div>}
   </Shell>
 }

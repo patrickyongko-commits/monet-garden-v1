@@ -45,6 +45,35 @@ export function festivalsFor(year: number): Festival[] {
 export const RECURRING = ['Anniversary', 'Birthday', 'Wedding']
 const occasionPhrase = (o: string) => o === 'Birthday' ? 'a birthday' : o === 'Wedding' ? 'a wedding' : 'an anniversary'
 
+// Google-review request messages. {name}, {item} and {link} are filled in per customer.
+export const REVIEW_TEMPLATES = {
+  en: `Hi {name} 🌸
+
+Thank you for choosing Monet Garden! We hope you loved your {item}.
+
+If you have a minute, would you share a quick Google review? It only takes about 30 seconds and it really helps our small team:
+{link}
+
+Thank you so much, and see you again soon! 💐
+Monet Garden`,
+  zh: `{name} 您好 🌸
+
+感谢您选择 Monet Garden！希望您喜欢这次的{item}。
+
+如果您有空，可以帮我们留一则 Google 评价吗？只需要大约 30 秒，对我们这个小团队帮助很大：
+{link}
+
+再次感谢，期待下次为您服务！💐
+Monet Garden`,
+} as const
+export type ReviewLang = 'en' | 'zh' | 'both'
+export const defaultReviewTemplate = (lang: ReviewLang) => lang === 'both' ? `${REVIEW_TEMPLATES.en}\n\n———\n\n${REVIEW_TEMPLATES.zh}` : REVIEW_TEMPLATES[lang]
+export function buildReview(template: string, name: string, item: string, url: string) {
+  let t = template
+  if (!url) t = t.replace(/[:：]\s*\n\{link\}/g, '.').replace(/\n?[^\n]*\{link\}[^\n]*/g, '')
+  return t.replace(/\{name\}/g, name).replace(/\{item\}/g, item.toLowerCase()).replace(/\{link\}/g, url).replace(/\n{3,}/g, '\n\n').trim()
+}
+
 export const templates = {
   occasion: (name: string, occasion: string, item: string, lastDate: string, due: string) =>
     `Hi ${name}, this is Monet Garden. On ${pretty(lastDate, true)} you celebrated ${occasionPhrase(occasion)} with our ${item.toLowerCase()}. It's coming up again on ${pretty(due)}. Would you like us to prepare something for you this year? Just reply here and we'll arrange it.`,

@@ -41,7 +41,7 @@ async function loadMedia(): Promise<Media> {
 }
 
 export default function BannerMedia({ focus = 'center 45%', page }: { focus?: string; page?: string }) {
-  const [image, setImage] = useState('/login-poster.webp')
+  const [image, setImage] = useState(cached?.image || '/login-poster.webp')
   const [video, setVideo] = useState('')
   const [playing, setPlaying] = useState(false)
 
@@ -75,7 +75,7 @@ export default function BannerMedia({ focus = 'center 45%', page }: { focus?: st
           preload="metadata"
           style={{ objectPosition: focus }}
           className={playing ? 'isPlaying' : ''}
-          onPlaying={() => setPlaying(true)}
+          onPlaying={e => { const v: any = e.currentTarget; if (typeof v.requestVideoFrameCallback === 'function') v.requestVideoFrameCallback(() => setPlaying(true)); else setTimeout(() => setPlaying(true), 250) }}
           onError={() => setVideo(v => (cached && v !== cached.video ? cached.video : ''))}
         />
       )}
