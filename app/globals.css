@@ -2468,3 +2468,84 @@ body,.app,.main{background-color:var(--mg-ivory)!important}
 .quietDanger{color:#9b1c2c!important}
 @media(max-width:700px){.pageVideoList{grid-template-columns:1fr}.pageVideoList li{grid-template-columns:72px 1fr;}.pageVideoThumb{width:72px;height:44px}.pageVideoActions{grid-column:1/-1}.pageVideoActions>*{flex:1;justify-content:center}}
 .side .brandSeal img{width:72px}
+
+/* ================================================================
+   Quiet layer (Dec 2026): less decoration, more restraint.
+   Colour only means something (red = action or current place,
+   green/amber = status). No gradients, glows or nested boxed cards.
+   ================================================================ */
+:root{--q-bg:#F4F3F1;--q-surface:#FFFFFF;--q-ink:#1E1A1B;--q-muted:#6B6466;--q-line:#E6E1DD;--q-red:#BC1E2D;--q-wine:#5E1822;--q-wine-2:#4A141C}
+body{background:var(--q-bg)!important;color:var(--q-ink)}
+.main{background:transparent!important}
+
+/* Labels: no shouting. Title case text, normal tracking. */
+.main :is(span,small,label,th,b,strong,p,div,a,button,h2,h3,h4,dt,dd,li){text-transform:none!important}
+.main :is(small,label,th,.eyebrow,[class*="Label"],[class*="label"],[class*="Tag"],[class*="Kicker"],[class*="kicker"]){letter-spacing:0!important}
+.main .eyebrow{font-size:12px!important;font-weight:600!important;color:var(--q-muted)!important;display:block}
+.main .eyebrow::before,.main .eyebrow::after{display:none!important}
+.main th{font-size:12px!important;font-weight:600!important;color:var(--q-muted)!important;background:transparent!important;border-bottom:1px solid var(--q-line)!important}
+
+/* Surfaces: one level of card, hairline, no shadow */
+.main :is(.card,.section,section,.analyticsCard,.adminUploadPanel,.tableWrap,.chartCard){box-shadow:none!important}
+.main :is(.card,.section,.analyticsCard,.adminUploadPanel){background:var(--q-surface)!important;border:1px solid var(--q-line)!important;border-radius:14px!important;background-image:none!important}
+.main .adminUploadPanel{border-style:solid!important}
+.main :is(.card,.section,.analyticsCard) :is(.card,.section,[class*="Kpi"] > div,[class*="kpi"] > div,[class*="Stat"] > div,[class*="stats"] > div,[class*="Summary"] > div){box-shadow:none!important;background-image:none!important}
+.main *{box-shadow:none}
+.main :is(button,.btn,a.btn,.primary){box-shadow:none!important;text-shadow:none!important}
+
+/* Primary actions: flat brand red */
+.main :is(button.primary,.btn.primary,a.primary,.primary){background:var(--q-red)!important;background-image:none!important;border-color:var(--q-red)!important;color:#fff!important}
+.main :is(button.primary,.btn.primary,a.primary,.primary):hover{background:#A31926!important}
+.main :is(button,.btn):not(.primary):not(.danger){background-image:none!important}
+
+/* Dark highlight panels: one flat deep wine, no gradient washes */
+.main .performanceTable tr.total td,.main tr[class*="total"] td{background:#FAF8F6!important}
+
+/* Sidebar: white, quiet nav, a thin red mark for the current page */
+.side{background:#FFFFFF!important;border-right:1px solid var(--q-line)!important;backdrop-filter:none!important}
+.side .nav a{background:transparent!important;background-image:none!important;box-shadow:none!important;color:#3A3335!important;border-radius:8px!important;position:relative}
+.side .nav a:hover{background:#F6F3F1!important;color:var(--q-ink)!important}
+.side .nav a.active{background:#F8EEEE!important;color:var(--q-wine)!important;font-weight:600!important}
+.side .nav a.active::before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:2px;background:var(--q-red)}
+.side .nav a.active::after{display:none!important}
+.side .navGroupLabel{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:600!important;color:#9A9194!important}
+.side .signOutBtn{background:transparent!important;border-color:var(--q-line)!important}
+
+/* Logo badge: the seal itself, nothing around it */
+.side .brandBadge{background:none!important;box-shadow:none!important;padding:8px 0 20px!important;margin:0 0 18px!important;border-radius:0!important;border-bottom:1px solid var(--q-line)}
+.side .brandBadge::before{display:none!important}
+.side .brandSeal{width:132px!important;height:132px!important;border-radius:0!important;background:none!important;box-shadow:none!important;margin:0 0 10px!important}
+.side .brandRole{border-top:0!important;margin-top:0!important;padding-top:0!important;max-width:none!important;font-size:12.5px!important;font-weight:500!important;letter-spacing:0!important;color:var(--q-muted)!important}
+.side .brandBadge:hover .brandSeal{box-shadow:none!important}
+@media(prefers-reduced-motion:no-preference){.side .brandSeal{transition:transform .3s cubic-bezier(.16,1,.3,1)}.side .brandBadge:hover .brandSeal{transform:rotate(-8deg)}}
+
+/* Status pills: text colour carries the meaning; tint kept very light */
+.main [class*="pill"],.main [class*="Pill"],.main [class*="badge"],.main [class*="Badge"]{box-shadow:none!important;background-image:none!important}
+
+/* Section heads: heading does the work, no ornaments */
+.main .sectionHead h2,.main h2{font-family:var(--font-ui)!important;font-size:18px!important;font-weight:600!important;letter-spacing:-.01em!important}
+.main .sectionHead .sub,.main .sub{color:var(--q-muted)!important}
+/* Quiet layer, pass 2 */
+.main span:not(.title),.main em,.main i{letter-spacing:0!important}
+.main em,.main i{text-transform:none!important}
+.main .performanceHero{background:var(--q-wine)!important;background-image:none!important;border:0!important}
+.main .performanceHero::before,.main .performanceHero::after{display:none!important}
+.main .performanceHeroMain>span,.main .performanceHeroStats>div>span{font-size:13px!important;font-weight:500!important;color:rgba(255,255,255,.74)!important}
+.main .isCurrentMonth{background:#fff!important;background-image:none!important;border-color:var(--q-red)!important}
+.main .currentMonthBadge{background:transparent!important;color:var(--q-red)!important;padding:0!important;font-style:normal;font-weight:600}
+.main [class*="Icon"],.main [class*="icon"]:not(svg){box-shadow:none!important;background-image:none!important}
+.dInfoHoliday em,.dInfo em{text-transform:none!important;letter-spacing:0!important}
+.side .nav a.active{box-shadow:none!important;filter:none!important}
+
+html body .main :is(section,.card,.section,.analyticsCard,.adminUploadPanel){box-shadow:none!important}
+/* Flat deep wine for the few dark panels */
+.main :is(.deliveryMonthlyHighlight,.deliveryYearlyReport,.yearlySummary,.top3CustomerFeature.rank-1,.performanceHero){background:var(--q-wine)!important;background-image:none!important;border-color:var(--q-wine)!important}
+.main .top3CustomerFeature:not(.rank-1){background:#fff!important;background-image:none!important}
+.main :is(.deliveryMonthlyHighlight,.deliveryYearlyReport,.yearlySummary,.performanceHero,.top3CustomerFeature.rank-1) :is(h2,h3,strong,b){color:#fff!important}
+.main :is(.deliveryMonthlyHighlight,.deliveryYearlyReport,.yearlySummary) :is(span,small,p,.sub,.eyebrow){color:rgba(255,255,255,.74)!important}
+.main :is(.deliveryYearlyReport,.yearlySummary) [class*="Figures"]>div,.main .deliveryYearlyReport [class*="Totals"]>div{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.14)!important}
+/* No double frames or glows on the film banners and dark tiles */
+.top.pageBanner::before,.brandVideoFrame.dashboardVideoFrame::after{display:none!important}
+.main .top.pageBanner,.main .brandVideoFrame,.main [class*="Highlight"],.main [class*="highlight"],.main .performanceHero{box-shadow:none!important}
+.main .brandVideoOverlay *,.main .dInfo *{letter-spacing:0!important}
+.main .brandVideoOverlay h1{letter-spacing:-.01em!important}

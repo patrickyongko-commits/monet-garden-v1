@@ -63,9 +63,9 @@ export default function AdminPage(){
  }
  if(checking)return <Shell active="Settings"><div className="card">Checking administrator access…</div></Shell>
  if(!allowed)return null
- return <Shell active="Settings"><div className="top pageBanner"><BannerMedia focus="center 50%" page="settings"/><div><span className="eyebrow">MONET GARDEN · ADMINISTRATION</span><div className="title">Settings</div><div className="sub">Your account password and the banner videos for each page.</div></div></div>
+ return <Shell active="Settings"><div className="top pageBanner"><BannerMedia focus="center 50%" page="settings"/><div><div className="title">Settings</div><div className="sub">Your account password and the banner videos for each page.</div></div></div>
   {message&&<div className="msg">{message}</div>}
-  <section className="adminUploadPanel settingsPasswordCard"><div className="settingsVideoHeader"><div><h2>Change Password</h2><p className="sub">For the account you are signed in with. You stay signed in after changing it.</p></div><span className="settingsVideoTag">ACCOUNT</span></div>
+  <section className="adminUploadPanel settingsPasswordCard"><div className="settingsVideoHeader"><div><h2>Change Password</h2><p className="sub">For the account you are signed in with. You stay signed in after changing it.</p></div><span className="settingsVideoTag">Account</span></div>
    <form className="settingsPasswordForm" onSubmit={changePassword}>
     <div className="field"><label htmlFor="pw-current">Current Password</label><input id="pw-current" type={showPw?'text':'password'} autoComplete="current-password" value={pw.current} onChange={e=>setPw({...pw,current:e.target.value})} required/></div>
     <div className="field"><label htmlFor="pw-new">New Password</label><input id="pw-new" type={showPw?'text':'password'} autoComplete="new-password" minLength={8} value={pw.next} onChange={e=>setPw({...pw,next:e.target.value})} required/><small className="sub">At least 8 characters. Avoid using your email or the company name.</small></div>
