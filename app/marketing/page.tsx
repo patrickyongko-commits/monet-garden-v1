@@ -193,6 +193,9 @@ export default function Marketing() {
       if (!recent.length) return null
       const items = new Map<string, number>(); recent.forEach(o => items.set(itemOf(o), (items.get(itemOf(o)) || 0) + 1))
       const last = recent.reduce((a, b) => a.order_date > b.order_date ? a : b)
+      // Cash sales, walk-ins and people without a name or a usable phone number are not customers to thank.
+      const who = norm(last.customer_name)
+      if (!who || /\bcash\b|walk[\s-]?in|^unknown$|^n\/?a$/i.test(who) || !waNumber(last.customer_phone)) return null
       return { key: `thanks:${customerKey(last)}:${today.slice(0, 4)}`, last, count: recent.length, total: recent.reduce((s, o) => s + Number(o.amount || 0), 0), fav: [...items.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] }
     }).filter(Boolean).sort((a: any, b: any) => b.total - a.total).slice(0, 20) as any[]
   }, [byCustomer, today])
@@ -314,9 +317,9 @@ export default function Marketing() {
       </>}
 
       {tab === 'top' && <>
-        <div className="mkIntro"><h2>Top Customers · Last 12 Months</h2><p className="sub">Your 20 biggest customers by spend. A personal thank-you keeps them coming back.</p></div>
+        <div className="mkIntro"><h2>Top Customers · Last 12 Months</h2><p className="sub">Your 20 biggest customers by spend, not counting cash sales or customers without a name or phone number. A personal thank-you keeps them coming back.</p></div>
         <div className="tableWrap"><table className="table mkTable"><thead><tr><th>#</th><th>Customer</th><th>Orders</th><th>Spend</th><th>Favourite</th><th>Last Order</th><th></th></tr></thead><tbody>
-          {top.map((x, i) => <tr key={x.key}><td>{i + 1}</td><td><strong>{x.last.customer_name || 'No name'}</strong><br /><small>{x.last.customer_phone || '—'}</small></td><td>{x.count}</td><td>{formatRM(x.total)}</td><td>{x.fav || '—'}</td><td>{pretty(x.last.order_date, true)}</td><td><div className="mkActions"><StatusPill k={x.key} /><button className="whatsapp" disabled={!waNumber(x.last.customer_phone)} onClick={() => sendWhatsApp(x.key, x.last.customer_phone, templates.thanks(firstName(x.last.customer_name)), { kind: 'thanks', name: x.last.customer_name })}>Thank</button></div></td></tr>)}
+          {top.map((x, i) => <tr key={x.key}><td>{i + 1}</td><td><strong>{x.last.customer_name || 'No name'}</strong><br /><small>{x.last.customer_phone || '—'}</small></td><td>{x.count}</td><td>{formatRM(x.total)}</td><td>{x.fav || '—'}</td><td>{pretty(x.last.order_date, true)}</td><td><div className="mkActions"><StatusPill k={x.key} /><button className="whatsapp" disabled={!waNumber(x.last.customer_phone)} onClick={() => sendWhatsApp(x.key, x.last.customer_phone, templates.thanks(firstName(x.last.customer_name)), { kind: 'thanks', name: x.last.customer_name })}>WhatsApp</button></div></td></tr>)}
           {!top.length && <tr><td colSpan={7}><div className="emptyState">No orders in the last 12 months.</div></td></tr>}
         </tbody></table></div>
       </>}
