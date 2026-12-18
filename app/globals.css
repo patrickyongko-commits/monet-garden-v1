@@ -2637,3 +2637,11 @@ html body .main :is(section,.card,.section,.analyticsCard,.adminUploadPanel){box
 }
 /* Short pages on phones: keep the top bar its own height instead of stretching it */
 @media(max-width:800px){.wrap{align-content:start;grid-template-rows:auto 1fr}}
+/* iOS Safari: date, month and time inputs ignore width/height unless appearance is reset */
+input[type="date"],input[type="month"],input[type="time"],input[type="datetime-local"]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;text-align:left;line-height:1.2}
+.field input[type="date"],.field input[type="month"],.form input[type="date"]{display:block;width:100%}
+input[type="date"]::-webkit-date-and-time-value,input[type="month"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date-and-time-value{text-align:left;min-height:1.2em;margin:0}
+input[type="date"]::-webkit-datetime-edit,input[type="month"]::-webkit-datetime-edit,input[type="time"]::-webkit-datetime-edit{padding:0}
+@media(max-width:560px){
+  .deliveryFormModal .field input[type="date"]{display:block;height:42px!important;min-height:42px;padding:9px 10px!important;overflow:hidden}
+}
