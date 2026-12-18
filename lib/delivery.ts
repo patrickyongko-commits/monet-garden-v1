@@ -14,8 +14,8 @@ export function phoneKey(v?: string | null) {
   return digits.startsWith('60') ? digits.slice(1) : digits
 }
 
-// Wholesale bundles: every outstation delivery, plus local deliveries marked wholesale.
-// These carry bundles and sales. Other local deliveries are retail flower orders: counted, not sold here.
+// Wholesale boxes: every outstation delivery, plus local deliveries marked wholesale.
+// These carry boxes and sales. Other local deliveries are retail flower orders: counted, not sold here.
 export const isWholesale = (o: { sales_area?: string | null; is_wholesale?: boolean | null }) =>
   o?.sales_area === 'outstation' || o?.is_wholesale === true
 export const isLocalRetail = (o: { sales_area?: string | null; is_wholesale?: boolean | null }) =>

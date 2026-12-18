@@ -101,7 +101,7 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
    <div>
     
     <h2>Sales Overview</h2>
-    <p>Florist sales and wholesale bundle sales. Local retail delivery is shown as an order count only.</p>
+    <p>Florist sales and wholesale box sales. Local retail delivery is shown as an order count only.</p>
    </div>
    <div className="performancePeriod">
     <span>Reporting Period</span>
@@ -136,7 +136,7 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
    <div className="performanceKpi">
     <div className="performanceKpiTop"><span className="performanceKpiIcon outstation"><TruckIcon/></span><small>Wholesale Sales</small></div>
     <strong><CountUp value={monthOutSales} format={rm}/></strong>
-    <span>{outstationDelivery.length} {outstationDelivery.length===1?'delivery':'deliveries'} · {outstationBoxes} bundles · {outstationDelivery.filter(o=>o.sales_area==='local').length} local</span>
+    <span>{outstationDelivery.length} {outstationDelivery.length===1?'delivery':'deliveries'} · {outstationBoxes} boxes · {outstationDelivery.filter(o=>o.sales_area==='local').length} local</span>
    </div>
   </div>
   <div className="performanceTableHeader">
@@ -160,10 +160,10 @@ async function importFile(file:File){setImportMsg('');try{const buf=await file.a
       <td><span className="performanceStatus neutral">Order count only · not counted as sales</span></td>
      </tr>
      <tr>
-      <td><div className="performanceChannel"><span className="performanceChannelMark outstationMark"><TruckIcon/></span><div><strong>Wholesale Bundles</strong><small>Local and outstation bundle deliveries</small></div></div></td>
-      <td><strong>{outstationDelivery.length}</strong><small>deliveries · {outstationBoxes} bundles</small></td>
+      <td><div className="performanceChannel"><span className="performanceChannelMark outstationMark"><TruckIcon/></span><div><strong>Wholesale Boxes</strong><small>Local and outstation box deliveries</small></div></div></td>
+      <td><strong>{outstationDelivery.length}</strong><small>deliveries · {outstationBoxes} boxes</small></td>
       <td><strong className="performanceAmount">{rm(monthOutSales)}</strong></td>
-      <td><span className="performanceStatus neutral">{outstationBoxes} bundles delivered</span></td>
+      <td><span className="performanceStatus neutral">{outstationBoxes} boxes delivered</span></td>
      </tr>
     </tbody>
     <tfoot><tr><td><div className="performanceChannel"><span className="performanceChannelMark totalMark"><SumIcon/></span><div><strong>Total Sales</strong><small>Florist + wholesale</small></div></div></td><td><strong>{monthOrders.length + outstationDelivery.length}</strong><small>orders / records</small></td><td><strong className="performanceAmount">{rm(currentMonthCombined)}</strong></td><td><span className="performanceStatus summary">Local delivery not counted as sales</span></td></tr></tfoot>
