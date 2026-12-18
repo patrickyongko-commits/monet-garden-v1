@@ -140,7 +140,7 @@ export default function Florists(){
   }
 
   return <Shell active="Florist Portal">
-    <div className="top pageBanner"><BannerMedia focus="center 45%"/>
+    <div className="top pageBanner"><BannerMedia focus="center 45%" page="florists"/>
       <div><span className="eyebrow">MONET GARDEN · TEAM</span><div className="title">Florist Portal</div><div className="sub">Florist register, commission rates and monthly commission.</div></div>
       <div className="bannerActions"><Link className="btn bannerAside" href="/">← Dashboard</Link></div>
     </div>

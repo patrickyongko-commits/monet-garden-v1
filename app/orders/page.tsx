@@ -65,7 +65,7 @@ function chooseView(v:'cards'|'list'){setViewMode(v);try{localStorage.setItem('m
  function toggleAll(){setSelected(allFilteredSelected?[]:filtered.map(o=>o.id))}
  return <Shell active="Orders">
   <div className="top ordersPageTop pageBanner">
-    <BannerMedia focus="center 40%"/>
+    <BannerMedia focus="center 40%" page="orders"/>
     <div className="ordersPageIntro"><span className="eyebrow">MONET GARDEN · ORDERS</span><div className="title">Orders</div><div className="sub">Collections, order dates and customer details in one place.</div></div>
     <div className="ordersTopActions bannerActions"><Link className="btn primary ordersNewOrderButton" href="/orders/new">+ New Order</Link><Link className="btn bannerAside" href="/orders/deleted">Deleted History</Link></div>
   </div>

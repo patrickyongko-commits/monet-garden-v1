@@ -110,7 +110,7 @@ export default function DriversPortal(){
   w.document.close();w.focus();setTimeout(()=>w.print(),400)
  }
  return <Shell active="Driver Portal">
-  <header className="top pageBanner"><BannerMedia focus="center 60%"/><div><span className="eyebrow">MONET GARDEN · TEAM</span><div className="title">Driver Portal</div><div className="sub">Driver register, deliveries and commission.</div></div><div className="bannerActions"><Link className="btn bannerAside" href="/">← Dashboard</Link></div></header>
+  <header className="top pageBanner"><BannerMedia focus="center 60%" page="drivers"/><div><span className="eyebrow">MONET GARDEN · TEAM</span><div className="title">Driver Portal</div><div className="sub">Driver register, deliveries and commission.</div></div><div className="bannerActions"><Link className="btn bannerAside" href="/">← Dashboard</Link></div></header>
   {message&&<div className="msg">{message}</div>}
   <section className="section card">
    <div className="sectionHead"><div><h2>{editingId?'Edit Driver':'Driver Register'}</h2><div className="sub">Maintain driver contact details. Inactive drivers remain in historical delivery reports.</div></div></div>

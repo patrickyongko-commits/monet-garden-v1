@@ -26,8 +26,11 @@ export default function Shell({children,active}:{children:ReactNode,active:strin
     <Link href="/" className="mobileBarBrand" onClick={()=>setMenuOpen(false)}><Image src="/logo.png" alt="" width={32} height={32}/><span><strong>MONET GARDEN</strong><small>{active}</small></span></Link>
     <button type="button" className="mobileMenuButton" aria-expanded={menuOpen} aria-controls="portal-nav" onClick={()=>setMenuOpen(v=>!v)}>{menuOpen?'Close':'Menu'}</button>
    </div>
-   <Image src="/logo.png" alt="MONET GARDEN" width={110} height={110} className="logo"/>
-   <div className="portalBrand"><span>Monet Garden</span><small>Sales Management</small></div>
+   <Link href="/" className="brandBadge" aria-label="Monet Garden, Orders and Deliveries Management. Go to Dashboard" onClick={()=>setMenuOpen(false)}>
+    <span className="brandSeal"><Image src="/logo.png" alt="" width={84} height={84} priority/></span>
+    <span className="brandName">Monet Garden</span>
+    <span className="brandRole">Orders &amp; Deliveries Management</span>
+   </Link>
    <nav className="nav" id="portal-nav">{navGroups.filter(group=>group.label!=='Administration'||isAdmin).map(group=><section className="navGroup" key={group.label}><div className="navGroupLabel">{group.label}</div>{group.items.map(item=><Link key={item.href} className={active===item.name?'active':''} aria-current={active===item.name?'page':undefined} href={item.href} onClick={()=>setMenuOpen(false)}>{item.name}</Link>)}</section>)}</nav>
    <button className="signOutBtn" onClick={()=>supabase.auth.signOut()}>Sign Out</button>
   </aside>

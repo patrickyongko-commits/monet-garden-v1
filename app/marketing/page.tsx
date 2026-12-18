@@ -194,7 +194,7 @@ export default function Marketing() {
   const Who = ({ o }: { o: Order }) => <div className="mkWho"><strong>{o.customer_name || 'No name'}</strong><span>{o.customer_phone || 'No phone'}{o.customer_source ? ` · ${o.customer_source}` : ''}</span></div>
 
   return <Shell active="Marketing">
-    <div className="top pageBanner"><BannerMedia focus="center 45%" />
+    <div className="top pageBanner"><BannerMedia focus="center 45%" page="marketing"/>
       <div><span className="eyebrow">MONET GARDEN · GROWTH</span><div className="title">Marketing</div><div className="sub">Who to contact this week, and why. Everything comes from your orders.</div></div>
       <div className="bannerActions"><Link className="btn bannerAside" href="/">← Dashboard</Link></div>
     </div>
