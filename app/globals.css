@@ -2549,3 +2549,50 @@ html body .main :is(section,.card,.section,.analyticsCard,.adminUploadPanel){box
 .main .top.pageBanner,.main .brandVideoFrame,.main [class*="Highlight"],.main [class*="highlight"],.main .performanceHero{box-shadow:none!important}
 .main .brandVideoOverlay *,.main .dInfo *{letter-spacing:0!important}
 .main .brandVideoOverlay h1{letter-spacing:-.01em!important}
+
+/* Weather: morning / noon / afternoon */
+.dInfoParts{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.dInfoParts li{display:grid;justify-items:center;gap:2px;padding:8px 6px;border-radius:10px;text-align:center;min-width:76px}
+.dInfoParts li.isNow{background:rgba(255,255,255,.12)}
+.dInfoParts li.isPast{opacity:.5}
+.dInfoPartName{font-size:12px;font-weight:600;white-space:nowrap}
+.dInfoPartName small{font-weight:500;opacity:.8}
+.dInfoPartIcon{line-height:0;margin:2px 0}
+.dInfoParts b{font-size:16px;font-weight:600;line-height:1.1}
+.dInfoParts i{font-style:normal;font-size:11.5px;opacity:.82;white-space:nowrap}
+.dInfoTomorrow{display:block;margin-top:8px;font-style:normal;font-size:12px;opacity:.82}
+.dInfo-overlay .dInfoTomorrow{text-align:right}
+.dInfo-strip .dInfoParts li.isNow{background:#F6EEEE}
+.dInfo-strip .dInfoParts{max-width:420px}
+@media(max-width:700px){.dInfo-strip .dInfoWeather{grid-column:1/-1;order:-1}.dInfo-strip .dInfoParts{max-width:none}.dInfoParts li{min-width:0}}
+.dInfoPartName small{font-size:11px}
+/* On the film: keep the forecast compact so it fits under the clock */
+.dInfo-overlay .dInfoWeatherText .dInfoIcon{display:none!important}
+.dInfo-overlay .dInfoParts{margin-top:8px;gap:2px}
+.dInfo-overlay .dInfoParts li{grid-template-columns:auto auto;column-gap:6px;row-gap:0;padding:6px 8px;justify-items:start;align-items:center;text-align:left}
+.dInfo-overlay .dInfoPartName{grid-column:1/-1}
+.dInfo-overlay .dInfoParts li>i:first-of-type{display:none}
+.dInfo-overlay .dInfoParts li>i:last-of-type{grid-column:1/-1}
+.dInfo-overlay .dInfoTomorrow{margin-top:6px}
+/* Tablet: forecast moves out of the film into the strip, like phones */
+@media(min-width:701px) and (max-width:1100px){
+  .dInfo-overlay{display:none!important}
+  .dInfo-strip{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 4px}
+  .dInfo-strip>div{padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--q-line)}
+  .dInfo-strip em{font-size:12px!important;font-style:normal;color:#6B6466}
+  .dInfo-strip b{font-size:var(--fs-md);font-weight:700;color:#241a1c}
+  .dInfo-strip i{font-size:var(--fs-xs);color:#6b5d60}
+  .dInfo-strip .dInfoIcon{color:#761f2d}
+  .dInfo-strip .dInfoParts{max-width:520px}
+  .dInfo-strip .dInfoParts li.isNow{background:#F6EEEE}
+}
+.dInfo-strip em{letter-spacing:0!important;font-style:normal}
+/* Final check: contrast fixes (all text ≥ 4.5:1) */
+.side .navGroupLabel{color:#736A6D!important}
+.main .dashboardPerformancePanel p,.main .performanceTableNote{color:#5F585A!important}
+.main .deliveryMonthlyTotals small,.main .reportRangeNote{color:#5F585A!important}
+.main .top3CustomerFeature:not(.rank-1) :is(span,small,.top3CustomerFeatureRank){color:#6E4A50!important}
+.main .top3CustomerFeature.rank-1 :is(span,small){color:#F1DDE0!important}
+.main .settingsVideoEmpty,.pageVideoThumb span{color:#5F585A!important}
+.mobileBarBrand{min-height:44px;display:flex;align-items:center}
+@media(max-width:700px){.overdueBanner .btn{min-height:44px}}
