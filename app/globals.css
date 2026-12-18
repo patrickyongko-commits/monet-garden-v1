@@ -2596,3 +2596,21 @@ html body .main :is(section,.card,.section,.analyticsCard,.adminUploadPanel){box
 .main .settingsVideoEmpty,.pageVideoThumb span{color:#5F585A!important}
 .mobileBarBrand{min-height:44px;display:flex;align-items:center}
 @media(max-width:700px){.overdueBanner .btn{min-height:44px}}
+/* Delivery form on phones: fit on one screen without scrolling */
+@media(max-width:560px){
+  .deliveryFormModal{padding:16px!important;max-height:calc(100dvh - 20px)!important}
+  .deliveryFormModal .modalHead{margin-bottom:10px}
+  .deliveryFormModal .modalHead .sub{display:none}
+  .deliveryFormModal .modalHead>button{min-height:36px}
+  .deliveryFormModal .form{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  .deliveryFormModal .field{gap:4px;min-width:0}
+  .deliveryFormModal .field.full{grid-column:1/-1}
+  .deliveryFormModal .field.pairField{grid-column:auto!important}
+  .deliveryFormModal .field.statusField{grid-column:1/-1}
+  .deliveryFormModal .field label{font-size:var(--fs-2xs)!important}
+  .deliveryFormModal .field input,.deliveryFormModal .field select{height:42px!important;min-height:42px;padding:8px 10px!important;font-size:16px!important;min-width:0;width:100%}
+  .deliveryFormModal .inlineFields{flex-direction:row!important}
+  .deliveryFormModal .inlineFields .btn,.deliveryFormModal .inlineFields button{white-space:nowrap;height:42px;min-height:42px;padding:0 10px!important}
+  .deliveryFormModal .segmented{display:flex;width:100%}.deliveryFormModal .segmented button{flex:1;min-height:38px!important;height:38px!important}
+  .deliveryFormModal .modalActions{margin-top:12px}.deliveryFormModal .modalActions>*{flex:1}
+}
