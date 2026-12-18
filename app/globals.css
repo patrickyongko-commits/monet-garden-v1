@@ -2423,3 +2423,15 @@ body,.app,.main{background-color:var(--mg-ivory)!important}
 .countUpGhost{visibility:hidden}
 .main .countUp,.main .countUp>span{font:inherit!important;letter-spacing:inherit!important;text-transform:none!important;color:inherit!important;margin:0!important;padding:0!important;opacity:1!important;line-height:inherit!important}
 .main .countUp>.countUpGhost{visibility:hidden!important}
+
+/* Wholesale: delivery kind switch and old-record review */
+.kindSeg{width:fit-content;height:40px}.kindSeg button{padding:0 16px!important}
+.wholesaleReview .reviewHint{display:block;font-size:var(--fs-xs);color:#8a5a00}
+.wholesaleReview .reviewBundles{width:84px;height:36px}
+.wholesaleReview .reviewNote{margin-top:10px}
+@media(max-width:700px){.kindSeg{width:100%}.kindSeg button{flex:1}}
+.section.wholesaleReview{margin-bottom:16px}
+.kindSeg{height:auto;min-height:44px}.kindSeg button{white-space:nowrap}
+@media(max-width:700px){.kindSeg button{padding:0 8px!important;font-size:var(--fs-sm)}}
+.wholesaleReview .reviewBundles{border:1px solid var(--line,#e6dcd6);border-radius:10px;padding:0 10px;font:inherit;background:#fff;color:inherit}
+.wholesaleReview .reviewBundles:focus-visible{outline:2px solid var(--wine,#761f2d);outline-offset:2px}
