@@ -2614,3 +2614,26 @@ html body .main :is(section,.card,.section,.analyticsCard,.adminUploadPanel){box
   .deliveryFormModal .segmented{display:flex;width:100%}.deliveryFormModal .segmented button{flex:1;min-height:38px!important;height:38px!important}
   .deliveryFormModal .modalActions{margin-top:12px}.deliveryFormModal .modalActions>*{flex:1}
 }
+/* Phone layout fixes: section padding, month cards, channel table */
+.main .section.dashboardOverview{padding:18px!important}
+.main .section.analyticsGrid{border:0!important;background:transparent!important;padding:0!important;border-radius:0!important}
+@media(max-width:600px){
+  .main .section.dashboardOverview{padding:14px!important}
+  .monthlyOverviewGrid{grid-template-columns:1fr!important}
+  .performanceTable{min-width:0!important}
+  .performanceTable thead{display:none}
+  .performanceTable,.performanceTable tbody,.performanceTable tfoot{display:block;width:100%}
+  .performanceTable tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:14px;border-bottom:1px solid #f0e9e8}
+  .performanceTable td{display:block;padding:0!important;border:0!important;background:transparent!important;min-width:0}
+  .performanceTable td:nth-child(1),.performanceTable td:nth-child(4){grid-column:1/-1}
+  .performanceTable td>strong,.performanceTable td>small{white-space:normal!important}
+  .performanceTable td:nth-child(2)::before,.performanceTable td:nth-child(3)::before{display:block;margin-bottom:2px;font-size:var(--fs-2xs);color:#6f6466}
+  .performanceTable td:nth-child(2)::before{content:"Activity"}
+  .performanceTable td:nth-child(3)::before{content:"Sales"}
+}
+@media(max-width:760px){
+  .ordersWorkspace .upcomingOrdersStrip{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .ordersWorkspace .upcomingOrdersStrip>:not(a){grid-column:1/-1}
+}
+/* Short pages on phones: keep the top bar its own height instead of stretching it */
+@media(max-width:800px){.wrap{align-content:start;grid-template-rows:auto 1fr}}
