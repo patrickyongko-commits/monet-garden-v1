@@ -90,16 +90,27 @@ export type ParsedOrder = {
   other_item_type?: string
   unit_price?: string
   remarks?: string
+  recipient_name?: string
+  recipient_phone?: string
+  time_from?: string
+  time_to?: string
+  time_text?: string
+  address?: string
 }
 
 const LABELS: [keyof ParsedOrder | 'stop', RegExp][] = [
-  ['customer_name', /^(?:姓名|名字|name)/i],
-  ['customer_phone', /^(?:电话|電話|联系|聯繫|contact|phone|tel)/i],
-  ['collection_date', /^(?:取花日期|取花|collection\s*date|date)/i],
+  // Delivery form: recipient first, so "收花人姓名" is not read as the customer's name.
+  ['recipient_name', /^(?:收花人姓名|收花人名字|收花人\s*name|collector'?s?\s*name|recipient'?s?\s*name)/i],
+  ['recipient_phone', /^(?:收花人电话|收花人電話|收花人手机|收花人手機|collector'?s?\s*(?:phone|contact)|recipient'?s?\s*(?:phone|contact))/i],
+  ['customer_name', /^(?:订花人姓名|訂花人姓名|姓名|名字|customer\s*name|name)/i],
+  ['customer_phone', /^(?:订花人手机|訂花人手機|订花人电话|訂花人電話|电话|電話|手机|手機|联系|聯繫|contact|phone|tel)/i],
+  ['collection_date', /^(?:取花日期|取花|配送日期|日期|collection\s*date|delivery\s*date|date)/i],
+  ['time_text', /^(?:时间|時間|取花时间|配送时间|time)/i],
+  ['address', /^(?:地址|location|address)/i],
   ['order_type', /^(?:花礼款式|花禮款式|款式|style|item)/i],
   ['unit_price', /^(?:价格|價格|price|amount)/i],
   ['remarks', /^(?:备注|備註|要求|notes?|remarks?|requests?)/i],
-  ['stop', /^(?:订购须知|訂購須知|must\s*know|\d+\s*[.、)]|花礼订购|花禮訂購|order\s*form)/i],
+  ['stop', /^(?:delivery\s*form|配送单|配送單|订购须知|訂購須知|must\s*know|\d+\s*[.、)]|花礼订购|花禮訂購|order\s*form)/i],
 ]
 
 // Strips the bilingual label ("电话 Contact：") and returns what follows the colon.
@@ -128,6 +139,11 @@ export function parseOrderForm(text: string, today = new Date()): ParsedOrder {
   }
   const get = (k: keyof ParsedOrder) => (raw[k] || []).join(k === 'remarks' ? '\n' : ' ').trim()
 
+  const rName = get('recipient_name'); if (rName) out.recipient_name = rName
+  const rPhone = get('recipient_phone'); if (rPhone && /\d{6,}/.test(rPhone.replace(/\D/g, ''))) out.recipient_phone = rPhone
+  const address = get('address'); if (address) out.address = address
+  const timeText = get('time_text')
+  if (timeText) { out.time_text = timeText; const t = parseTimeRange(timeText); if (t.from) out.time_from = t.from; if (t.to) out.time_to = t.to }
   const name = get('customer_name'); if (name) out.customer_name = name
   const phone = get('customer_phone'); if (phone && /\d{6,}/.test(phone.replace(/\D/g, ''))) out.customer_phone = phone
   const dateText = get('collection_date')
@@ -166,3 +182,38 @@ export const BLANK_ORDER_FORM = `花礼订购｜ORDER FORM
 All orders must be placed at least 3 days in advance with full payment to confirm the order. No refunds or verbal reservations are accepted.
 2. 鲜花无法完全复刻，照片仅供参考，最终以实际花材及成品为准。
 Fresh flowers cannot be replicated exactly. Photos are for reference only; the final arrangement will be based on the actual flowers available.`
+
+// "2pm", "2-4pm", "2pm - 4pm", "14:00-16:30", "下午2点到4点", "10.30am" -> {from:'14:00', to:'16:00'}
+export function parseTimeRange(text: string): { from?: string; to?: string } {
+  const t = String(text || '').toLowerCase().replace(/[：]/g, ':')
+  const pm = /pm|下午|晚上|傍晚/.test(t), am = /am|早上|上午/.test(t)
+  const parts = [...t.matchAll(/(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|点|點)?(半)?/g)]
+  const toHM = (m: RegExpMatchArray, fallbackPm: boolean) => {
+    let h = +m[1]; const min = m[4] ? 30 : m[2] ? +m[2] : 0
+    if (h > 23 || min > 59) return undefined
+    const mer = m[3] === 'am' ? 'am' : m[3] === 'pm' ? 'pm' : fallbackPm ? 'pm' : ''
+    if (mer === 'pm' && h < 12) h += 12
+    if (mer === 'am' && h === 12) h = 0
+    // A bare "2" or "3" with no am/pm is an afternoon time in a flower shop.
+    if (!mer && !am && h >= 1 && h <= 6) h += 12
+    return `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`
+  }
+  if (!parts.length) return {}
+  const lastMer = parts[parts.length - 1][3]
+  const to = parts[1] ? toHM(parts[1], lastMer === 'pm' || pm) : undefined
+  let from = toHM(parts[0], !parts[0][3] && (lastMer === 'pm' || pm))
+  // "11-1pm" means 11am to 1pm, so drop the borrowed "pm" when it would put the start after the end.
+  if (from && to && from > to && !parts[0][3]) { const h = +parts[0][1]; from = `${String(h).padStart(2, '0')}:${parts[0][4] ? '30' : String(parts[0][2] ? +parts[0][2] : 0).padStart(2, '0')}` }
+  return { from, to }
+}
+
+export const BLANK_DELIVERY_FORM = `DELIVERY FORM 配送单
+
+收花人姓名 Collector's Name：
+收花人电话 Collector's Phone Number：
+日期 Date：
+时间 Time：
+地址 Location / Address：
+
+订花人姓名 Customer Name：
+订花人手机 Contact :`

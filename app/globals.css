@@ -2732,3 +2732,9 @@ input[type="date"]::-webkit-datetime-edit,input[type="month"]::-webkit-datetime-
 .phoneInput{display:flex;gap:6px;width:100%;min-width:0}
 .phoneInput select{flex:0 0 auto;width:auto;max-width:42%;height:46px}
 .phoneInput input{flex:1 1 auto;min-width:0;height:46px}
+.pasteCopy{display:flex;gap:6px;flex-wrap:wrap}
+.sameCheck{color:#2a1b1e!important;margin-top:0!important}
+.sameCheck input{accent-color:#761f2d!important}
+.sameRecipient{display:flex!important;flex-direction:row!important;gap:10px;align-items:baseline;padding:10px 12px;background:#f7f4f2;border-radius:8px;font-size:var(--fs-sm)}
+.sameRecipient span{color:var(--muted)}
+.upcomingInfo .upcomingRecipient{color:#761f2d;font-weight:600;font-size:var(--fs-sm)}
