@@ -1,0 +1,168 @@
+// Reads the "花礼订购｜ORDER FORM" text a customer sends back on WhatsApp
+// and turns it into New Order fields.
+
+export const COUNTRY_CODES: { code: string; label: string }[] = [
+  { code: '+60', label: 'MY +60' },
+  { code: '+65', label: 'SG +65' },
+  { code: '+673', label: 'BN +673' },
+  { code: '+62', label: 'ID +62' },
+  { code: '+66', label: 'TH +66' },
+  { code: '+63', label: 'PH +63' },
+  { code: '+84', label: 'VN +84' },
+  { code: '+86', label: 'CN +86' },
+  { code: '+852', label: 'HK +852' },
+  { code: '+886', label: 'TW +886' },
+  { code: '+81', label: 'JP +81' },
+  { code: '+82', label: 'KR +82' },
+  { code: '+91', label: 'IN +91' },
+  { code: '+61', label: 'AU +61' },
+  { code: '+64', label: 'NZ +64' },
+  { code: '+44', label: 'UK +44' },
+  { code: '+1', label: 'US/CA +1' },
+]
+
+// "+60123456789" -> {code:'+60', local:'123456789'}; "012-345 6789" -> {code:'+60', local:'12-345 6789'}
+export function splitPhone(value: string): { code: string; local: string } {
+  const v = String(value || '').trim()
+  if (v.startsWith('+')) {
+    const digits = '+' + v.slice(1).replace(/\D/g, '')
+    const match = [...COUNTRY_CODES].sort((a, b) => b.code.length - a.code.length).find(c => digits.startsWith(c.code))
+    if (match) return { code: match.code, local: digits.slice(match.code.length) }
+    return { code: '+60', local: v }
+  }
+  const digits = v.replace(/\D/g, '')
+  // Malaysian numbers written with the country code but no "+" (60123456789)
+  if (/^60\d{8,10}$/.test(digits)) return { code: '+60', local: digits.slice(2) }
+  return { code: '+60', local: v.replace(/^0+/, '') }
+}
+
+export function joinPhone(code: string, local: string): string {
+  const digits = String(local || '').replace(/\D/g, '').replace(/^0+/, '')
+  return digits ? code + digits : ''
+}
+
+const TYPE_WORDS: [RegExp, string][] = [
+  [/bridal|新娘|手捧/i, 'Bridal Bouquet'],
+  [/corsage|胸花|手腕花/i, 'Corsage'],
+  [/basket|花篮|花籃/i, 'Basket'],
+  [/stand|花牌|花架|开张|開張/i, 'Stand'],
+  [/table|桌花/i, 'Table Arrangement'],
+  [/vase|花瓶/i, 'Vase'],
+  [/wedding\s*deco|婚礼布置|婚禮佈置/i, 'Wedding Deco'],
+  [/centerpiece|centrepiece/i, 'Centerpiece'],
+  [/workshop|课程|課程/i, 'Workshop'],
+  [/bouquet|花束|花球/i, 'Bouquet'],
+]
+
+const MONTHS: Record<string, number> = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 }
+
+function iso(y: number, m: number, d: number) {
+  if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31)) return ''
+  return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+}
+
+// Accepts 2026-12-25, 25/12/2026, 25/12, 25-12-26, 25 Dec, Dec 25, 12月25日, 2026年12月25日
+export function parseDate(text: string, today = new Date()): string {
+  const t = String(text || '').trim()
+  if (!t) return ''
+  const thisYear = today.getFullYear()
+  // Without a year, pick this year unless that date has already passed by more than a week.
+  const guessYear = (m: number, d: number) => {
+    const candidate = new Date(thisYear, m - 1, d)
+    return candidate.getTime() < today.getTime() - 7 * 864e5 ? thisYear + 1 : thisYear
+  }
+  let m: RegExpMatchArray | null
+  if ((m = t.match(/(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})/))) return iso(+m[1], +m[2], +m[3])
+  if ((m = t.match(/(\d{1,2})\s*月\s*(\d{1,2})/))) return iso(guessYear(+m[1], +m[2]), +m[1], +m[2])
+  if ((m = t.match(/(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/))) { const y = +m[3] < 100 ? 2000 + +m[3] : +m[3]; return iso(y, +m[2], +m[1]) }
+  if ((m = t.match(/(\d{1,2})[-/.](\d{1,2})/))) return iso(guessYear(+m[2], +m[1]), +m[2], +m[1])
+  if ((m = t.match(/(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]{3})[a-z]*\.?(?:\s+(\d{4}))?/i)) && MONTHS[m[2].toLowerCase()]) { const mo = MONTHS[m[2].toLowerCase()]; return iso(m[3] ? +m[3] : guessYear(mo, +m[1]), mo, +m[1]) }
+  if ((m = t.match(/([a-z]{3})[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?/i)) && MONTHS[m[1].toLowerCase()]) { const mo = MONTHS[m[1].toLowerCase()]; return iso(m[3] ? +m[3] : guessYear(mo, +m[2]), mo, +m[2]) }
+  return ''
+}
+
+export type ParsedOrder = {
+  customer_name?: string
+  customer_phone?: string
+  collection_date?: string
+  collection_date_text?: string
+  order_type?: string
+  other_item_type?: string
+  unit_price?: string
+  remarks?: string
+}
+
+const LABELS: [keyof ParsedOrder | 'stop', RegExp][] = [
+  ['customer_name', /^(?:姓名|名字|name)/i],
+  ['customer_phone', /^(?:电话|電話|联系|聯繫|contact|phone|tel)/i],
+  ['collection_date', /^(?:取花日期|取花|collection\s*date|date)/i],
+  ['order_type', /^(?:花礼款式|花禮款式|款式|style|item)/i],
+  ['unit_price', /^(?:价格|價格|price|amount)/i],
+  ['remarks', /^(?:备注|備註|要求|notes?|remarks?|requests?)/i],
+  ['stop', /^(?:订购须知|訂購須知|must\s*know|\d+\s*[.、)]|花礼订购|花禮訂購|order\s*form)/i],
+]
+
+// Strips the bilingual label ("电话 Contact：") and returns what follows the colon.
+function afterLabel(line: string) {
+  const i = line.search(/[:：]/)
+  return i >= 0 ? line.slice(i + 1).trim() : ''
+}
+
+export function parseOrderForm(text: string, today = new Date()): ParsedOrder {
+  const out: ParsedOrder = {}
+  const raw: Partial<Record<keyof ParsedOrder, string[]>> = {}
+  let current: keyof ParsedOrder | null = null
+  for (const rawLine of String(text || '').split(/\r?\n/)) {
+    const line = rawLine.replace(/^[\s*•\-–]+/, '').trim()
+    if (!line) continue
+    const hit = LABELS.find(([, re]) => re.test(line))
+    if (hit && (hit[0] === 'stop' || /[:：]/.test(line))) {
+      if (hit[0] === 'stop') { current = null; continue }
+      current = hit[0] as keyof ParsedOrder
+      const v = afterLabel(line)
+      raw[current] = v ? [v] : []
+      continue
+    }
+    // A value that wraps onto the next line belongs to the label above (mostly Notes).
+    if (current) (raw[current] ||= []).push(line)
+  }
+  const get = (k: keyof ParsedOrder) => (raw[k] || []).join(k === 'remarks' ? '\n' : ' ').trim()
+
+  const name = get('customer_name'); if (name) out.customer_name = name
+  const phone = get('customer_phone'); if (phone && /\d{6,}/.test(phone.replace(/\D/g, ''))) out.customer_phone = phone
+  const dateText = get('collection_date')
+  if (dateText) { out.collection_date_text = dateText; const d = parseDate(dateText, today); if (d) out.collection_date = d }
+  const style = get('order_type')
+  if (style) {
+    const found = TYPE_WORDS.find(([re]) => re.test(style))
+    if (found) out.order_type = found[1]
+    else { out.order_type = 'Others'; out.other_item_type = style }
+  }
+  const price = get('unit_price').replace(/,/g, '').match(/\d+(?:\.\d+)?/)
+  if (price) out.unit_price = price[0]
+  // Keep the customer's own wording of the style (e.g. "9支粉玫瑰花束") so no detail is lost.
+  const remarks = [found_style_note(style, out), get('remarks')].filter(Boolean).join('\n')
+  if (remarks) out.remarks = remarks
+  return out
+}
+
+function found_style_note(style: string, out: ParsedOrder) {
+  if (!style || out.order_type === 'Others') return ''
+  return style.trim().toLowerCase() === String(out.order_type).toLowerCase() ? '' : `Style: ${style}`
+}
+
+export const BLANK_ORDER_FORM = `花礼订购｜ORDER FORM
+
+姓名 Name：
+电话 Contact：
+取花日期 Collection Date：
+花礼款式 Style：
+价格 Price：
+备注 / 要求 Notes / Requests：
+
+订购须知｜MUST KNOWN：
+
+1. 所有花礼需至少提前 3天预订并付清全款，付款后订单才算正式确认，不接受退款及口头预订。
+All orders must be placed at least 3 days in advance with full payment to confirm the order. No refunds or verbal reservations are accepted.
+2. 鲜花无法完全复刻，照片仅供参考，最终以实际花材及成品为准。
+Fresh flowers cannot be replicated exactly. Photos are for reference only; the final arrangement will be based on the actual flowers available.`

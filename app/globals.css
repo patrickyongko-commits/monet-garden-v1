@@ -2719,3 +2719,16 @@ input[type="date"]::-webkit-datetime-edit,input[type="month"]::-webkit-datetime-
 .payPill small{color:rgba(255,255,255,.85)!important;font-size:var(--fs-2xs)}
 .payPill.isPaid{background:#1f5f3f!important}
 .payPill.isUnpaid{background:#a6740d!important}
+
+/* New Order: paste customer form */
+.pasteFill{border:1px dashed #d9a9b0;border-radius:12px;padding:12px 14px;background:#fff8f9}
+.pasteFillHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pasteToggle{background:none!important;border:0!important;padding:6px 0!important;font-weight:700;color:#761f2d!important;min-height:44px;text-align:left}
+.pasteFill textarea{margin-top:10px;min-height:150px;width:100%}
+.pasteFillActions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pasteNote{margin-top:10px;font-size:var(--fs-xs);color:#3d5a3f;background:#eef6ef;border-radius:8px;padding:9px 11px}
+
+/* Phone with country code */
+.phoneInput{display:flex;gap:6px;width:100%;min-width:0}
+.phoneInput select{flex:0 0 auto;width:auto;max-width:42%;height:46px}
+.phoneInput input{flex:1 1 auto;min-width:0;height:46px}
