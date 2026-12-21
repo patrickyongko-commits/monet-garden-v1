@@ -2692,3 +2692,30 @@ input[type="date"]::-webkit-datetime-edit,input[type="month"]::-webkit-datetime-
 .mkQText{margin:0;white-space:pre-wrap;background:#f2f7f1;border:1px solid #dbe8d8;border-radius:12px;padding:12px 14px;font-size:var(--fs-sm);line-height:1.55;max-height:38vh;overflow:auto}
 .mkQNext{margin-top:10px}
 @media(max-width:700px){.mkPickBar .whatsapp{margin-left:0;flex:1}.mkMsgTools{width:100%}.mkMsgTools .segmented{flex:1}.mkMsgTools .segmented button{flex:1}}
+
+/* Reference image box: hint text sits below the image and buttons instead of on top of them */
+.referenceBox{flex-direction:column;align-items:stretch;gap:12px}
+.referenceBox>.sub{position:static;left:auto;bottom:auto;text-align:left}
+.referenceBox>.btn{align-self:center}
+.referenceActions{position:relative;z-index:1}
+.orderMsg{margin:4px 0 0!important}
+
+/* Delivery: address pending */
+.pendingCheck{display:flex!important;align-items:center;gap:8px;margin-top:10px;font-weight:600;color:#6b4a12;cursor:pointer;min-height:44px}
+.pendingCheck input{width:20px;height:20px;accent-color:#a6740d}
+.pendingBadge{display:inline-block;align-self:flex-start;padding:3px 9px;border-radius:999px;background:#f6e7bf;color:#6b4a12;font-size:var(--fs-xs);font-weight:700}
+
+/* Paid / Unpaid */
+.paySeg{width:100%;height:46px}
+.paySeg button{flex:1;font-weight:700}
+.segmented.paySeg button.on.isPaid{background:#1f5f3f!important;color:#fff!important}
+.segmented.paySeg button.on.isUnpaid{background:#a6740d!important;color:#fff!important}
+.orderGroup.paymentGroup.isPaid{background:#1f5f3f!important;border-color:#1f5f3f!important}
+.orderGroup.paymentGroup.isUnpaid{background:#a6740d!important;border-color:#a6740d!important}
+.orderGroup.paymentGroup.isPaid .groupLabel,.orderGroup.paymentGroup.isUnpaid .groupLabel,.orderGroup.paymentGroup.isPaid .paymentLines,.orderGroup.paymentGroup.isUnpaid .paymentLines,.orderGroup.paymentGroup.isPaid .paymentLines b,.orderGroup.paymentGroup.isUnpaid .paymentLines b{color:#fff!important}
+.payToggle{margin-top:8px;padding:6px 10px!important;font-size:var(--fs-2xs)!important;font-weight:700;background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.5)!important;border-radius:8px;min-height:32px}
+.payPill{display:inline-flex;flex-direction:column;align-items:flex-end;gap:1px;padding:5px 9px!important;border-radius:8px;border:0!important;color:#fff!important;cursor:pointer}
+.payPill b{color:#fff!important}
+.payPill small{color:rgba(255,255,255,.85)!important;font-size:var(--fs-2xs)}
+.payPill.isPaid{background:#1f5f3f!important}
+.payPill.isUnpaid{background:#a6740d!important}
