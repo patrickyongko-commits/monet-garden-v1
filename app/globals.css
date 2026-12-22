@@ -2738,3 +2738,9 @@ input[type="date"]::-webkit-datetime-edit,input[type="month"]::-webkit-datetime-
 .sameRecipient{display:flex!important;flex-direction:row!important;gap:10px;align-items:baseline;padding:10px 12px;background:#f7f4f2;border-radius:8px;font-size:var(--fs-sm)}
 .sameRecipient span{color:var(--muted)}
 .upcomingInfo .upcomingRecipient{color:#761f2d;font-weight:600;font-size:var(--fs-sm)}
+.dayPay{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.dayPay i{font-style:normal;font-size:var(--fs-2xs);font-weight:700;color:#fff;border-radius:6px;padding:3px 6px;white-space:nowrap}
+.dayPay i.isPaid,.payTotals .isPaid{background:#1f5f3f}
+.dayPay i.isUnpaid,.payTotals .isUnpaid{background:#a6740d}
+.payTotals{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.payTotals span{color:#fff;font-weight:700;font-size:var(--fs-xs);border-radius:8px;padding:4px 10px}
