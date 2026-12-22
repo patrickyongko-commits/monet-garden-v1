@@ -1,5 +1,6 @@
 -- Paid / Unpaid for florist orders. Run in Supabase SQL Editor of project mluseqeulghzaqmoxhkl.
-alter table public.orders add column if not exists payment_status text not null default 'unpaid';
+alter table public.orders add column if not exists payment_status text not null default 'paid';
+alter table public.orders alter column payment_status set default 'paid';
 alter table public.orders drop constraint if exists orders_payment_status_check;
 alter table public.orders add constraint orders_payment_status_check check (payment_status in ('paid','unpaid'));
 -- Safe to re-run. To mark all existing orders paid, run ONCE separately (never again, it overwrites Unpaid):
