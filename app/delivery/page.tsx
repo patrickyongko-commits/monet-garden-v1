@@ -3,11 +3,12 @@ import {withLetterhead} from '@/lib/letterhead'
 import {amount2,formatRM} from '@/lib/format'
 import Shell from '@/components/Shell'
 import BannerMedia from '@/components/BannerMedia'
+import {useConfirm,changedFields,type FieldValue} from '@/components/ConfirmDialog'
 import PeriodPicker,{defaultPeriod,periodLabel} from '@/components/PeriodPicker'
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import * as XLSX from 'xlsx'
 import { supabase } from '@/lib/supabase'
 
@@ -122,7 +123,38 @@ export default function DeliveryPage(){
     setDx({address:o.address||'',recipient_name:o.recipient_name||'',recipient_phone:o.recipient_phone||'',time_from:o.time_from||'',time_to:o.time_to||'',same:!o.recipient_name&&!o.recipient_phone});setPasteText('');setPasteNote('')
     setMessage(''); setShowDelivery(true)
   }
+  const {ask,confirmChange,dialog}=useConfirm()
+  const deliveryName=(o:Delivery)=>[o.customer?.customer_name||'Delivery',o.order_date,o.location].filter(Boolean).join(' · ')
+  // What the open delivery form holds, in the words shown on screen, to see what was changed before it closes.
+  const formRef=useRef<HTMLFormElement|null>(null),formStart=useRef<FieldValue[]>([])
+  function formFields():FieldValue[]{
+    const boxes=deliveryType==='outstation'||form.is_wholesale,retail=deliveryType==='local'&&!form.is_wholesale
+    const customer=customers.find(c=>c.id===form.customer_id)?.customer_name||deliveries.find(o=>o.customer_id===form.customer_id)?.customer?.customer_name||''
+    const driver=drivers.find(d=>d.id===form.driver_id)?.driver_name||deliveries.find(o=>o.driver_id===form.driver_id)?.driver?.driver_name||''
+    return [
+      ['Date',form.order_date],['Driver',driver,form.driver_id],['Customer',customer,form.customer_id],
+      ['Delivery Kind',form.is_wholesale?'Wholesale Boxes':'Retail Order'],
+      [deliveryType==='local'?'Location':'Area',finalLocation()||''],
+      ['Delivery Address',retail?dx.address.trim():''],
+      ['Time From',retail?dx.time_from.slice(0,5):''],['Time To',retail?dx.time_to.slice(0,5):''],
+      ['Recipient',retail?(dx.same?'Same as customer':[dx.recipient_name,dx.recipient_phone].filter(Boolean).join(' · ')):''],
+      ['Items',finalItems()||''],['Boxes',boxes?String(Number(form.delivery_quantity)||1):''],
+      ...(deliveryType==='local'?[['Delivery Fee',money(Number(form.delivery_fee)||0)] as FieldValue]:[]),
+      ['Amount',money(Number(form.sales_amount)||0)],['Status',statusLabel(form.status)],
+    ]
+  }
+  useEffect(()=>{if(showDelivery)formStart.current=formFields()},[showDelivery])
+  async function closeDelivery(){
+    const changes=changedFields(formStart.current,formFields())
+    if(!changes.length&&!pasteText.trim()){setShowDelivery(false);return}
+    const choice=await ask(editingId
+      ?{title:'Save your changes?',text:'This delivery was changed but not saved yet.',changes,actions:[{value:'discard',label:'Cancel Changes',kind:'danger'},{value:'save',label:'Confirm Save Changes',kind:'primary'}],cancelLabel:'Keep Editing'}
+      :{title:'Close without saving?',text:'This new delivery has not been saved.',actions:[{value:'discard',label:'Discard Delivery',kind:'danger'}],cancelLabel:'Keep Editing'})
+    if(choice==='discard')setShowDelivery(false)
+    else if(choice==='save')formRef.current?.requestSubmit()
+  }
   async function markDelivered(o:Delivery){
+    if(!await confirmChange(deliveryName(o),[{label:'Status',from:statusLabel(o.status),to:'Delivered'}]))return
     const {error}=await db.from('wholesale_orders').update({status:'delivered'}).eq('id',o.id)
     if(error)setMessage(error.message);else{setDeliveries(x=>x.map(d=>d.id===o.id?{...d,status:'delivered'}:d));setMessage(`Marked as delivered: ${o.customer?.customer_name||'delivery'}.`)}
   }
@@ -246,6 +278,7 @@ export default function DeliveryPage(){
   const [reviewOpen,setReviewOpen]=useState(false),[reviewBoxes,setReviewBoxes]=useState<Record<string,string>>({}),[reviewBusy,setReviewBusy]=useState('')
   async function markWholesale(o:Delivery){
     const boxes=Math.max(1,Number(reviewBoxes[o.id]??o.delivery_quantity??1)||1)
+    if(!await confirmChange(deliveryName(o),[{label:'Delivery Kind',from:'Retail Order',to:`Wholesale · ${plural(boxes,'box','boxes')}`}]))return
     setReviewBusy(o.id)
     const {error}=await db.from('wholesale_orders').update({is_wholesale:true,delivery_quantity:boxes,commission:Number(o.delivery_fee||0)}).eq('id',o.id)
     setReviewBusy('')
@@ -408,7 +441,7 @@ export default function DeliveryPage(){
         <div className="tableWrap"><table className="table"><thead><tr><th>Date</th><th>Customer</th><th>Phone</th><th>Driver</th><th>{viewType==='local'?'Location':'Area'}</th><th>Items</th>{viewType==='outstation'&&<th>Route</th>}{viewType==='outstation'&&<th>Boxes</th>}<th>Delivery Fee</th>{viewType==='outstation'&&<th>Sales</th>}<th>Status</th><th aria-label="Actions"></th></tr></thead><tbody>{recRows.map(o=><tr key={o.id}><td>{o.order_date}</td><td>{o.customer?.customer_name||'—'}</td><td>{o.customer?.phone||'—'}</td><td>{o.driver?.driver_name||'—'}</td><td>{o.location}</td><td>{o.items||'—'}</td>{viewType==='outstation'&&<td>{o.sales_area==='local'?'Local':'Outstation'}</td>}{viewType==='outstation'&&<td>{o.delivery_quantity}</td>}<td>{money(o.delivery_fee)}</td>{viewType==='outstation'&&<td>{money(o.sales_amount)}</td>}<td><span className={`deliveryStatus is-${o.status}`}>{statusLabel(o.status)}</span></td>{editCell(o)}</tr>)}{!recRows.length&&<tr><td colSpan={12}><div className="emptyState">No {viewType} delivery records for {periodLabel(recFrom,recTo)}.</div></td></tr>}</tbody></table></div>
       </div></div>}
 
-      {showDelivery&&<div className="modalBackdrop" onMouseDown={e=>{if(e.currentTarget===e.target)setShowDelivery(false)}}><form className="modal card deliveryFormModal" onSubmit={saveDelivery} onInvalidCapture={()=>setMarkEmpty(true)}><div className="modalHead"><div><h2>{editingId?'Edit Delivery':deliveryType==='local'?'New Local Delivery':'New Outstation Delivery (Wholesale)'}</h2><div className="sub">Only the information you need for delivery records.</div></div><button type="button" onClick={()=>setShowDelivery(false)}>✕</button></div><div className="form neatForm">
+      {showDelivery&&<div className="modalBackdrop" onMouseDown={e=>{if(e.currentTarget===e.target)closeDelivery()}}><form ref={formRef} className="modal card deliveryFormModal" onSubmit={saveDelivery} onInvalidCapture={()=>setMarkEmpty(true)}><div className="modalHead"><div><h2>{editingId?'Edit Delivery':deliveryType==='local'?'New Local Delivery':'New Outstation Delivery (Wholesale)'}</h2><div className="sub">Only the information you need for delivery records.</div></div><button type="button" aria-label="Close" onClick={closeDelivery}>✕</button></div><div className="form neatForm">
         {!editingId&&deliveryType==='local'&&<div className="field full pasteFill"><div className="pasteFillHead"><strong className="pasteTitle">Paste Delivery Form</strong><button type="button" className="btn" onClick={copyDeliveryForm}>Copy Delivery Form</button></div><textarea value={pasteText} onChange={e=>setPasteText(e.target.value)} placeholder={"Paste what the customer sent back, e.g.\n收花人姓名 Collector's Name：Mary\n收花人电话 Collector's Phone Number：016-888 1234\n日期 Date：24/12\n时间 Time：2-4pm\n地址 Location / Address：..."}/><div className="pasteFillActions"><button type="button" className="primary" onClick={fillFromPaste} disabled={!pasteText.trim()}>Fill In Delivery</button>{pasteText&&<button type="button" className="btn" onClick={()=>{setPasteText('');setPasteNote('')}}>Clear</button>}</div>{pasteNote&&<div className="pasteNote" role="status">{pasteNote}</div>}</div>}
         <div className={"field"+need(!form.order_date)}><label>Date</label><input type="date" value={form.order_date} onChange={e=>setField('order_date',e.target.value)} required/></div>
         <div className={"field"+need(!form.driver_id)}><label>Driver Name</label><select value={form.driver_id} onChange={e=>{setField('driver_id',e.target.value);if(!editingId)setField('commission',deliveryType==='outstation'?String(Math.max(1,Number(form.delivery_quantity)||1)*outstationCommissionPerBox):String(localCommissionDefault))}} required><option value="">Select driver</option>{editing?.driver_id&&!drivers.some(d=>d.id===editing.driver_id)&&<option value={editing.driver_id}>{editing.driver?.driver_name||'Unknown driver'} (inactive)</option>}{drivers.map(d=><option key={d.id} value={d.id}>{d.driver_name}</option>)}</select></div>
@@ -428,7 +461,7 @@ export default function DeliveryPage(){
         <div className="field"><label>{(deliveryType==='outstation'||form.is_wholesale)?'Wholesale Sales (RM)':'Order Amount (RM)'}</label><input type="number" min="0" step="0.01" value={form.sales_amount} onChange={e=>setField('sales_amount',e.target.value)} required/></div>
         
         <div className={`field ${deliveryType==="local"&&form.is_wholesale?"":"statusField"}`}><label>Status</label><select value={form.status} onChange={e=>setField('status',e.target.value)}><option value="scheduled">Scheduled (Not Yet Delivered)</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div>
-      </div>{message&&<div className="notice" role="alert">{message}</div>}<div className="modalActions"><button type="button" className="btn" onClick={()=>setShowDelivery(false)}>Cancel</button>{editingId&&<button type="button" className="danger" onClick={deleteDelivery} disabled={saving}>Delete</button>}<button className="primary" disabled={saving}>{saving?'Saving...':'Save Delivery'}</button></div></form></div>}
+      </div>{message&&<div className="notice" role="alert">{message}</div>}<div className="modalActions"><button type="button" className="btn" onClick={closeDelivery}>Cancel</button>{editingId&&<button type="button" className="danger" onClick={deleteDelivery} disabled={saving}>Delete</button>}<button className="primary" disabled={saving}>{saving?'Saving...':'Save Delivery'}</button></div></form></div>}
 
       {false&&showDriver&&<div className="modalBackdrop" onMouseDown={e=>{if(e.currentTarget===e.target){setShowDriver(false);setDriverEditingId(null)}}}><div className="modal card" style={{width:'min(760px,100%)'}}><div className="modalHead"><div><h2>Drivers Register</h2><div className="sub">Add, edit or delete active drivers.</div></div><button type="button" onClick={()=>{setShowDriver(false);setDriverEditingId(null)}}>✕</button></div><form onSubmit={saveDriver}><div className="form"><div className="field"><label>Driver Name</label><input value={driverForm.driver_name} onChange={e=>setDriverForm({...driverForm,driver_name:e.target.value})} required/></div><div className="field"><label>Phone</label><input value={driverForm.phone} onChange={e=>setDriverForm({...driverForm,phone:e.target.value})}/></div></div><div className="modalActions"><button type="button" className="btn" onClick={()=>{setDriverEditingId(null);setDriverForm({driver_name:'',phone:''})}}>Clear</button><button className="primary" disabled={saving}>{saving?(driverEditingId?'Saving...':'Registering...'):(driverEditingId?'Save Changes':'Register Driver')}</button></div></form></div></div>}
 
@@ -438,5 +471,5 @@ export default function DeliveryPage(){
 
       {customerView&&<div className="modalBackdrop" onMouseDown={e=>{if(e.currentTarget===e.target)setCustomerView(null)}}><div className="modal card reportModal"><div className="modalHead"><div><h2>{customerView.name}</h2><div className="sub">{customerView.phone||'No phone'} · {plural(customerView.orders,'order','orders')} · {money(customerView.sales)}</div></div><button onClick={()=>setCustomerView(null)}>✕</button></div><div className="miniActions reportActions"><button className="btn" onClick={()=>printTable(`Customer Sales - ${customerView.name}`,deliveryRows(customerDeliveries),['Date','Customer','Phone','Driver','Area','Items','Boxes','Delivery Fee','Sales Amount','Status'])}>Print</button><button className="btn" onClick={()=>exportExcel(deliveryRows(customerDeliveries),`customer-${customerView.name.replace(/[^a-z0-9]+/gi,'-')}.xlsx`,'Customer Sales')}>Export Excel</button></div><div className="tableWrap"><table className="table"><thead><tr><th>Date</th><th>Type</th><th>Area</th><th>Items</th><th>Sales</th></tr></thead><tbody>{customerDeliveries.map(o=><tr key={o.id}><td>{o.order_date}</td><td>{o.sales_area}</td><td>{o.location}</td><td>{o.items}</td><td>{money(o.sales_amount)}</td></tr>)}</tbody></table></div></div></div>}
 
-    </div></Shell>
+    {dialog}</div></Shell>
 }
