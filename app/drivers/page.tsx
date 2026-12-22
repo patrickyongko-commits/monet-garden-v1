@@ -7,6 +7,7 @@ import Shell from '@/components/Shell'
 import {isWholesale,isLocalRetail} from '@/lib/delivery'
 import PeriodPicker,{defaultPeriod,periodLabel} from '@/components/PeriodPicker'
 import BannerMedia from '@/components/BannerMedia'
+import {useConfirm} from '@/components/ConfirmDialog'
 import {supabase} from '@/lib/supabase'
 import * as XLSX from 'xlsx'
 
@@ -28,6 +29,7 @@ export default function DriversPortal(){
  const [selectedDriver,setSelectedDriver]=useState<string>('all')
  const [localCommissionDefault,setLocalCommissionDefault]=useState(15)
  const [outstationCommissionPerBox,setOutstationCommissionPerBox]=useState(15),[commissionSettingsUpdatedAt,setCommissionSettingsUpdatedAt]=useState<string|null>(null)
+ const {confirmChange,dialog}=useConfirm()
  async function load(){
   setLoading(true)
   const [{data:d,error:dError},{data:o,error:oError},{data:settings}]=await Promise.all([
@@ -69,6 +71,7 @@ export default function DriversPortal(){
   setSaving(false);
  }
  async function toggleDriver(d:Driver){
+  if(!await confirmChange(d.driver_name,[{label:'Driver Status',from:d.is_active?'Active':'Inactive',to:d.is_active?'Inactive':'Active'}]))return
   const {error}=await db.from('drivers').update({is_active:!d.is_active}).eq('id',d.id)
   if(error)setMessage(error.message);else{setMessage(d.is_active?'Driver marked inactive.':'Driver activated.');load()}
  }
@@ -149,5 +152,5 @@ export default function DriversPortal(){
   <section className="section card"><div className="sectionHead"><div><h2>Commission Details</h2><div className="sub">{periodLabel(from,to)} · {detailRows.length} {detailRows.length===1?'record':'records'} · {money(detailRows.reduce((n,o)=>n+Number(o.commission||0),0))} commission</div></div><div className="commissionDetailFilters"><PeriodPicker dates={deliveries.map(d=>d.order_date)} from={from} to={to} onChange={(a,b)=>{setFrom(a);setTo(b)}} allowAll label="Period" id="driver-detail-period"/><label className="field driverPick"><span>Driver</span><select value={selectedDriver} onChange={e=>setSelectedDriver(e.target.value)}><option value="all">All Drivers</option>{drivers.map(d=><option key={d.id} value={d.id}>{d.driver_name}</option>)}</select></label></div></div>
    <div className="tableWrap"><table className="table"><thead><tr><th>Date</th><th>Driver</th><th>Customer</th><th>Type</th><th>Area</th><th>Boxes</th><th>Sales</th><th>Commission</th><th>Status</th></tr></thead><tbody>{detailRows.map(o=><tr key={o.id}><td>{o.order_date}</td><td>{o.driver?.driver_name||'—'}</td><td>{o.customer?.customer_name||'—'}</td><td>{(o.sales_area==='outstation'?'Outstation Wholesale':isWholesale(o)?'Local Wholesale':'Local Retail')}</td><td>{o.location}</td><td>{isWholesale(o)?o.delivery_quantity:'—'}</td><td>{money(o.sales_amount)}</td><td><strong>{money(o.commission)}</strong></td><td>{o.status}</td></tr>)}{!detailRows.length&&<tr><td colSpan={9}>No delivery commission records.</td></tr>}</tbody></table></div>
   </section>
- </Shell>
+ {dialog}</Shell>
 }

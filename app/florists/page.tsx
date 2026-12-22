@@ -7,6 +7,7 @@ import {supabase} from '@/lib/supabase'
 import Shell from '@/components/Shell'
 import {withLetterhead} from '@/lib/letterhead'
 import BannerMedia from '@/components/BannerMedia'
+import {useConfirm} from '@/components/ConfirmDialog'
 
 type CommissionTypeSummary={item:string;orders:number;quantity:number;sales:number;commission:number;rate:number}
 
@@ -27,6 +28,7 @@ export default function Florists(){
   const [applying,setApplying]=useState(false)
   const [commissionMonth,setCommissionMonth]=useState(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`})
 
+  const {confirmChange,dialog}=useConfirm()
   async function load(){
     const {data:{user}}=await db.auth.getUser()
     const {data:profile}=user?await db.from('profiles').select('role').eq('id',user.id).maybeSingle():{data:null}
@@ -129,6 +131,7 @@ export default function Florists(){
     else{cancelEdit();setMsg('Florist name updated successfully.');load()}
   }
   async function toggle(id:string,active:boolean){
+    if(!await confirmChange(rows.find(x=>x.id===id)?.name||'Florist',[{label:'Florist Status',from:active?'Active':'Inactive',to:active?'Inactive':'Active'}]))return
     const {error}=await db.from('florists').update({active:!active}).eq('id',id)
     if(error)setMsg(error.message); else load()
   }
@@ -199,5 +202,5 @@ export default function Florists(){
       </div>
       {missingRateTypes.length>0&&<div className="loginError" role="alert">No rate is set for: {missingRateTypes.join(', ')}. These orders will get RM 0 commission until you add a rate.</div>}
     </section>}
-  </Shell>
+  {dialog}</Shell>
 }
