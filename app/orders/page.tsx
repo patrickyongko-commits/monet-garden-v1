@@ -4,6 +4,7 @@ import Link from 'next/link'
 import {useEffect,useMemo,useState,Suspense} from 'react'
 import {useSearchParams} from 'next/navigation'
 import {supabase} from '@/lib/supabase'
+import LinkText from '@/components/LinkText'
 import Shell from '@/components/Shell'
 import BannerMedia from '@/components/BannerMedia'
 const db=supabase
@@ -116,7 +117,7 @@ function chooseView(v:'cards'|'list'){setViewMode(v);try{localStorage.setItem('m
             {late&&<em className="overdueBadge">Overdue · not yet collected</em>}<div className="orderCardStatus"><select className={'statusSelect status-'+(o.status||'')} value={o.status||''} onChange={e=>updateStatus(o.id,e.target.value)}>{statusOptions.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></div>
           </div>
           <div className="orderGroups">
-            <div className="orderGroup collectionGroup"><div className="groupLabel">Collection</div><div className="groupMain"><strong className="collectionDate">{o.collection_date||'-'}</strong><span className="collectionTime">{time}</span></div><span className="fulfilmentBadge">{fulfilmentLabel(o.fulfilment)}</span>{o.fulfilment==='delivery'&&o.address&&<div className="groupSub">{o.address}</div>}</div>
+            <div className="orderGroup collectionGroup"><div className="groupLabel">Collection</div><div className="groupMain"><strong className="collectionDate">{o.collection_date||'-'}</strong><span className="collectionTime">{time}</span></div><span className="fulfilmentBadge">{fulfilmentLabel(o.fulfilment)}</span>{o.fulfilment==='delivery'&&o.address&&<div className="groupSub addressText"><LinkText text={o.address}/></div>}</div>
             <div className="orderGroup"><div className="groupLabel">Customer</div><div className="groupMain"><strong>{o.customer_name||'-'}</strong></div><div className="groupSub">{o.customer_phone||'No telephone number'}</div>{o.customer_source&&<div className="groupSub">Source · {o.customer_source}</div>}</div>
             <div className="orderGroup"><div className="groupLabel">Item</div><div className="groupMain"><strong>{item}</strong></div><div className="groupSub">Quantity <b>{o.quantity||1}</b>{o.occasion?<> · {o.occasion}</>:null}</div></div>
             <div className={'orderGroup paymentGroup '+(o.payment_status==='paid'?'isPaid':'isUnpaid')}><div className="groupLabel">Amount · {o.payment_status==='paid'?'Paid':'Unpaid'}</div><div className="paymentLines"><span>Total <b>{money(total)}</b></span></div><button type="button" className="payToggle" onClick={()=>togglePaid(o)}>{o.payment_status==='paid'?'Mark Unpaid':'Mark Paid'}</button></div>
