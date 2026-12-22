@@ -2753,3 +2753,7 @@ input[type="date"]::-webkit-datetime-edit,input[type="month"]::-webkit-datetime-
 .referenceItem .referenceActions button{padding:7px 10px;font-size:var(--fs-xs);min-height:36px}
 .refThumbs{display:flex;gap:4px;flex-shrink:0}
 .ordersListGrid .refThumbs img{width:44px!important;height:44px!important}
+
+/* Fields still to fill (after paste-fill or a save that stopped) */
+.needsFill>label{color:#b3122d!important}
+.needsFill input,.needsFill select,.needsFill textarea,.needsFill .deliveryLinkSummary{border:2px solid #c8102e!important;background:#fff5f6!important}
