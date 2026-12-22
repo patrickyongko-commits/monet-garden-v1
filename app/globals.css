@@ -2745,3 +2745,11 @@ input[type="date"]::-webkit-datetime-edit,input[type="month"]::-webkit-datetime-
 .payTotals{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .payTotals span{color:#fff;font-weight:700;font-size:var(--fs-xs);border-radius:8px;padding:4px 10px}
 .pasteTitle{color:#761f2d;font-size:var(--fs-sm)}
+
+/* Up to 3 reference images */
+.referenceGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;width:100%}
+.referenceItem{display:flex;flex-direction:column;gap:8px}
+.referenceItem img{width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:10px;border:1px solid #eee}
+.referenceItem .referenceActions button{padding:7px 10px;font-size:var(--fs-xs);min-height:36px}
+.refThumbs{display:flex;gap:4px;flex-shrink:0}
+.ordersListGrid .refThumbs img{width:44px!important;height:44px!important}
