@@ -8,3 +8,10 @@ update public.orders set payment_status = 'paid' where status = 'delivered_colle
 -- Delivery recipient (who receives the flowers), when different from the customer.
 alter table public.orders add column if not exists recipient_name text;
 alter table public.orders add column if not exists recipient_phone text;
+
+-- Local delivery records: their own address, recipient and time (filled from the pasted Delivery Form).
+alter table public.wholesale_orders add column if not exists address text;
+alter table public.wholesale_orders add column if not exists recipient_name text;
+alter table public.wholesale_orders add column if not exists recipient_phone text;
+alter table public.wholesale_orders add column if not exists time_from text;
+alter table public.wholesale_orders add column if not exists time_to text;

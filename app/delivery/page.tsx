@@ -14,12 +14,14 @@ import { supabase } from '@/lib/supabase'
 const db = supabase
 
 import {LOCAL_LOCATIONS,phoneKey,isWholesale,isLocalRetail} from '@/lib/delivery'
+import {parseOrderForm,splitPhone,joinPhone,BLANK_DELIVERY_FORM} from '@/lib/orderForm'
+import PhoneInput from '@/components/PhoneInput'
 const OUTSTATION_AREAS = ['Serian','Sri Aman','Sibu','Bintulu','Sarikei','Mukah','Miri']
 const ITEM_OPTIONS = ['Bouquet','Stands','Wholesale Boxes','Baskets','Table Arrangements']
 
 type Customer = { id:string; customer_name:string; phone?:string|null; address?:string|null; city?:string|null; sales_area:'local'|'outstation'; is_active:boolean }
 type Driver = { id:string; driver_name:string; phone?:string|null; default_commission_rate?:number|null; is_active:boolean }
-type Delivery = { id:string; order_date:string; customer_id:string; driver_id?:string|null; location:string; sales_area:'local'|'outstation'; delivery_type:'local'|'outstation'; is_wholesale?:boolean|null; delivery_quantity:number; delivery_fee:number; items?:string|null; sales_amount:number; commission:number; status:'scheduled'|'delivered'|'cancelled'; deleted_at?:string|null; customer?:Customer; driver?:Driver }
+type Delivery = { id:string; order_date:string; customer_id:string; driver_id?:string|null; location:string; sales_area:'local'|'outstation'; delivery_type:'local'|'outstation'; is_wholesale?:boolean|null; delivery_quantity:number; delivery_fee:number; items?:string|null; sales_amount:number; commission:number; status:'scheduled'|'delivered'|'cancelled'; deleted_at?:string|null; address?:string|null; recipient_name?:string|null; recipient_phone?:string|null; time_from?:string|null; time_to?:string|null; customer?:Customer; driver?:Driver }
 
 type CustomerStat = { id:string; name:string; phone:string; orders:number; sales:number; allTimeSales:number }
 type DriverStat = { id:string; name:string; phone:string; localOrders:number; outstationOrders:number; boxes:number; sales:number; commission:number }
@@ -65,6 +67,7 @@ export default function DeliveryPage(){
   const [recFrom,setRecFrom]=useState(()=>defaultPeriod()[0]),[recTo,setRecTo]=useState(()=>defaultPeriod()[1])
   function openRecords(t:'local'|'outstation'){setViewType(t)}
   const [form,setForm]=useState({order_date:today(),customer_id:'',driver_id:'',location:'',other_location:'',sales_area:'local' as 'local'|'outstation',delivery_type:'local' as 'local'|'outstation',delivery_quantity:'1',items:'Bouquet',other_items:'',sales_amount:'0',commission:'15',delivery_fee:'15',status:'delivered' as 'scheduled'|'delivered'|'cancelled',is_wholesale:false as boolean})
+  const [dx,setDx]=useState({address:'',recipient_name:'',recipient_phone:'',time_from:'',time_to:'',same:true}),[pasteText,setPasteText]=useState(''),[pasteNote,setPasteNote]=useState('')
   const [driverForm,setDriverForm]=useState({driver_name:'',phone:''})
   const [orderDeliveries,setOrderDeliveries]=useState<any[]>([])
   const [localFee,setLocalFee]=useState(15)
@@ -101,6 +104,7 @@ export default function DeliveryPage(){
   function resetForm(type:'local'|'outstation'){
     setEditingId(null); setDeliveryType(type)
     setForm({order_date:today(),customer_id:'',driver_id:'',location:'',other_location:'',sales_area:type,delivery_type:type,delivery_quantity:'1',items:type==='outstation'?'Wholesale Boxes':'Bouquet',other_items:'',sales_amount:'0',commission:type==='outstation'?String(outstationCommissionPerBox):String(localCommissionDefault),delivery_fee:type==='outstation'?String(outstationFee):String(localFee),status:'delivered',is_wholesale:type==='outstation'})
+    setDx({address:'',recipient_name:'',recipient_phone:'',time_from:'',time_to:'',same:true});setPasteText('');setPasteNote('')
     setMessage(''); setShowDelivery(true)
   }
   function applyCustomer(id:string){
@@ -114,6 +118,7 @@ export default function DeliveryPage(){
     const itemBase=(o.items||'').split(' — ')[0].replace('Wholesale Bundles','Wholesale Boxes'); const isOtherItem=!ITEM_OPTIONS.includes(itemBase)
     setEditingId(o.id); setDeliveryType(type)
     setForm({order_date:o.order_date,customer_id:o.customer_id,driver_id:o.driver_id||'',location:isOther?'Others':o.location||'',other_location:isOther?o.location:'',sales_area:type,delivery_type:type,delivery_quantity:String(o.delivery_quantity||1),items:isOtherItem?'Others':itemBase||'Bouquet',other_items:isOtherItem?(o.items||''):'',sales_amount:String(o.sales_amount||0),commission:String(o.commission ?? (type==='outstation'?Number(o.delivery_quantity||1)*outstationCommissionPerBox:localCommissionDefault)),delivery_fee:String(o.delivery_fee ?? localFee),status:o.status==='cancelled'?'cancelled':o.status==='scheduled'?'scheduled':'delivered',is_wholesale:isWholesale(o)})
+    setDx({address:o.address||'',recipient_name:o.recipient_name||'',recipient_phone:o.recipient_phone||'',time_from:o.time_from||'',time_to:o.time_to||'',same:!o.recipient_name&&!o.recipient_phone});setPasteText('');setPasteNote('')
     setMessage(''); setShowDelivery(true)
   }
   async function markDelivered(o:Delivery){
@@ -122,6 +127,28 @@ export default function DeliveryPage(){
   }
   // Address and time come from the flower order this delivery was created from (same phone, same date).
   function orderFor(o:Delivery){return orderDeliveries.find(x=>x.collection_date===o.order_date&&phoneKey(x.customer_phone)&&phoneKey(x.customer_phone)===phoneKey(o.customer?.phone))}
+  function fillFromPaste(){
+    const p=parseOrderForm(pasteText)
+    if(!Object.keys(p).length){setPasteNote('Nothing to fill in. Paste the Delivery Form the customer sent back.');return}
+    if(p.collection_date)setField('order_date',p.collection_date)
+    const norm=(v?:string)=>{if(!v)return '';const sp=splitPhone(v);return joinPhone(sp.code,sp.local)}
+    const rPhone=norm(p.recipient_phone),cPhone=norm(p.customer_phone)
+    const same=(!p.recipient_name||!p.customer_name||p.recipient_name===p.customer_name)&&(!rPhone||!cPhone||phoneKey(rPhone)===phoneKey(cPhone))
+    setDx(x=>({...x,address:p.address||x.address,time_from:p.time_from||x.time_from,time_to:p.time_to||x.time_to,recipient_name:p.recipient_name||x.recipient_name,recipient_phone:rPhone||x.recipient_phone,same:(p.recipient_name||rPhone)?same:x.same}))
+    // Area: the first local area named in the address
+    const addr=(p.address||'').toLowerCase()
+    const area=LOCAL_LOCATIONS.filter(a=>a!=='Pending').find(a=>addr.includes(a.toLowerCase()))
+    if(area)setField('location',area)
+    // Customer: the person who ordered (or the recipient when there is no orderer), matched by phone
+    const whoPhone=cPhone||rPhone,whoName=p.customer_name||p.recipient_name||''
+    const match=whoPhone?customers.find(c=>phoneKey(c.phone)&&phoneKey(c.phone)===phoneKey(whoPhone)):undefined
+    let custNote=''
+    if(match){setField('customer_id',match.id);custNote=` Customer: ${match.customer_name}.`}
+    else if(whoName||whoPhone){setCustomerForm({customer_name:whoName,phone:whoPhone,sales_area:'local'});setShowCustomer(true);custNote=' New customer: check the details and press Save to register them.'}
+    const warn=p.collection_date_text&&!p.collection_date?` Could not read the date "${p.collection_date_text}".`:''
+    setPasteNote(`Filled in from the form.${custNote}${area?'':' Please choose the Location.'} Pick the driver, then save.${warn}`)
+  }
+  async function copyDeliveryForm(){try{await navigator.clipboard.writeText(BLANK_DELIVERY_FORM);setPasteNote('Blank delivery form copied. Paste it into WhatsApp for the customer.')}catch{setPasteNote('Could not copy. Please copy the form by hand.')}}
   function finalLocation(){return form.location==='Others'?clean(form.other_location):form.location}
   function finalItems(){return form.items==='Others'?clean(form.other_items):form.items}
   function barPercent(value:number, rows:AreaStat[]){const max=Math.max(...rows.map(x=>x.sales),1); return Math.max(4,(value/max)*100)}
@@ -157,9 +184,9 @@ export default function DeliveryPage(){
     const deliveryFee=deliveryType==='outstation'?(editingId&&existing?Number(existing.delivery_fee||0):quantity*outstationFee):Math.max(0,Number(form.delivery_fee)||0)
     const localWholesale=deliveryType==='local'&&form.is_wholesale
     const defaultCommission=deliveryType==='outstation'?quantity*outstationCommissionPerBox:localCommissionDefault
-  const payload={order_date:form.order_date,customer_id:form.customer_id,driver_id:form.driver_id||null,location:finalLocation(),sales_area:deliveryType,delivery_type:deliveryType,delivery_quantity:quantity,delivery_fee:deliveryFee,items:finalItems(),sales_amount:Number(form.sales_amount)||0,commission:localWholesale?deliveryFee:(editingId?Number(form.commission)||0:defaultCommission),status:form.status,...(wholesale?{is_wholesale:true}:{is_wholesale:false})}
+  const payload={order_date:form.order_date,customer_id:form.customer_id,driver_id:form.driver_id||null,location:finalLocation(),sales_area:deliveryType,delivery_type:deliveryType,delivery_quantity:quantity,delivery_fee:deliveryFee,items:finalItems(),sales_amount:Number(form.sales_amount)||0,commission:localWholesale?deliveryFee:(editingId?Number(form.commission)||0:defaultCommission),status:form.status,...(wholesale?{is_wholesale:true}:{is_wholesale:false}),...(deliveryType==='local'&&!form.is_wholesale?{address:clean(dx.address)||null,recipient_name:dx.same?null:(clean(dx.recipient_name)||null),recipient_phone:dx.same?null:(clean(dx.recipient_phone)||null),time_from:dx.time_from||null,time_to:dx.time_to||null}:{})}
     const res=editingId?await db.from('wholesale_orders').update(payload).eq('id',editingId):await db.from('wholesale_orders').insert(payload)
-    if(res.error) setMessage(res.error.message)
+    if(res.error) setMessage(/address|recipient_|time_from|time_to/.test(res.error.message)?'The new Address / Recipient columns are not in the database yet. Please run the SQL update first, then save again.':res.error.message)
     else {setShowDelivery(false);await load();setMessage(editingId?'Delivery updated.':'Delivery saved.')}
     setSaving(false)
   }
@@ -318,7 +345,7 @@ export default function DeliveryPage(){
       <section className="section card upcomingDeliveries"><div className="sectionHead"><div><h2>Scheduled Deliveries</h2><div className="sub">Deliveries not yet marked as delivered, earliest first. Mark each one when it arrives.</div></div></div>
         {scheduled.length?<div className="upcomingDeliveryList">{scheduled.slice(0,12).map(o=>{const ord=orderFor(o);const when=o.order_date<today()?'overdue':o.order_date===today()?'today':'later';return <article key={o.id} className={`upcomingDelivery is-${when}`}>
           <div className="upcomingWhen"><b>{when==='today'?'Today':new Date(o.order_date+'T00:00').toLocaleDateString('en-MY',{weekday:'short',day:'numeric',month:'short'})}</b><span>{when==='overdue'?'Overdue':ord?.time_from?`${String(ord.time_from).slice(0,5)}${ord.time_to?'–'+String(ord.time_to).slice(0,5):''}`:(o.sales_area==='outstation'?'Outstation':'Any Time')}</span></div>
-          <div className="upcomingInfo"><strong>{o.customer?.customer_name||'—'}</strong><span>{[o.customer?.phone,o.location,o.items].filter(Boolean).join(' · ')}</span>{ord?.recipient_name&&(ord.recipient_name!==ord.customer_name||phoneKey(ord.recipient_phone)!==phoneKey(ord.customer_phone))&&<span className="upcomingRecipient">Recipient: {[ord.recipient_name,ord.recipient_phone].filter(Boolean).join(' · ')}</span>}{ord?.address?<span className="upcomingAddress">{ord.address}</span>:ord&&<span className="pendingBadge">Address pending</span>}<span>{o.driver?.driver_name?`Driver: ${o.driver.driver_name}`:'No driver yet'}</span></div>
+          <div className="upcomingInfo"><strong>{o.customer?.customer_name||'—'}</strong><span>{[o.customer?.phone,o.location,o.items].filter(Boolean).join(' · ')}</span>{(()=>{const rn=o.recipient_name||(ord?.recipient_name&&(ord.recipient_name!==ord.customer_name||phoneKey(ord.recipient_phone)!==phoneKey(ord.customer_phone))?ord.recipient_name:''),rp=o.recipient_name||o.recipient_phone?o.recipient_phone:(rn?ord?.recipient_phone:'');const addr=o.address||ord?.address;const tf=o.time_from||'',tt=o.time_to||'';return <>{rn&&<span className="upcomingRecipient">Recipient: {[rn,rp].filter(Boolean).join(' · ')}</span>}{(tf||tt)&&<span>Time: {[tf.slice(0,5),tt.slice(0,5)].filter(Boolean).join(' – ')}</span>}{addr?<span className="upcomingAddress">{addr}</span>:(ord||isLocalRetail(o))&&<span className="pendingBadge">Address pending</span>}</>})()}<span>{o.driver?.driver_name?`Driver: ${o.driver.driver_name}`:'No driver yet'}</span></div>
           <div className="upcomingActions"><button className="primary" onClick={()=>markDelivered(o)}>Mark Delivered</button><button className="btn" onClick={()=>openEdit(o)}>Edit</button></div></article>})}</div>:<div className="emptyState">Nothing scheduled. Orders saved with Delivery appear here until they are marked as delivered.</div>}
       </section>
       <section className="deliveryMonthlyHighlights"><div className="deliveryMonthlyHighlight"><span>This Month · Local Retail Delivery</span><strong>{plural(local.filter(o=>(o.order_date||'').startsWith(today().slice(0,7))).length,'order','orders')}</strong><small>Order count only · not counted as sales</small></div><div className="deliveryMonthlyHighlight"><span>This Month · Wholesale Boxes</span><strong>{money(outstation.filter(o=>(o.order_date||'').startsWith(today().slice(0,7))).reduce((s,o)=>s+Number(o.sales_amount||0),0))}</strong><small>{outstation.filter(o=>(o.order_date||'').startsWith(today().slice(0,7))).length} delivery records</small></div></section>
@@ -368,11 +395,19 @@ export default function DeliveryPage(){
       </div></div>}
 
       {showDelivery&&<div className="modalBackdrop" onMouseDown={e=>{if(e.currentTarget===e.target)setShowDelivery(false)}}><form className="modal card deliveryFormModal" onSubmit={saveDelivery}><div className="modalHead"><div><h2>{editingId?'Edit Delivery':deliveryType==='local'?'New Local Delivery':'New Outstation Delivery (Wholesale)'}</h2><div className="sub">Only the information you need for delivery records.</div></div><button type="button" onClick={()=>setShowDelivery(false)}>✕</button></div><div className="form neatForm">
+        {!editingId&&deliveryType==='local'&&<div className="field full pasteFill"><div className="pasteFillHead"><strong className="pasteTitle">Paste Delivery Form</strong><button type="button" className="btn" onClick={copyDeliveryForm}>Copy Delivery Form</button></div><textarea value={pasteText} onChange={e=>setPasteText(e.target.value)} placeholder={"Paste what the customer sent back, e.g.\n收花人姓名 Collector's Name：Mary\n收花人电话 Collector's Phone Number：016-888 1234\n日期 Date：24/12\n时间 Time：2-4pm\n地址 Location / Address：..."}/><div className="pasteFillActions"><button type="button" className="primary" onClick={fillFromPaste} disabled={!pasteText.trim()}>Fill In Delivery</button>{pasteText&&<button type="button" className="btn" onClick={()=>{setPasteText('');setPasteNote('')}}>Clear</button>}</div>{pasteNote&&<div className="pasteNote" role="status">{pasteNote}</div>}</div>}
         <div className="field"><label>Date</label><input type="date" value={form.order_date} onChange={e=>setField('order_date',e.target.value)} required/></div>
         <div className="field"><label>Driver Name</label><select value={form.driver_id} onChange={e=>{setField('driver_id',e.target.value);if(!editingId)setField('commission',deliveryType==='outstation'?String(Math.max(1,Number(form.delivery_quantity)||1)*outstationCommissionPerBox):String(localCommissionDefault))}} required><option value="">Select driver</option>{drivers.map(d=><option key={d.id} value={d.id}>{d.driver_name}</option>)}</select></div>
         <div className="field full"><label>Customer Name & Phone</label><div className="inlineFields"><select value={form.customer_id} onChange={e=>applyCustomer(e.target.value)} required><option value="">Select customer</option>{customers.map(c=><option key={c.id} value={c.id}>{c.customer_name} {c.phone?`· ${c.phone}`:''}</option>)}</select><button type="button" className="btn" onClick={()=>setShowCustomer(true)}>+ Customer</button></div></div>
         {deliveryType==='local'&&<div className="field full"><label>Delivery Kind</label><div className="segmented kindSeg" role="radiogroup" aria-label="Delivery kind"><button type="button" role="radio" aria-checked={!form.is_wholesale} className={!form.is_wholesale?'on':''} onClick={()=>{setField('is_wholesale',false);setField('delivery_quantity','1');if(form.items==='Wholesale Boxes')setField('items','Bouquet');if(!editingId)setField('commission',String(localCommissionDefault))}}>Retail Order</button><button type="button" role="radio" aria-checked={!!form.is_wholesale} className={form.is_wholesale?'on':''} onClick={()=>{setField('is_wholesale',true);setField('items','Wholesale Boxes');setField('commission',String(Number(form.delivery_fee)||0))}}>Wholesale Boxes</button></div><div className="sub">{form.is_wholesale?'Counts as wholesale sales. Driver commission = the delivery fee.':'A flower order delivered in Kuching. Counted as an order, not as sales.'}</div></div>}
         {deliveryType==='local'?<div className="field full"><label>Location</label><select value={form.location} onChange={e=>setField('location',e.target.value)} required><option value="">Select location</option>{LOCAL_LOCATIONS.map(x=><option key={x} value={x}>{x}</option>)}<option value="Others">Others</option></select>{form.location==='Others'&&<input value={form.other_location} onChange={e=>setField('other_location',e.target.value)} placeholder="Type location" required/>}</div>:<div className="field full"><label>Area</label><select value={form.location} onChange={e=>setField('location',e.target.value)} required><option value="">Select area</option>{OUTSTATION_AREAS.map(x=><option key={x} value={x}>{x}</option>)}<option value="Others">Others</option></select>{form.location==='Others'&&<input value={form.other_location} onChange={e=>setField('other_location',e.target.value)} placeholder="Type area" required/>}</div>}
+        {deliveryType==='local'&&!form.is_wholesale&&<>
+        <div className="field full"><label>Delivery Address</label><textarea value={dx.address} onChange={e=>setDx(x=>({...x,address:e.target.value}))} placeholder="House / unit, street, taman (leave empty if the customer has not sent it yet)"/></div>
+        <div className="field"><label>Time From</label><input type="time" value={(dx.time_from||'').slice(0,5)} onChange={e=>setDx(x=>({...x,time_from:e.target.value}))}/></div>
+        <div className="field"><label>Time To</label><input type="time" value={(dx.time_to||'').slice(0,5)} onChange={e=>setDx(x=>({...x,time_to:e.target.value}))}/></div>
+        <div className="field full"><label className="pendingCheck sameCheck"><input type="checkbox" checked={dx.same} onChange={e=>setDx(x=>({...x,same:e.target.checked}))}/><span>Recipient is the same as customer</span></label></div>
+        {!dx.same&&<><div className="field"><label>Recipient Name</label><input value={dx.recipient_name} onChange={e=>setDx(x=>({...x,recipient_name:e.target.value}))} placeholder="Who receives the flowers"/></div><div className="field"><label>Recipient Phone</label><PhoneInput value={dx.recipient_phone} onChange={v=>setDx(x=>({...x,recipient_phone:v}))} placeholder="12-345 6789"/></div></>}
+        </>}
         <div className="field full"><label>Items</label><select value={form.items} onChange={e=>setField('items',e.target.value)} required>{ITEM_OPTIONS.filter(x=>x!=='Wholesale Boxes'||deliveryType==='outstation'||form.is_wholesale||form.items===x).map(x=><option key={x} value={x}>{x}</option>)}<option value="Others">Others</option></select>{form.items==='Others'&&<input value={form.other_items} onChange={e=>setField('other_items',e.target.value)} placeholder="Type item" required/>}</div>
         {(deliveryType==='outstation'||form.is_wholesale)&&<div className="field"><label>Number of Boxes</label><input type="number" min="1" step="1" value={form.delivery_quantity} onChange={e=>{const q=Math.max(1,Number(e.target.value)||1);setField('delivery_quantity',e.target.value);if(!editingId&&deliveryType==='outstation')setField('commission',String(q*outstationCommissionPerBox))}} required/>{deliveryType==='outstation'&&<div className="sub">Delivery fee: RM{(Math.max(1,Number(form.delivery_quantity)||1)*outstationFee).toFixed(2)}</div>}</div>}
         {deliveryType==='local'&&<div className="field"><label>Delivery Fee (RM)</label><input type="number" min="0" step="0.01" value={form.delivery_fee} onChange={e=>{setField('delivery_fee',e.target.value);if(form.is_wholesale)setField('commission',String(Number(e.target.value)||0))}} required/>{form.is_wholesale&&<div className="sub">Commission RM{(Number(form.delivery_fee)||0).toFixed(2)}</div>}</div>}

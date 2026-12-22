@@ -8,7 +8,8 @@ import {supabase} from '@/lib/supabase'
 import Shell from '@/components/Shell'
 import BannerMedia from '@/components/BannerMedia'
 import {LOCAL_LOCATIONS,deliveryItemFor,phoneKey} from '@/lib/delivery'
-import {COUNTRY_CODES,splitPhone,joinPhone,parseOrderForm,BLANK_ORDER_FORM,BLANK_DELIVERY_FORM} from '@/lib/orderForm'
+import {splitPhone,joinPhone,parseOrderForm,BLANK_ORDER_FORM,BLANK_DELIVERY_FORM} from '@/lib/orderForm'
+import PhoneInput from '@/components/PhoneInput'
 const db=supabase
 const types=['Bouquet','Bridal Bouquet','Corsage','Basket','Stand','Table Arrangement','Vase','Wedding Deco','Centerpiece','Workshop','Others']
 const occasions=['Anniversary','Birthday','Congratulations','Condolences',"Father’s Day",'Get Well Soon','Graduation','House Warming',"Mother’s Day",'Others',"Valentine’s Day",'Wedding']
@@ -156,11 +157,3 @@ function TimeSelect({value,onChange,label}:{value:string,onChange:(value:string)
 }
 
 function Field({label,children,full=false}:{label:string,children:React.ReactNode,full?:boolean}){const id=useId();const child=isValidElement(children)&&!(children.props as any).id?cloneElement(children as React.ReactElement<any>,{id}):children;return <div className={'field '+(full?'full':'')}><label htmlFor={isValidElement(child)?((child.props as any).id||id):undefined}>{label}</label>{child}</div>}
-
-function PhoneInput({value,onChange,required,placeholder,id}:{value:string,onChange:(v:string)=>void,required?:boolean,placeholder?:string,id?:string}){
- const parsed=splitPhone(value)
- const [code,setCode]=useState(parsed.code),[local,setLocal]=useState(parsed.local)
- // Follow outside changes (loading an order, paste-fill) without fighting the user's typing.
- useEffect(()=>{if(joinPhone(code,local)!==value){const p=splitPhone(value);setCode(p.code);setLocal(p.local)}},[value])
- return <div className="phoneInput"><select aria-label="Country code" value={code} onChange={e=>{setCode(e.target.value);onChange(joinPhone(e.target.value,local))}}>{COUNTRY_CODES.map(c=><option key={c.code} value={c.code}>{c.label}</option>)}{!COUNTRY_CODES.some(c=>c.code===code)&&<option value={code}>{code}</option>}</select><input id={id} type="tel" inputMode="tel" required={required} value={local} onChange={e=>{setLocal(e.target.value);onChange(joinPhone(code,e.target.value))}} placeholder={placeholder}/></div>
-}

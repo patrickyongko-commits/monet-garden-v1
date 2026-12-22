@@ -2744,3 +2744,4 @@ input[type="date"]::-webkit-datetime-edit,input[type="month"]::-webkit-datetime-
 .dayPay i.isUnpaid,.payTotals .isUnpaid{background:#a6740d}
 .payTotals{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .payTotals span{color:#fff;font-weight:700;font-size:var(--fs-xs);border-radius:8px;padding:4px 10px}
+.pasteTitle{color:#761f2d;font-size:var(--fs-sm)}
