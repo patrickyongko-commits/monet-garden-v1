@@ -1121,7 +1121,6 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .ordersWorkspace .sectionHead{margin:5px 2px 10px}
 .ordersWorkspace .quickBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 12px;border:1px solid #eee6e5;border-radius:12px;background:#fcfaf9}
 .ordersWorkspace .quickBar button{padding:8px 12px;border-radius:8px;font-size:var(--fs-xs)}
-.ordersWorkspace .quickBar input[type="date"]{min-height:35px;border:1px solid #e4d9d9;border-radius:8px;padding:6px 9px;font:inherit;font-size:var(--fs-xs)}
 .ordersWorkspace .ordersSearchRow{margin-top:13px}
 .ordersWorkspace .ordersSelectAllBar{background:#fbf8f7}
 @media(max-width:1100px){
@@ -2368,9 +2367,10 @@ body,.app,.main{background-color:var(--mg-ivory)!important}
 @media(max-width:700px){
   .main .segmented button,.main .quickBar button,.main .mkTabs .segmented button,.main .sourceChip,.main .rowActions .btn,.main .actions .btn,.main td .btn{min-height:44px!important}
   .main td .btn.danger,.main td button.danger,.main .rowActions .danger{margin-left:10px!important}
-  .main .quickBar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
-  .main .quickBar::-webkit-scrollbar{display:none}
-  .main .quickBar button{flex:0 0 auto}
+  .main .quickBar{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .main .quickBar button{padding:0 4px!important;white-space:nowrap}
+  .main .quickBar .overdueQuick{grid-column:1/-1}
+  @media(max-width:389px){.quickBar button>span{display:none}}
 }
 
 /* ===== Motion: gentle and short; off when the system asks for reduced motion ===== */
@@ -2672,7 +2672,7 @@ input[type="date"]::-webkit-datetime-edit,input[type="month"]::-webkit-datetime-
 @media(prefers-reduced-motion:reduce){.loginVisualPoster{animation:none}}
 .bannerMedia:has(video) img{animation:none}
 /* Marketing: review message, selection and send queue */
-.mkMsgBox{border:1px solid #eee2e3;border-radius:14px;background:#fff;padding:14px 16px;margin-bottom:14px;display:grid;gap:12px}
+.mkMsgBox{border:1px solid #eee2e3;border-radius:14px;background:#fff;padding:14px 16px;margin-bottom:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .mkMsgHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .mkMsgHead strong{display:block;font-size:var(--fs-md)}.mkMsgHead small{color:#6f6466;font-size:var(--fs-xs)}
 .mkMsgTools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -2681,7 +2681,7 @@ input[type="date"]::-webkit-datetime-edit,input[type="month"]::-webkit-datetime-
 .mkMsgEdit small{color:#6f6466}.mkMsgBtns{display:flex;gap:8px;flex-wrap:wrap}
 .mkMsgPreview{background:#f2f7f1;border:1px solid #dbe8d8;border-radius:12px;padding:12px 14px}
 .mkMsgPreview span{display:block;font-size:var(--fs-2xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4d6b4a;margin-bottom:6px}
-.mkMsgPreview p{margin:0;white-space:pre-wrap;font-size:var(--fs-sm);line-height:1.55;color:#22301f}
+.mkMsgPreview p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--fs-sm);line-height:1.55;color:#22301f}
 .mkPickBar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 14px;margin-bottom:10px;border:1px solid #eee2e3;border-radius:12px;background:#fcf8f8}
 .mkPickBar>span{color:#6f6466;font-size:var(--fs-sm)}.mkPickBar .whatsapp{margin-left:auto}
 .mkPickAll,.mkPick{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}
@@ -2689,9 +2689,9 @@ input[type="date"]::-webkit-datetime-edit,input[type="month"]::-webkit-datetime-
 .mkQueue{width:min(520px,100%)}
 .mkQProgress{height:6px;border-radius:99px;background:#eee2e3;overflow:hidden;margin:0 0 14px}.mkQProgress i{display:block;height:100%;background:#25a244;transition:width .3s ease}
 .mkQWho{display:grid;gap:2px;margin-bottom:10px}.mkQWho strong{font-size:var(--fs-lg)}.mkQWho span{color:#6f6466}
-.mkQText{margin:0;white-space:pre-wrap;background:#f2f7f1;border:1px solid #dbe8d8;border-radius:12px;padding:12px 14px;font-size:var(--fs-sm);line-height:1.55;max-height:38vh;overflow:auto}
+.mkQText{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f7f1;border:1px solid #dbe8d8;border-radius:12px;padding:12px 14px;font-size:var(--fs-sm);line-height:1.55;max-height:38vh;overflow:auto}
 .mkQNext{margin-top:10px}
-@media(max-width:700px){.mkPickBar .whatsapp{margin-left:0;flex:1}.mkMsgTools{width:100%}.mkMsgTools .segmented{flex:1}.mkMsgTools .segmented button{flex:1}}
+@media(max-width:700px){.mkPickBar .whatsapp{margin-left:0;flex:1}.mkMsgTools{width:100%}.mkMsgTools .segmented{flex:1}.main .mkMsgTools .segmented button{flex:1 0 auto;padding:0 8px!important;white-space:nowrap}}
 
 /* Reference image box: hint text sits below the image and buttons instead of on top of them */
 .referenceBox{flex-direction:column;align-items:stretch;gap:12px}
@@ -2795,3 +2795,16 @@ input[type="date"]::-webkit-datetime-edit,input[type="month"]::-webkit-datetime-
 .confirmActions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px}
 .main .confirmActions button{min-height:44px;margin:0}
 @media(max-width:600px){.confirmActions{display:grid;grid-template-columns:1fr 1fr}.main .confirmActions button{width:100%}.confirmActions:has(>:nth-child(3)){grid-template-columns:1fr}.confirmActions:has(>:nth-child(3))>.primary{order:-1}}
+
+/* Tap-to-choose calendar (components/DayPicker.tsx) */
+.dayPicker{width:100%;max-width:380px;margin-top:10px;padding:12px;border:1px solid var(--mg-color-border-default);border-radius:16px;background:var(--mg-color-surface-default)}
+.dayPickerHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.dayPickerHead strong{font-size:var(--fs-lg);font-weight:600}
+.main .dayPickerHead button{width:44px!important;height:44px!important;padding:0!important;font-size:22px!important;line-height:1!important}
+.dayPickerGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.dayPickerGrid>span{padding:4px 0;color:var(--mg-color-text-secondary);font-size:var(--fs-xs)}
+.main .dayPickerGrid button{height:44px!important;min-height:44px!important;padding:0!important;border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;font-size:var(--fs-lg)!important;font-weight:500!important;font-variant-numeric:tabular-nums!important}
+.main .dayPickerGrid button:hover{background:var(--mg-color-surface-subtle)!important}
+.main .dayPickerGrid button.isToday{border-color:var(--mg-color-brand-wine)!important;color:var(--mg-color-brand-wine)!important}
+.main .dayPickerGrid button.on{background:var(--mg-color-brand-wine)!important;color:#fff!important}
+.main .dayPicker button:focus-visible{outline:2px solid var(--mg-color-brand-wine)!important;outline-offset:2px!important}

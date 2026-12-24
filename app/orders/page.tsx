@@ -8,6 +8,7 @@ import LinkText from '@/components/LinkText'
 import Shell from '@/components/Shell'
 import BannerMedia from '@/components/BannerMedia'
 import {useConfirm} from '@/components/ConfirmDialog'
+import DayPicker,{dayLabel} from '@/components/DayPicker'
 const db=supabase
 const statusOptions=[['confirmed','Confirmed'],['delivered_collected','Delivered / Collected'],['cancelled','Cancelled']]
 const fulfilmentLabel=(v:string)=>v==='delivery'?'Delivery':v==='walk_in'?'Walk In':'Self Pick'
@@ -25,7 +26,7 @@ export default function Orders(){
 }
 function OrdersContent(){
  const params=useSearchParams();
- const [rows,setRows]=useState<any[]>([]),[q,setQ]=useState(''),[msg,setMsg]=useState(''),[dateMode,setDateMode]=useState<'collection'|'order'>('collection'),[dateFilter,setDateFilter]=useState('today'),[customDate,setCustomDate]=useState(''),[selected,setSelected]=useState<string[]>([]),[viewMode,setViewMode]=useState<'cards'|'list'>('cards'),[clock,setClock]=useState(0)
+ const [rows,setRows]=useState<any[]>([]),[q,setQ]=useState(''),[msg,setMsg]=useState(''),[dateMode,setDateMode]=useState<'collection'|'order'>('collection'),[dateFilter,setDateFilter]=useState('today'),[customDate,setCustomDate]=useState(''),[pickingDay,setPickingDay]=useState(false),[selected,setSelected]=useState<string[]>([]),[viewMode,setViewMode]=useState<'cards'|'list'>('cards'),[clock,setClock]=useState(0)
  const {confirmChange,dialog}=useConfirm()
  const orderName=(o:any)=>[o.customer_name||'No name',o.collection_date||o.order_date,money(Number(o.amount||0))].filter(Boolean).join(' · ')
  function statusLabel(v:string){return statusOptions.find(x=>x[0]===v)?.[1]||v||'Select Status'}
@@ -55,7 +56,7 @@ function chooseView(v:'cards'|'list'){setViewMode(v);try{localStorage.setItem('m
  const filtered=useMemo(()=>rows.filter(o=>{const d=dateMode==='order'?(o.order_date||''):(o.collection_date||o.order_date||'');const dateOk=dateFilter==='all'||(dateFilter==='overdue'?isOverdue(o):dateFilter==='today'?d===dateShift(0):dateFilter==='tomorrow'?d===dateShift(1):dateFilter==='yesterday'?d===dateShift(-1):dateFilter==='next7'?d>=dateShift(0)&&d<=dateShift(6):d===customDate);return dateOk&&(dateFilter!=='overdue'||isOverdue(o))&&JSON.stringify(o).toLowerCase().includes(q.toLowerCase())}).sort((a,b)=>{const ad=(dateMode==='order'?(a.order_date||''):(a.collection_date||a.order_date||''))||'9999-12-31',bd=(dateMode==='order'?(b.order_date||''):(b.collection_date||b.order_date||''))||'9999-12-31';if(ad!==bd)return ad.localeCompare(bd);const ao=isOverdue(a)?0:1,bo=isOverdue(b)?0:1;if(ao!==bo)return ao-bo;return (hhmm(a.time_from)||hhmm(a.time_to)||'99:99').localeCompare(hhmm(b.time_from)||hhmm(b.time_to)||'99:99')}),[rows,q,dateFilter,customDate,dateMode,clock])
  const upcoming7=useMemo(()=>rows.filter(o=>o.status!=='cancelled'&&(o.collection_date||o.order_date)>=dateShift(0)&&(o.collection_date||o.order_date)<=dateShift(6)).sort((a,b)=>(a.collection_date||a.order_date||'').localeCompare(b.collection_date||b.order_date||'')),[rows]);
  const [showUpcoming,setShowUpcoming]=useState(true);
- useEffect(()=>{const targetDate=params.get('date');if(targetDate){setDateMode(params.get('mode')==='order'?'order':'collection');setDateFilter('custom');setCustomDate(targetDate)}},[params]);
+ useEffect(()=>{const targetDate=params.get('date');if(targetDate){setDateMode(params.get('mode')==='order'?'order':'collection');setDateFilter('custom');setCustomDate(targetDate);setPickingDay(false)}},[params]);
  const activeRows=rows.filter(o=>o.status!=='cancelled');
  const totalRevenue=activeRows.reduce((s,o)=>s+Number(o.amount||0),0);
  const now=new Date(); const monthPrefix=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
@@ -83,21 +84,21 @@ function chooseView(v:'cards'|'list'){setViewMode(v);try{localStorage.setItem('m
     <div className="ordersFilterHead">
       <div><h2>{dateMode==='collection'?'Orders by Collection Date':'Orders by Order Date'}</h2><div className="sub">Today · {money(collectionTodayAmount)} to collect · {money(orderTodayAmount)} ordered</div>{(()=>{const vis=filtered.filter(o=>o.status!=='cancelled');const paid=vis.filter(o=>o.payment_status==='paid').reduce((n,o)=>n+Number(o.amount||0),0);const unpaid=vis.reduce((n,o)=>n+Number(o.amount||0),0)-paid;return vis.length?<div className="payTotals"><span className="isPaid">Paid {money(paid)}</span><span className="isUnpaid">Unpaid {money(unpaid)}</span></div>:null})()}</div>
       <div className="segmented" role="group" aria-label="Show orders by">
-        <button type="button" aria-pressed={dateMode==='collection'} className={dateMode==='collection'?'on':''} onClick={()=>{setDateMode('collection');setDateFilter('today');setCustomDate(todayKey)}}>Collection Date</button>
-        <button type="button" aria-pressed={dateMode==='order'} className={dateMode==='order'?'on':''} onClick={()=>{setDateMode('order');setDateFilter('today');setCustomDate(todayKey)}}>Order Date</button>
+        <button type="button" aria-pressed={dateMode==='collection'} className={dateMode==='collection'?'on':''} onClick={()=>{setDateMode('collection');setDateFilter('today');setPickingDay(false);setCustomDate(todayKey)}}>Collection Date</button>
+        <button type="button" aria-pressed={dateMode==='order'} className={dateMode==='order'?'on':''} onClick={()=>{setDateMode('order');setDateFilter('today');setPickingDay(false);setCustomDate(todayKey)}}>Order Date</button>
       </div>
     </div>
-    {overdueRows.length>0&&<div className="overdueBanner" role="status"><span><b>{overdueRows.length} {overdueRows.length===1?'order is':'orders are'} past collection time</b> and still marked Confirmed.</span><button type="button" className="btn" onClick={()=>{setDateMode('collection');setDateFilter('overdue');setCustomDate('')}}>Show {overdueRows.length===1?'it':'them'}</button></div>}
+    {overdueRows.length>0&&<div className="overdueBanner" role="status"><span><b>{overdueRows.length} {overdueRows.length===1?'order is':'orders are'} past collection time</b> and still marked Confirmed.</span><button type="button" className="btn" onClick={()=>{setDateMode('collection');setDateFilter('overdue');setPickingDay(false);setCustomDate('')}}>Show {overdueRows.length===1?'it':'them'}</button></div>}
     <div className="quickBar">
-      <button className={dateFilter==='today'?'quickActive':''} onClick={()=>{setDateFilter('today');setCustomDate(todayKey)}}>Today</button>
-      <button className={dateFilter==='tomorrow'?'quickActive':''} onClick={()=>{setDateFilter('tomorrow');setCustomDate('')}}>Tomorrow</button>
-      <button className={dateFilter==='yesterday'?'quickActive':''} onClick={()=>{setDateFilter('yesterday');setCustomDate('')}}>Yesterday</button>
-      <button className={dateFilter==='next7'?'quickActive':''} onClick={()=>{setDateFilter('next7');setCustomDate('')}}>Next 7 Days</button>
-      <button className={dateFilter==='custom'?'quickActive':'btn'} onClick={()=>{setDateFilter('custom');setCustomDate(customDate||todayKey)}}>Custom Date</button>
-      {dateFilter==='custom'&&<input aria-label={dateMode==='collection'?'Select collection date':'Select order date'} type="date" value={customDate} onChange={e=>setCustomDate(e.target.value)}/>}
-      <button className={dateFilter==='all'?'quickActive':''} onClick={()=>{setDateFilter('all');setCustomDate('')}}>All Dates</button>
-      {overdueRows.length>0&&<button className={dateFilter==='overdue'?'quickActive overdueQuick':'overdueQuick'} onClick={()=>{setDateMode('collection');setDateFilter('overdue');setCustomDate('')}}>Overdue ({overdueRows.length})</button>}
+      <button className={dateFilter==='today'?'quickActive':''} onClick={()=>{setDateFilter('today');setPickingDay(false);setCustomDate(todayKey)}}>Today</button>
+      <button className={dateFilter==='tomorrow'?'quickActive':''} onClick={()=>{setDateFilter('tomorrow');setPickingDay(false);setCustomDate('')}}>Tomorrow</button>
+      <button className={dateFilter==='yesterday'?'quickActive':''} onClick={()=>{setDateFilter('yesterday');setPickingDay(false);setCustomDate('')}}>Yesterday</button>
+      <button className={dateFilter==='next7'?'quickActive':''} onClick={()=>{setDateFilter('next7');setPickingDay(false);setCustomDate('')}}>Next 7 Days</button>
+      <button type="button" className={dateFilter==='custom'?'quickActive':''} aria-expanded={pickingDay} onClick={()=>setPickingDay(v=>!v)}>{dateFilter==='custom'&&customDate?dayLabel(customDate):'Custom Date'} <span aria-hidden="true">{pickingDay?'▴':'▾'}</span></button>
+      <button className={dateFilter==='all'?'quickActive':''} onClick={()=>{setDateFilter('all');setPickingDay(false);setCustomDate('')}}>All Dates</button>
+      {overdueRows.length>0&&<button className={dateFilter==='overdue'?'quickActive overdueQuick':'overdueQuick'} onClick={()=>{setDateMode('collection');setDateFilter('overdue');setPickingDay(false);setCustomDate('')}}>Overdue ({overdueRows.length})</button>}
     </div>
+    {pickingDay&&<DayPicker value={dateFilter==='custom'?customDate:''} label={dateMode==='collection'?'Select collection date':'Select order date'} onPick={day=>{setDateFilter('custom');setCustomDate(day);setPickingDay(false)}}/>}
     <div className="ordersSearchRow"><input className="searchInput" style={{marginTop:0,flex:1,minWidth:280}} placeholder="Search order, customer, phone, florist or type..." value={q} onChange={e=>setQ(e.target.value)}/>{selected.length>0&&<button className="danger" onClick={deleteSelected}>Delete Selected ({selected.length})</button>}</div>
     <div className="ordersSelectAllBar"><label className="selectAllControl"><input type="checkbox" checked={allFilteredSelected} onChange={toggleAll}/><span>Select All</span></label><span>{filtered.length} {filtered.length===1?'order':'orders'}</span><div className="segmented viewToggle" role="group" aria-label="Layout"><button type="button" aria-pressed={viewMode==='cards'} className={viewMode==='cards'?'on':''} onClick={()=>chooseView('cards')}>Cards</button><button type="button" aria-pressed={viewMode==='list'} className={viewMode==='list'?'on':''} onClick={()=>chooseView('list')}>List</button></div>{selected.length>0&&<span className="selectedCount">{selected.length} selected</span>}</div>
     {viewMode==='list'?<div className="ordersCompactWrap"><table className="ordersCompact"><thead><tr><th aria-label="Select"></th><th>Collection</th><th>Customer</th><th>Item</th><th className="num">Total</th><th>Status</th><th aria-label="Actions"></th></tr></thead><tbody>{filtered.map(o=>{const item=o.order_type==='Others'&&o.other_item_type?o.other_item_type:(o.order_type||'-');const late=isOverdue(o);return <tr key={o.id} className={late?'isOverdue':''}>
