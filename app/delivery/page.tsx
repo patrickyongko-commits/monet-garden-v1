@@ -139,8 +139,8 @@ export default function DeliveryPage(){
       ['Time From',retail?dx.time_from.slice(0,5):''],['Time To',retail?dx.time_to.slice(0,5):''],
       ['Recipient',retail?(dx.same?'Same as customer':[dx.recipient_name,dx.recipient_phone].filter(Boolean).join(' · ')):''],
       ['Items',finalItems()||''],['Boxes',boxes?String(Number(form.delivery_quantity)||1):''],
-      ...(deliveryType==='local'?[['Delivery Fee',money(Number(form.delivery_fee)||0)] as FieldValue]:[]),
-      ['Amount',money(Number(form.sales_amount)||0)],['Driver Commission',money(Number(commissionShown)||0)],['Status',statusLabel(form.status)],
+      ...(deliveryType==='local'?[['Delivery Fee',money(Number(form.delivery_fee)||0)] as FieldValue,['Driver Commission',money(Number(commissionShown)||0)] as FieldValue]:[]),
+      ['Amount',money(Number(form.sales_amount)||0)],['Status',statusLabel(form.status)],
     ]
   }
   useEffect(()=>{if(showDelivery)formStart.current=formFields()},[showDelivery])
@@ -200,8 +200,8 @@ export default function DeliveryPage(){
     const basisChanged=deliveryType==='outstation'?Math.max(1,Number(form.delivery_quantity)||1)!==Number(o.delivery_quantity||1):form.is_wholesale&&(Number(form.delivery_fee)||0)!==Number(o.delivery_fee||0)
     return basisChanged?standardCommission():Number(o.commission)
   }
-  // form.commission is null until someone types an amount; a typed amount always wins over the default.
-  const commissionShown=form.commission??String(autoCommission())
+  // Local only: form.commission is null until someone types an amount, and a typed amount wins over the default. Outstation is always automatic.
+  const commissionShown=(deliveryType==='local'?form.commission:null)??String(autoCommission())
 
   async function deleteDelivery(){
     if(!editingId)return
@@ -467,8 +467,8 @@ export default function DeliveryPage(){
         {(deliveryType==='outstation'||form.is_wholesale)&&<div className="field"><label>Number of Boxes</label><input type="number" min="1" step="1" value={form.delivery_quantity} onChange={e=>setField('delivery_quantity',e.target.value)} required/>{deliveryType==='outstation'&&<div className="sub">Delivery fee: RM{outstationFeeFor(Math.max(1,Number(form.delivery_quantity)||1)).toFixed(2)}</div>}</div>}
         {deliveryType==='local'&&<div className="field"><label>Delivery Fee (RM)</label><input type="number" min="0" step="0.01" value={form.delivery_fee} onChange={e=>setField('delivery_fee',e.target.value)} required/></div>}
         <div className="field"><label>{(deliveryType==='outstation'||form.is_wholesale)?'Wholesale Sales (RM)':'Order Amount (RM)'}</label><input type="number" min="0" step="0.01" value={form.sales_amount} onChange={e=>setField('sales_amount',e.target.value)} required/></div>
-        <div className="field"><label>Driver Commission (RM)</label><input type="number" min="0" step="0.01" value={commissionShown} onChange={e=>setField('commission',e.target.value)} required/><div className="sub">Default RM{standardCommission().toFixed(2)}.{Number(commissionShown)!==standardCommission()||commissionShown===''?<> <button type="button" className="btn" onClick={()=>setField('commission',String(standardCommission()))}>Use default</button></>:' Type another amount to change it.'}</div></div>
-        <div className={`field ${deliveryType==="local"&&form.is_wholesale?"statusField":""}`}><label>Status</label><select value={form.status} onChange={e=>setField('status',e.target.value)}><option value="scheduled">Scheduled (Not Yet Delivered)</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div>
+        {deliveryType==='local'&&<div className="field"><label>Driver Commission (RM)</label><input type="number" min="0" step="0.01" value={commissionShown} onChange={e=>setField('commission',e.target.value)} required/><div className="sub">Default RM{standardCommission().toFixed(2)}.{Number(commissionShown)!==standardCommission()||commissionShown===''?<> <button type="button" className="btn" onClick={()=>setField('commission',String(standardCommission()))}>Use default</button></>:' Type another amount to change it.'}</div></div>}
+        <div className={`field ${deliveryType==="outstation"||form.is_wholesale?"statusField":""}`}><label>Status</label><select value={form.status} onChange={e=>setField('status',e.target.value)}><option value="scheduled">Scheduled (Not Yet Delivered)</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div>
       </div>{message&&<div className="notice" role="alert">{message}</div>}<div className="modalActions"><button type="button" className="btn" onClick={closeDelivery}>Cancel</button>{editingId&&<button type="button" className="danger" onClick={deleteDelivery} disabled={saving}>Delete</button>}<button className="primary" disabled={saving}>{saving?'Saving...':'Save Delivery'}</button></div></form></div>}
 
       {false&&showDriver&&<div className="modalBackdrop" onMouseDown={e=>{if(e.currentTarget===e.target){setShowDriver(false);setDriverEditingId(null)}}}><div className="modal card" style={{width:'min(760px,100%)'}}><div className="modalHead"><div><h2>Drivers Register</h2><div className="sub">Add, edit or delete active drivers.</div></div><button type="button" onClick={()=>{setShowDriver(false);setDriverEditingId(null)}}>✕</button></div><form onSubmit={saveDriver}><div className="form"><div className="field"><label>Driver Name</label><input value={driverForm.driver_name} onChange={e=>setDriverForm({...driverForm,driver_name:e.target.value})} required/></div><div className="field"><label>Phone</label><input value={driverForm.phone} onChange={e=>setDriverForm({...driverForm,phone:e.target.value})}/></div></div><div className="modalActions"><button type="button" className="btn" onClick={()=>{setDriverEditingId(null);setDriverForm({driver_name:'',phone:''})}}>Clear</button><button className="primary" disabled={saving}>{saving?(driverEditingId?'Saving...':'Registering...'):(driverEditingId?'Save Changes':'Register Driver')}</button></div></form></div></div>}
