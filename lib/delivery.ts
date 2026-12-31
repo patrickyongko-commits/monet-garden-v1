@@ -9,6 +9,8 @@ export function deliveryItemFor(orderType: string, otherType?: string) {
 }
 
 // Phone numbers typed as "017-944 1091", "+6017 9441091" etc. compare equal.
+export const nameKey = (v?: string | null) => String(v || '').trim().toLowerCase()
+
 export function phoneKey(v?: string | null) {
   const digits = String(v || '').replace(/\D/g, '')
   return digits.startsWith('60') ? digits.slice(1) : digits

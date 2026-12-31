@@ -14,7 +14,7 @@ import { supabase } from '@/lib/supabase'
 
 const db = supabase
 
-import {LOCAL_LOCATIONS,phoneKey,isWholesale,isLocalRetail} from '@/lib/delivery'
+import {LOCAL_LOCATIONS,phoneKey,nameKey,isWholesale,isLocalRetail} from '@/lib/delivery'
 import {parseOrderForm,splitPhone,joinPhone,BLANK_DELIVERY_FORM} from '@/lib/orderForm'
 import PhoneInput from '@/components/PhoneInput'
 import LinkText,{LinksIn} from '@/components/LinkText'
@@ -69,7 +69,7 @@ export default function DeliveryPage(){
   const [recFrom,setRecFrom]=useState(()=>defaultPeriod()[0]),[recTo,setRecTo]=useState(()=>defaultPeriod()[1])
   function openRecords(t:'local'|'outstation'){setViewType(t)}
   const [form,setForm]=useState({order_date:today(),customer_id:'',driver_id:'',location:'',other_location:'',sales_area:'local' as 'local'|'outstation',delivery_type:'local' as 'local'|'outstation',delivery_quantity:'1',items:'Bouquet',other_items:'',sales_amount:'0',commission:null as string|null,delivery_fee:'15',status:'delivered' as 'scheduled'|'delivered'|'cancelled',is_wholesale:false as boolean})
-  const [dx,setDx]=useState({address:'',recipient_name:'',recipient_phone:'',time_from:'',time_to:'',same:true}),[pasteText,setPasteText]=useState(''),[pasteNote,setPasteNote]=useState(''),[markEmpty,setMarkEmpty]=useState(false)
+  const [dx,setDx]=useState({address:'',recipient_name:'',recipient_phone:'',recipient_no_phone:false,time_from:'',time_to:'',same:true}),[pasteText,setPasteText]=useState(''),[pasteNote,setPasteNote]=useState(''),[markEmpty,setMarkEmpty]=useState(false)
   const [driverForm,setDriverForm]=useState({driver_name:'',phone:''})
   const [orderDeliveries,setOrderDeliveries]=useState<any[]>([])
   const [localFee,setLocalFee]=useState(15)
@@ -106,7 +106,7 @@ export default function DeliveryPage(){
   function resetForm(type:'local'|'outstation'){
     setEditingId(null); setDeliveryType(type)
     setForm({order_date:today(),customer_id:'',driver_id:'',location:'',other_location:'',sales_area:type,delivery_type:type,delivery_quantity:'1',items:type==='outstation'?'Wholesale Boxes':'Bouquet',other_items:'',sales_amount:'0',commission:null,delivery_fee:type==='outstation'?String(outstationFee):String(localFee),status:'delivered',is_wholesale:type==='outstation'})
-    setDx({address:'',recipient_name:'',recipient_phone:'',time_from:'',time_to:'',same:true});setPasteText('');setPasteNote('');setMarkEmpty(false)
+    setDx({address:'',recipient_name:'',recipient_phone:'',recipient_no_phone:false,time_from:'',time_to:'',same:true});setPasteText('');setPasteNote('');setMarkEmpty(false)
     setMessage(''); setShowDelivery(true)
   }
   function applyCustomer(id:string){
@@ -120,7 +120,7 @@ export default function DeliveryPage(){
     const itemBase=(o.items||'').split(' — ')[0].replace('Wholesale Bundles','Wholesale Boxes'); const isOtherItem=!ITEM_OPTIONS.includes(itemBase)
     setEditingId(o.id); setDeliveryType(type)
     setForm({order_date:o.order_date,customer_id:o.customer_id,driver_id:o.driver_id||'',location:isOther?'Others':o.location||'',other_location:isOther?o.location:'',sales_area:type,delivery_type:type,delivery_quantity:String(o.delivery_quantity||1),items:isOtherItem?'Others':itemBase||'Bouquet',other_items:isOtherItem?(o.items||''):'',sales_amount:String(o.sales_amount||0),commission:null,delivery_fee:String(o.delivery_fee ?? localFee),status:o.status==='cancelled'?'cancelled':o.status==='scheduled'?'scheduled':'delivered',is_wholesale:isWholesale(o)})
-    setDx({address:o.address||'',recipient_name:o.recipient_name||'',recipient_phone:o.recipient_phone||'',time_from:o.time_from||'',time_to:o.time_to||'',same:!o.recipient_name&&!o.recipient_phone});setPasteText('');setPasteNote('')
+    setDx({address:o.address||'',recipient_name:o.recipient_name||'',recipient_phone:o.recipient_phone||'',recipient_no_phone:!!o.recipient_name&&!o.recipient_phone,time_from:o.time_from||'',time_to:o.time_to||'',same:!o.recipient_name&&!o.recipient_phone});setPasteText('');setPasteNote('')
     setMessage(''); setShowDelivery(true)
   }
   const {ask,confirmChange,dialog}=useConfirm()
@@ -159,15 +159,21 @@ export default function DeliveryPage(){
     if(error)setMessage(error.message);else{setDeliveries(x=>x.map(d=>d.id===o.id?{...d,status:'delivered'}:d));setMessage(`Marked as delivered: ${o.customer?.customer_name||'delivery'}.`)}
   }
   // Address and time come from the flower order this delivery was created from (same phone, same date).
-  function orderFor(o:Delivery){return orderDeliveries.find(x=>x.collection_date===o.order_date&&phoneKey(x.customer_phone)&&phoneKey(x.customer_phone)===phoneKey(o.customer?.phone))}
+  // Without a phone on either side the name is used, but only when one order fits, so an address is never guessed.
+  function orderFor(o:Delivery){
+    const phone=phoneKey(o.customer?.phone),sameDay=orderDeliveries.filter(x=>x.collection_date===o.order_date)
+    if(phone)return sameDay.find(x=>phoneKey(x.customer_phone)===phone)
+    const byName=sameDay.filter(x=>!phoneKey(x.customer_phone)&&nameKey(x.customer_name)&&nameKey(x.customer_name)===nameKey(o.customer?.customer_name))
+    return byName.length===1?byName[0]:undefined
+  }
   function fillFromPaste(){
     const p=parseOrderForm(pasteText)
-    if(!Object.keys(p).length){setPasteNote('Nothing to fill in. Paste the Delivery Form the customer sent back.');return}
+    if(!Object.keys(p).some(k=>k!=='phone_text')){setPasteNote('Nothing to fill in. Paste the Delivery Form the customer sent back.');return}
     if(p.collection_date)setField('order_date',p.collection_date)
     const norm=(v?:string)=>{if(!v)return '';const sp=splitPhone(v);return joinPhone(sp.code,sp.local)}
     const rPhone=norm(p.recipient_phone),cPhone=norm(p.customer_phone)
     const same=(!p.recipient_name||!p.customer_name||p.recipient_name===p.customer_name)&&(!rPhone||!cPhone||phoneKey(rPhone)===phoneKey(cPhone))
-    setDx(x=>({...x,address:p.address||x.address,time_from:p.time_from||x.time_from,time_to:p.time_to||x.time_to,recipient_name:p.recipient_name||x.recipient_name,recipient_phone:rPhone||x.recipient_phone,same:(p.recipient_name||rPhone)?same:x.same}))
+    setDx(x=>({...x,address:p.address||x.address,time_from:p.time_from||x.time_from,time_to:p.time_to||x.time_to,recipient_name:p.recipient_name||x.recipient_name,recipient_phone:rPhone||x.recipient_phone,recipient_no_phone:!rPhone&&!x.recipient_phone&&!p.phone_text,same:(p.recipient_name||rPhone)?same:x.same}))
     // Area: the first local area named in the address
     const addr=(p.address||'').toLowerCase()
     const area=LOCAL_LOCATIONS.filter(a=>a!=='Pending').find(a=>addr.includes(a.toLowerCase()))
@@ -178,7 +184,7 @@ export default function DeliveryPage(){
     let custNote=''
     if(match){setField('customer_id',match.id);custNote=` Customer: ${match.customer_name}.`}
     else if(whoName||whoPhone){setCustomerForm({customer_name:whoName,phone:whoPhone,sales_area:'local'});setShowCustomer(true);custNote=' New customer: check the details and press Save to register them.'}
-    const warn=p.collection_date_text&&!p.collection_date?` Could not read the date "${p.collection_date_text}".`:''
+    const warn=(p.collection_date_text&&!p.collection_date?` Could not read the date "${p.collection_date_text}".`:'')+(p.phone_text?` Could not read the phone number "${p.phone_text}", please check it.`:'')
     setMarkEmpty(true)
     setPasteNote(`Filled in from the form. Boxes in red still need you.${custNote}${area?'':' Please choose the Location.'} Pick the driver, then save.${warn}`)
   }
@@ -461,7 +467,7 @@ export default function DeliveryPage(){
         <div className="field"><label>Time From</label><input type="time" value={(dx.time_from||'').slice(0,5)} onChange={e=>setDx(x=>({...x,time_from:e.target.value}))}/></div>
         <div className="field"><label>Time To</label><input type="time" value={(dx.time_to||'').slice(0,5)} onChange={e=>setDx(x=>({...x,time_to:e.target.value}))}/></div>
         <div className="field full"><label className="pendingCheck sameCheck"><input type="checkbox" checked={dx.same} onChange={e=>setDx(x=>({...x,same:e.target.checked}))}/><span>Recipient is the same as customer</span></label></div>
-        {!dx.same&&<><div className="field"><label>Recipient Name</label><input value={dx.recipient_name} onChange={e=>setDx(x=>({...x,recipient_name:e.target.value}))} placeholder="Who receives the flowers"/></div><div className="field"><label>Recipient Phone</label><PhoneInput value={dx.recipient_phone} onChange={v=>setDx(x=>({...x,recipient_phone:v}))} placeholder="12-345 6789"/></div></>}
+        {!dx.same&&<><div className="field"><label>Recipient Name</label><input value={dx.recipient_name} onChange={e=>setDx(x=>({...x,recipient_name:e.target.value}))} placeholder="Who receives the flowers"/></div><div className="field"><label>Recipient Phone</label><PhoneInput value={dx.recipient_phone} onChange={v=>setDx(x=>({...x,recipient_phone:v}))} none={dx.recipient_no_phone} onNone={v=>setDx(x=>({...x,recipient_no_phone:v}))} placeholder="12-345 6789"/></div></>}
         </>}
         <div className="field full"><label>Items</label><select value={form.items} onChange={e=>setField('items',e.target.value)} required>{ITEM_OPTIONS.filter(x=>x!=='Wholesale Boxes'||deliveryType==='outstation'||form.is_wholesale||form.items===x).map(x=><option key={x} value={x}>{x}</option>)}<option value="Others">Others</option></select>{form.items==='Others'&&<input value={form.other_items} onChange={e=>setField('other_items',e.target.value)} placeholder="Type item" required/>}</div>
         {(deliveryType==='outstation'||form.is_wholesale)&&<div className="field"><label>Number of Boxes</label><input type="number" min="1" step="1" value={form.delivery_quantity} onChange={e=>setField('delivery_quantity',e.target.value)} required/>{deliveryType==='outstation'&&<div className="sub">Delivery fee: RM{outstationFeeFor(Math.max(1,Number(form.delivery_quantity)||1)).toFixed(2)}</div>}</div>}
