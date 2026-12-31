@@ -2808,3 +2808,16 @@ input[type="date"]::-webkit-datetime-edit,input[type="month"]::-webkit-datetime-
 .main .dayPickerGrid button.isToday{border-color:var(--mg-color-brand-wine)!important;color:var(--mg-color-brand-wine)!important}
 .main .dayPickerGrid button.on{background:var(--mg-color-brand-wine)!important;color:#fff!important}
 .main .dayPicker button:focus-visible{outline:2px solid var(--mg-color-brand-wine)!important;outline-offset:2px!important}
+
+/* ===== Operations: recurring shop tasks ===== */
+.mkKpis.opKpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opRow{display:grid;grid-template-columns:minmax(150px,1.2fr) minmax(130px,1fr) minmax(150px,1fr) auto;gap:14px;align-items:center;padding:13px 16px;border:1px solid var(--mg-color-border-default);border-radius:14px;background:var(--mg-color-surface-default)}
+.opRow.isDue{border-color:#d9b3ba;background:#fcf5f6}
+.opRow .mkWho strong{font-size:var(--fs-lg);overflow-wrap:anywhere}
+.opRow .mkWhen .opLate{color:var(--mg-warn)}
+.opLast{display:grid;gap:4px;justify-items:start;font-size:var(--fs-xs);color:var(--mg-color-text-secondary)}
+.opLast summary{cursor:pointer;padding:4px 0;font-weight:700;color:var(--mg-color-brand-wine)}
+.opLast details>span{display:block;padding:2px 0}
+.opEvery{display:flex!important;margin-top:8px}.opEvery button{flex:1;white-space:nowrap}
+.opFieldName{font-size:var(--fs-xs);font-weight:700;color:#5C5354}
+@media(max-width:900px){.opRow{grid-template-columns:1fr 1fr}.opRow .mkActions{grid-column:1/-1}.opRow .mkActions>*{flex:1}.opRow .opLast{grid-column:1/-1}}
