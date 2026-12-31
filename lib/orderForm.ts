@@ -134,6 +134,7 @@ export function parseDate(text: string, today = new Date()): string {
 export type ParsedOrder = {
   customer_name?: string
   customer_phone?: string
+  phone_text?: string // what was typed after a phone label when it is not a usable number, e.g. "012-34"
   collection_date?: string
   collection_date_text?: string
   order_type?: string
@@ -230,6 +231,8 @@ export function parseOrderForm(text: string, today = new Date()): ParsedOrder {
   if (timeText) { out.time_text = timeText; const t = parseTimeRange(timeText); if (t.from) out.time_from = t.from; if (t.to) out.time_to = t.to }
   const customer = splitName(get('customer_name')); if (customer.name) out.customer_name = customer.name
   const phone = phoneValue(get('customer_phone')) || customer.phone; if (phone) out.customer_phone = phone
+  const unread = [phone ? '' : get('customer_phone'), rPhone ? '' : get('recipient_phone')].filter(v => /\d/.test(v)).join(', ')
+  if (unread) out.phone_text = unread
   const dateText = get('collection_date')
   if (dateText) { out.collection_date_text = dateText; const d = parseDate(dateText, today); if (d) out.collection_date = d }
   const style = get('order_type')

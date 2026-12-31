@@ -80,3 +80,8 @@ test('things that are not phone numbers are left alone', () => {
   assert.equal(read('取花日期 Collection Date：\n05-01-2027').collection_date, '2027-01-05')
   assert.equal(read('备注 Notes：call\n013-987 6543').remarks, 'call\n013-987 6543')
 })
+test('a phone left out is told apart from one that cannot be read', () => {
+  for (const v of ['', '无', 'none', '-']) { const p = read('姓名 Name：Jessica\n电话 Contact：' + v); assert.equal(p.customer_phone, undefined); assert.equal(p.phone_text, undefined) }
+  assert.equal(read('姓名 Name：Jessica').phone_text, undefined)
+  assert.equal(read('电话 Contact：012-34').phone_text, '012-34')
+})
