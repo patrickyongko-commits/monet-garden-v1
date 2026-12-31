@@ -41,6 +41,56 @@ export function joinPhone(code: string, local: string): string {
   return digits ? code + digits : ''
 }
 
+// Phone numbers copied from WhatsApp carry invisible direction marks, and Chinese keyboards type full-width digits.
+function cleanText(text: string) {
+  return String(text || '')
+    .replace(/[\u200b\u200c\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff\u00ad]/g, '')
+    .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+    .replace(/＋/g, '+')
+}
+
+const PHONE_LIKE = /(?:\(\s*)?\+?[\s(]*\d(?:[\s().·\-‐-―−－]*\d)+/g
+
+// Digits of a complete phone number -> "+60123456789", or '' when they do not make one.
+function toPhone(digits: string, plus: boolean): string {
+  let d = digits
+  if (d.startsWith('00')) { d = d.slice(2); plus = true }
+  // Malaysia, with or without the country code: 01X numbers have 10 digits (011 and 015 have 11), landlines 9 or 10.
+  const local = d.startsWith('60') ? '0' + d.slice(2).replace(/^0/, '') : d
+  if (local.startsWith('0')) return /^(?:01[15]\d{8}|01[^15]\d{7}|015\d{7}|0[3-9]\d{7,8})$/.test(local) ? '+60' + local.slice(1) : ''
+  if (plus) return /^[1-9]\d{7,14}$/.test(d) ? '+' + d : ''
+  // Neighbours often leave out the "+": Singapore 65 + 8 digits, Brunei 673 + 7 digits.
+  return /^(?:65[3689]\d{7}|673\d{7})$/.test(d) ? '+' + d : ''
+}
+
+// First phone number in the text, and where it sits. Drops trailing digit groups that are not part of it ("... 6789 2pm").
+function findPhone(text: string): { phone: string; start: number; end: number } | null {
+  for (const m of text.matchAll(PHONE_LIKE)) {
+    // A date such as 05-01-2027 is not a phone number.
+    if (/^\s*\d{1,2}[-. ]\d{1,2}[-. ]\d{4}(?!\d)/.test(m[0])) continue
+    let part = m[0]
+    while (part) {
+      const phone = toPhone(part.replace(/\D/g, ''), part.includes('+'))
+      if (phone) return { phone, start: m.index!, end: m.index! + part.length }
+      const shorter = part.replace(/[^\d+]+\d+$/, '')
+      if (shorter === part) break
+      part = shorter
+    }
+  }
+  return null
+}
+
+// The line is a phone number and nothing else.
+function phoneOnly(line: string) {
+  const hit = findPhone(line)
+  return !!hit && !/[^\s().,;·*_-]/.test(line.slice(0, hit.start) + line.slice(hit.end))
+}
+
+// Value typed after a phone label. Unusual numbers are still passed on, as long as they have at least 6 digits.
+function phoneValue(text: string) {
+  return findPhone(text)?.phone || (text.replace(/\D/g, '').length >= 6 ? text : '')
+}
+
 const TYPE_WORDS: [RegExp, string][] = [
   [/bridal|新娘|手捧/i, 'Bridal Bouquet'],
   [/corsage|胸花|手腕花/i, 'Corsage'],
@@ -98,12 +148,14 @@ export type ParsedOrder = {
   address?: string
 }
 
+const PHONE_WORDS = '联系|聯繫|聯絡|联络|电话|電話|手机|手機|号码|號碼|contact|phone|mobile|hand\\s*phone|whats\\s*app|tel(?![a-z])|telephone|h\\s*/?\\s*p(?![a-z])'
+
 const LABELS: [keyof ParsedOrder | 'stop', RegExp][] = [
   // Delivery form: recipient first, so "收花人姓名" is not read as the customer's name.
-  ['recipient_name', /^(?:收花人姓名|收花人名字|收花人\s*name|collector'?s?\s*name|recipient'?s?\s*name)/i],
-  ['recipient_phone', /^(?:收花人电话|收花人電話|收花人手机|收花人手機|collector'?s?\s*(?:phone|contact)|recipient'?s?\s*(?:phone|contact))/i],
+  ['recipient_name', /^(?:收花人姓名|收花人名字|收花人\s*name|(?:collector|recipient|receiver)(?:['’]?s)?\s*name)/i],
+  ['recipient_phone', new RegExp(`^(?:(?:收花人|收件人|收货人|收貨人)的?\\s*(?:${PHONE_WORDS})|(?:collector|recipient|receiver)(?:['’]?s)?\\s*(?:${PHONE_WORDS}))`, 'i')],
   ['customer_name', /^(?:订花人姓名|訂花人姓名|姓名|名字|customer\s*name|name)/i],
-  ['customer_phone', /^(?:订花人手机|訂花人手機|订花人电话|訂花人電話|电话|電話|手机|手機|联系|聯繫|contact|phone|tel)/i],
+  ['customer_phone', new RegExp(`^(?:(?:订花人|訂花人|送花人|客户|客戶|顾客|顧客)的?\\s*|(?:customer|sender|my|your)(?:['’]?s)?\\s*)?(?:${PHONE_WORDS})`, 'i')],
   ['collection_date', /^(?:取花日期|取花|配送日期|日期|collection\s*date|delivery\s*date|date)/i],
   ['time_text', /^(?:时间|時間|取花时间|配送时间|time)/i],
   ['address', /^(?:地址|location|address)/i],
@@ -119,14 +171,46 @@ function afterLabel(line: string) {
   return i >= 0 ? line.slice(i + 1).trim() : ''
 }
 
+const LEADING_EMOJI = new RegExp('^(?:\\p{Extended_Pictographic}|[\\ufe0f\\u200d\\s])+', 'u')
+
+// Removes what can sit in front of a label: "[31/12, 9:05 AM] Jessica:", bullets, emoji and "2." numbering.
+function tidyLine(rawLine: string) {
+  const line = rawLine.replace(/^\s*\[[^\]]*\d:\d\d[^\]]*\]\s*[^:：]{1,40}:\s*/, '').replace(/^[\s*•\-–]+/, '').replace(LEADING_EMOJI, '').trim()
+  const unnumbered = line.replace(/^\d{1,2}\s*[.、)]\s*/, '')
+  return /[:：]/.test(unnumbered) && LABELS.some(([k, re]) => k !== 'stop' && re.test(unnumbered)) ? unnumbered : line
+}
+
+// "Jessica 电话 Contact：012-345 6789" -> name "Jessica" plus the number
+function splitName(value: string): { name: string; phone: string } {
+  const hit = findPhone(value)
+  if (!hit) return { name: value, phone: '' }
+  const before = value.slice(0, hit.start).replace(new RegExp(`[\\s,，/|(（]*(?:(?:${PHONE_WORDS}|number|no\\.?)[\\s:：/.]*)+$`, 'i'), '')
+  const name = (before + ' ' + value.slice(hit.end)).replace(/^[\s,，/|()（）:：-]+|[\s,，/|()（）:：-]+$/g, '')
+  return { name, phone: hit.phone }
+}
+
 export function parseOrderForm(text: string, today = new Date()): ParsedOrder {
   const out: ParsedOrder = {}
   const raw: Partial<Record<keyof ParsedOrder, string[]>> = {}
   let current: keyof ParsedOrder | null = null
-  for (const rawLine of String(text || '').split(/\r?\n/)) {
-    const line = rawLine.replace(/^[\s*•\-–]+/, '').trim()
+  for (const rawLine of cleanText(text).split(/\r?\n/)) {
+    const line = tidyLine(rawLine)
     if (!line) continue
+    // A number on a line of its own belongs to the person named above it. In notes and addresses it stays as text.
+    if (current !== 'remarks' && current !== 'address' && phoneOnly(line)) {
+      const k: keyof ParsedOrder = current === 'recipient_name' || current === 'recipient_phone' ? 'recipient_phone' : 'customer_phone'
+      raw[k] = [...(raw[k] || []), line]
+      continue
+    }
     const hit = LABELS.find(([, re]) => re.test(line))
+    const isPhone = hit?.[0] === 'customer_phone' || hit?.[0] === 'recipient_phone'
+    if (hit && isPhone && (/[:：]/.test(line) || (current !== 'remarks' && findPhone(line)))) {
+      current = hit[0] as keyof ParsedOrder
+      const v = /[:：]/.test(line) ? afterLabel(line) : line
+      // Keep a number already read when the label shows up again without one.
+      raw[current] = [...(raw[current] || []), ...(v ? [v] : [])]
+      continue
+    }
     if (hit && (hit[0] === 'stop' || /[:：]/.test(line))) {
       if (hit[0] === 'stop') { current = null; continue }
       current = hit[0] as keyof ParsedOrder
@@ -139,13 +223,13 @@ export function parseOrderForm(text: string, today = new Date()): ParsedOrder {
   }
   const get = (k: keyof ParsedOrder) => (raw[k] || []).join(k === 'remarks' ? '\n' : ' ').trim()
 
-  const rName = get('recipient_name'); if (rName) out.recipient_name = rName
-  const rPhone = get('recipient_phone'); if (rPhone && /\d{6,}/.test(rPhone.replace(/\D/g, ''))) out.recipient_phone = rPhone
+  const recipient = splitName(get('recipient_name')); if (recipient.name) out.recipient_name = recipient.name
+  const rPhone = phoneValue(get('recipient_phone')) || recipient.phone; if (rPhone) out.recipient_phone = rPhone
   const address = get('address'); if (address) out.address = address
   const timeText = get('time_text')
   if (timeText) { out.time_text = timeText; const t = parseTimeRange(timeText); if (t.from) out.time_from = t.from; if (t.to) out.time_to = t.to }
-  const name = get('customer_name'); if (name) out.customer_name = name
-  const phone = get('customer_phone'); if (phone && /\d{6,}/.test(phone.replace(/\D/g, ''))) out.customer_phone = phone
+  const customer = splitName(get('customer_name')); if (customer.name) out.customer_name = customer.name
+  const phone = phoneValue(get('customer_phone')) || customer.phone; if (phone) out.customer_phone = phone
   const dateText = get('collection_date')
   if (dateText) { out.collection_date_text = dateText; const d = parseDate(dateText, today); if (d) out.collection_date = d }
   const style = get('order_type')
