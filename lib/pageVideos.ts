@@ -4,6 +4,7 @@ export const PAGE_VIDEOS = [
   { key: 'orders', name: 'Orders' },
   { key: 'new-order', name: 'New Order' },
   { key: 'delivery', name: 'Delivery' },
+  { key: 'operations', name: 'Operations' },
   { key: 'marketing', name: 'Marketing' },
   { key: 'florists', name: 'Florist Portal' },
   { key: 'drivers', name: 'Driver Portal' },
